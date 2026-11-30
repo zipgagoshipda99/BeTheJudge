@@ -1,0 +1,345 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/main.uss?fileID=7433441132597879392&amp;guid=9f73e33e0bb554c45bc8037dc03d8b3d&amp;type=3#main"/>
+    <ui:VisualElement name="app" class="app">
+        <ui:VisualElement name="header" class="header">
+            <ui:Label text="BeTheJudge" class="header__title"/>
+            <ui:Label name="hdr-day" text="Day 1" class="header__stat"/>
+            <ui:VisualElement class="header__rep">
+                <ui:Label name="hdr-rep" text="Reputation: 50" class="header__stat"/>
+                <ui:VisualElement class="bar">
+                    <ui:VisualElement name="hdr-rep-fill" class="bar__fill"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label name="hdr-time" text="Court time: 4 / 4" tooltip="Examining evidence uses court time. It resets every morning." class="header__stat"/>
+            <ui:VisualElement class="spacer"/>
+            <ui:Button name="hdr-newgame" text="New game" class="btn btn--small t"/>
+            <ui:Button name="hdr-lang" text="EN" class="btn btn--small lang-btn"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="stage" class="stage">
+            <ui:VisualElement name="stage-world" class="stage__world">
+            <ui:VisualElement name="stage-bg" class="stage__bg" picking-mode="Ignore"/>
+            <ui:VisualElement name="stage-cast" class="stage__cast">
+                <ui:VisualElement name="actor-defendant" class="actor actor--defendant">
+                    <ui:VisualElement name="actor-defendant-art" class="actor__art">
+                        <ui:VisualElement class="actor__head"/>
+                        <ui:VisualElement name="actor-defendant-body" class="actor__body"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="actor__desk actor__desk--stand">
+                        <ui:Label name="actor-defendant-name" text="DEFENDANT" class="actor__name"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="actor-defense" class="actor actor--def">
+                    <ui:VisualElement name="actor-defense-art" class="actor__art">
+                        <ui:VisualElement class="actor__head"/>
+                        <ui:VisualElement class="actor__body"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="actor__desk">
+                        <ui:Label text="DEFENSE LAWYER" class="actor__name t"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="court-screen" class="court-screen">
+                    <ui:Label name="court-screen-label" text="COURT SCREEN" class="court-screen__label t"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="actor-prosecutor" class="actor actor--pros">
+                    <ui:VisualElement name="actor-prosecutor-art" class="actor__art">
+                        <ui:VisualElement class="actor__head"/>
+                        <ui:VisualElement class="actor__body"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="actor__desk">
+                        <ui:Label text="PROSECUTOR" class="actor__name t"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label name="stage-stamp" class="stamp hidden"/>
+            <ui:VisualElement name="dialogue" class="dialogue">
+                <ui:VisualElement class="dialogue__top">
+                    <ui:Label name="dialogue-speaker" text="Court clerk" class="dialogue__speaker"/>
+                    <ui:VisualElement class="spacer"/>
+                    <ui:VisualElement name="dialogue-tabs" class="dialogue__tabs">
+                        <ui:Button name="talk-clerk" text="What happened" class="tab t"/>
+                        <ui:Button name="talk-pros" text="Prosecutor" class="tab tab--pros t"/>
+                        <ui:Button name="talk-def" text="Defense" class="tab tab--def t"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:ScrollView mode="Vertical" horizontal-scroller-visibility="Hidden" name="dialogue-scroll" class="dialogue__scroll">
+                    <ui:Label name="dialogue-text" class="dialogue__text"/>
+                </ui:ScrollView>
+            </ui:VisualElement>
+            <ui:VisualElement name="stage-rail" class="stage__rail" picking-mode="Ignore"/>
+            <ui:Label name="hearing-next" text="▼" class="hearing-next" picking-mode="Ignore"/>
+            <ui:Button name="hearing-skip" text="Skip" class="btn btn--small hearing-skip t"/>
+            <ui:Button name="tutorial-skip" text="Skip tutorial" class="btn btn--small tutorial-skip t hidden"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="screens" class="screens">
+            <ui:VisualElement name="hearing-screen" class="screen"/>
+            <ui:VisualElement name="docket-screen" class="screen screen--full">
+                <ui:Label name="docket-title" text="Docket - Day 1" class="h1"/>
+                <ui:VisualElement class="docket-row">
+                    <ui:VisualElement name="paper-box" class="paper">
+                        <ui:Label text="THE MORNING PAPER" class="paper__masthead t"/>
+                        <ui:VisualElement name="paper-list" class="paper__list"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="docket-col">
+                        <ui:Label name="docket-bonus" text="" class="good"/>
+                        <ui:Label name="docket-count" text="Cases today: 2" class="h2"/>
+                        <ui:VisualElement name="docket-list" class="docket-list"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="grow"/>
+                <ui:VisualElement class="row row--end">
+                    <ui:Button name="docket-next" text="Next case" class="btn btn--primary t"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="trial-screen" class="screen desk">
+                <ui:VisualElement class="desk__col desk__col--evidence">
+                    <ui:Label text="Evidence on your desk" class="desk__title t"/>
+                    <ui:VisualElement name="evidence-list" class="evidence-grid"/>
+                </ui:VisualElement>
+                <ui:ScrollView mode="Vertical" horizontal-scroller-visibility="Hidden" name="evidence-detail" class="sheet">
+                    <ui:VisualElement class="sheet__head">
+                        <ui:VisualElement name="ev-art" class="ev-art">
+                            <ui:Label name="ev-art-label" class="ev-art__label"/>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="grow">
+                            <ui:Label name="ev-title" class="sheet__title"/>
+                            <ui:Label name="ev-side" class="tag"/>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Label name="ev-summary" class="sheet__body"/>
+                    <ui:VisualElement name="ev-illegal" class="illegal">
+                        <ui:Label text="Collected illegally" class="illegal__title t"/>
+                        <ui:Label name="ev-illegal-note" class="sheet__body"/>
+                        <ui:VisualElement class="row">
+                            <ui:Button name="ev-allow" text="Allow it" class="btn btn--small t"/>
+                            <ui:Button name="ev-exclude" text="Throw it out" class="btn btn--small t"/>
+                        </ui:VisualElement>
+                        <ui:Label name="ev-ruling" class="sheet__muted"/>
+                    </ui:VisualElement>
+                    <ui:Button name="ev-examine" text="Examine closely (1 court time)" class="btn btn--examine"/>
+                    <ui:VisualElement name="ev-examined" class="examined">
+                        <ui:Button name="ev-open-media" text="Open" class="btn btn--examine btn--primary"/>
+                        <ui:Label name="ev-detail" class="sheet__body"/>
+                        <ui:VisualElement name="ev-clues"/>
+                    </ui:VisualElement>
+                </ui:ScrollView>
+                <ui:VisualElement class="desk__col desk__col--side">
+                    <ui:Label name="trial-casenum" class="desk__hint"/>
+                    <ui:Label name="trial-title" class="desk__title"/>
+                    <ui:Label name="trial-charge" class="desk__charge"/>
+                    <ui:Label name="trial-charge-explained" class="desk__hint"/>
+                    <ui:VisualElement class="grow"/>
+                    <ui:Label name="trial-ready-hint" class="warn"/>
+                    <ui:Button name="trial-ready" text="Ready to judge" class="gavel-btn t"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="bench-screen" class="screen bench">
+                <ui:VisualElement name="desk-lawbook" class="desk-obj desk-obj--book">
+                    <ui:Label text="CRIMINAL CODE" class="desk-obj__title t"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="desk-casefile" class="desk-obj desk-obj--folder">
+                    <ui:Label text="CASE FILE" class="desk-obj__title t"/>
+                    <ui:Label name="desk-casefile-count" class="desk-obj__sub"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="desk-judgment" class="desk-obj desk-obj--paper">
+                    <ui:Label text="JUDGMENT" class="desk-obj__title t"/>
+                    <ui:Label name="desk-judgment-status" class="desk-obj__sub"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="desk-gavel" class="desk-obj desk-obj--gavel">
+                    <ui:VisualElement class="desk-gavel__head" picking-mode="Ignore"/>
+                    <ui:VisualElement class="desk-gavel__handle" picking-mode="Ignore"/>
+                    <ui:VisualElement class="desk-gavel__block" picking-mode="Ignore"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="verdict-screen" class="screen desk">
+                <ui:VisualElement class="desk__col">
+                    <ui:Label text="1. Did they do it?" class="desk__title t"/>
+                    <ui:Button name="verdict-guilty" text="Guilty" class="choice"/>
+                    <ui:Button name="verdict-innocent" text="Innocent" class="choice"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="sentence-panel" class="desk__col desk__col--wide">
+                    <ui:Label text="2. How heavy is the sentence?" class="desk__title t"/>
+                    <ui:VisualElement class="row">
+                        <ui:Button name="sentence-0" class="choice choice--tall"/>
+                        <ui:Button name="sentence-1" class="choice choice--tall"/>
+                        <ui:Button name="sentence-2" class="choice choice--tall"/>
+                    </ui:VisualElement>
+                    <ui:Label name="sentencing-guide" class="guide"/>
+                    <ui:Label name="verdict-background" class="guide guide--background"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="desk__col desk__col--side">
+                    <ui:Label name="verdict-case" class="desk__hint"/>
+                    <ui:Label name="verdict-preview" class="preview"/>
+                    <ui:VisualElement class="grow"/>
+                    <ui:Button name="verdict-deliver" text="Deliver verdict" class="gavel-btn t"/>
+                    <ui:Button name="verdict-back" text="Back to evidence" class="btn btn--small t"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="case-summary-screen" class="screen desk">
+                <ui:ScrollView mode="Vertical" horizontal-scroller-visibility="Hidden" class="sheet sheet--wide case-file">
+                    <ui:VisualElement class="row">
+                        <ui:Label name="cs-title" class="sheet__title grow"/>
+                        <ui:Label text="CASE CLOSED" class="case-file__stamp t"/>
+                    </ui:VisualElement>
+                    <ui:Label text="Your ruling" class="sheet__h t"/>
+                    <ui:Label name="cs-ruling" class="sheet__body"/>
+                    <ui:Label name="cs-examined-head" text="Evidence you examined" class="sheet__h"/>
+                    <ui:VisualElement name="cs-examined"/>
+                    <ui:Label name="cs-unexamined-head" text="Evidence you never examined" class="sheet__h"/>
+                    <ui:VisualElement name="cs-unexamined"/>
+                    <ui:VisualElement name="cs-illegal-box">
+                        <ui:Label text="Illegal evidence" class="sheet__h t"/>
+                        <ui:VisualElement name="cs-illegal"/>
+                    </ui:VisualElement>
+                </ui:ScrollView>
+                <ui:VisualElement class="desk__col desk__col--side">
+                    <ui:VisualElement class="grow"/>
+                    <ui:Button name="cs-continue" text="Next case" class="gavel-btn"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="press-screen" class="screen screen--full press">
+                <ui:Label text="Press conference" class="h1 t"/>
+                <ui:VisualElement class="press__card">
+                    <ui:Label name="press-progress" class="desk__hint"/>
+                    <ui:Label name="press-reporter" class="press__reporter"/>
+                    <ui:Label name="press-question" class="press__question"/>
+                    <ui:Label name="press-about" class="desk__hint"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="press-answers" class="press__answers"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="day-summary-screen" class="screen screen--full">
+                <ui:Label name="ds-title" class="h1"/>
+                <ui:Label name="ds-rep" class="h2"/>
+                <ui:ScrollView mode="Vertical" horizontal-scroller-visibility="Hidden" class="grow">
+                    <ui:VisualElement name="ds-cases"/>
+                </ui:ScrollView>
+                <ui:VisualElement class="row row--end">
+                    <ui:Button name="ds-continue" class="btn btn--primary"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="upgrade-screen" class="screen screen--full">
+                <ui:Label name="upgrade-title" text="Day complete" class="h1"/>
+                <ui:Label text="Choose an upgrade" class="h2 t"/>
+                <ui:VisualElement name="upgrade-list" class="upgrade-list"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="end-screen" class="screen screen--full">
+                <ui:Label name="end-title" class="h1"/>
+                <ui:Label name="end-text" class="body"/>
+                <ui:ScrollView mode="Vertical" horizontal-scroller-visibility="Hidden" class="grow">
+                    <ui:VisualElement name="end-paper-box" class="paper paper--end">
+                        <ui:Label text="THE MORNING PAPER" class="paper__masthead t"/>
+                        <ui:VisualElement name="end-paper" class="paper__list"/>
+                    </ui:VisualElement>
+                    <ui:Label text="Your rulings" class="h3 t"/>
+                    <ui:VisualElement name="end-log"/>
+                </ui:ScrollView>
+                <ui:VisualElement class="row row--end">
+                    <ui:Button name="end-restart" text="Play again" class="btn btn--primary t"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="doc-overlay" class="paper-overlay hidden">
+            <ui:VisualElement class="doc-desk">
+                <ui:VisualElement name="doc-tabs" class="doc-tabs"/>
+                <ui:ScrollView mode="Vertical" horizontal-scroller-visibility="Hidden" name="doc-paper" class="big-paper">
+                    <ui:Label name="doc-title" class="big-paper__title"/>
+                    <ui:Label name="doc-header" class="big-paper__header"/>
+                    <ui:VisualElement name="doc-lines"/>
+                    <ui:VisualElement name="doc-screen" class="doc-screen">
+                        <ui:Label name="doc-screen-label" class="doc-screen__label"/>
+                    </ui:VisualElement>
+                </ui:ScrollView>
+                <ui:Button name="doc-close" text="Close" class="btn btn--small paper-close t"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="law-overlay" class="paper-overlay hidden">
+            <ui:VisualElement class="law-book">
+                <ui:ScrollView mode="Vertical" horizontal-scroller-visibility="Hidden" name="law-toc" class="law-book__page law-book__page--left"/>
+                <ui:ScrollView mode="Vertical" horizontal-scroller-visibility="Hidden" class="law-book__page">
+                    <ui:Label name="law-number" class="law-book__number"/>
+                    <ui:Label name="law-title" class="big-paper__title"/>
+                    <ui:Label name="law-body" class="big-paper__line"/>
+                    <ui:VisualElement name="law-elements"/>
+                    <ui:Label name="law-note" class="law-book__note"/>
+                    <ui:Label name="law-penalty" class="law-book__penalty"/>
+                    <ui:Button name="law-apply" class="btn btn--primary law-book__apply"/>
+                </ui:ScrollView>
+                <ui:Button name="law-close" text="Close" class="btn btn--small paper-close t"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="judgment-overlay" class="paper-overlay hidden">
+            <ui:VisualElement class="doc-desk">
+                <ui:ScrollView mode="Vertical" horizontal-scroller-visibility="Hidden" name="judgment-paper" class="big-paper big-paper--judgment">
+                    <ui:Label text="JUDGMENT" class="big-paper__title t"/>
+                    <ui:Label name="jd-case" class="big-paper__header"/>
+                    <ui:Label text="Article applied" class="jd-section t"/>
+                    <ui:Label name="jd-article" class="big-paper__line"/>
+                    <ui:VisualElement name="jd-elements"/>
+                    <ui:VisualElement name="jd-defense-box">
+                        <ui:Label text="Defence raised" class="jd-section t"/>
+                        <ui:Label name="jd-defense" class="big-paper__line"/>
+                        <ui:VisualElement name="jd-defense-elements"/>
+                    </ui:VisualElement>
+                    <ui:Label text="Sentence" class="jd-section t"/>
+                    <ui:Label name="jd-penalty" class="big-paper__muted"/>
+                    <ui:Label name="jd-guide" class="big-paper__muted"/>
+                    <ui:Label name="jd-background" class="big-paper__muted"/>
+                    <ui:VisualElement name="jd-sentences" class="row"/>
+                    <ui:Label name="jd-status" class="jd-status"/>
+                </ui:ScrollView>
+                <ui:VisualElement name="jd-picker" class="jd-picker hidden">
+                    <ui:Label name="jd-picker-title" class="jd-section"/>
+                    <ui:ScrollView mode="Vertical" horizontal-scroller-visibility="Hidden" name="jd-picker-list" class="grow"/>
+                    <ui:Button name="jd-picker-cancel" text="Back" class="btn btn--small t"/>
+                </ui:VisualElement>
+                <ui:Button name="judgment-close" text="Close" class="btn btn--small paper-close t"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="media-overlay" class="media-overlay hidden">
+            <ui:VisualElement class="media-window">
+                <ui:VisualElement class="row">
+                    <ui:Label name="media-title" class="media-title grow"/>
+                    <ui:Button name="media-close" text="Close" class="btn btn--small t"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="media-frame" class="media-frame">
+                    <ui:VisualElement name="media-canvas" class="media-canvas">
+                        <ui:VisualElement class="media-body" picking-mode="Ignore">
+                            <ui:VisualElement class="media-body__head" picking-mode="Ignore"/>
+                            <ui:VisualElement class="media-body__torso" picking-mode="Ignore"/>
+                            <ui:VisualElement class="media-body__arm media-body__arm--l" picking-mode="Ignore"/>
+                            <ui:VisualElement class="media-body__arm media-body__arm--r" picking-mode="Ignore"/>
+                            <ui:VisualElement class="media-body__leg media-body__leg--l" picking-mode="Ignore"/>
+                            <ui:VisualElement class="media-body__leg media-body__leg--r" picking-mode="Ignore"/>
+                        </ui:VisualElement>
+                        <ui:Label name="media-caption" class="media-caption" picking-mode="Ignore"/>
+                        <ui:VisualElement name="media-objects" class="media-objects" picking-mode="Ignore"/>
+                        <ui:Label name="media-stamp" class="media-stamp" picking-mode="Ignore"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="media-controls" class="row media-controls">
+                    <ui:Button name="media-prev" text="&lt;" class="btn btn--small"/>
+                    <ui:Label name="media-counter" class="media-counter"/>
+                    <ui:Button name="media-next" text="&gt;" class="btn btn--small"/>
+                </ui:VisualElement>
+                <ui:Label name="media-note" class="media-note"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="gavel-overlay" class="gavel-overlay hidden">
+            <ui:Label name="gavel-ruling" class="gavel-overlay__ruling"/>
+            <ui:VisualElement class="gavel-stage" picking-mode="Ignore">
+                <ui:VisualElement class="gavel-block" picking-mode="Ignore"/>
+                <ui:VisualElement name="gavel" class="gavel" picking-mode="Ignore">
+                    <ui:VisualElement class="gavel__head" picking-mode="Ignore"/>
+                    <ui:VisualElement class="gavel__handle" picking-mode="Ignore"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="gavel-dots" picking-mode="Ignore">
+                <ui:VisualElement name="gavel-dot-0" class="gavel-dot" picking-mode="Ignore"/>
+                <ui:VisualElement name="gavel-dot-1" class="gavel-dot" picking-mode="Ignore"/>
+                <ui:VisualElement name="gavel-dot-2" class="gavel-dot" picking-mode="Ignore"/>
+            </ui:VisualElement>
+            <ui:Button name="gavel-cancel" text="Back" class="btn btn--small t"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="fader" class="fader" picking-mode="Ignore"/>
+    </ui:VisualElement>
+</ui:UXML>

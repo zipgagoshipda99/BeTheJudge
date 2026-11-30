@@ -1,0 +1,283 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7e1c2a94d3f4e6a8c5d2f1e0a9b8c71, type: 3}
+  m_Name: Day1_Case1
+  m_EditorClassIdentifier: 
+  day: 1
+  order: 1
+  title: "The Missing Bicycle"
+  defendantName: "Tom Reyes"
+  charge: "Theft"
+  chargeExplained: "Theft means taking something that belongs to someone else."
+  severity: 1
+  summary: "A neighbor's expensive bicycle disappeared from her porch on Friday night. Police found it two days later in a garage at Tom's house. Tom is 19 and works at a pizza place."
+  prosecutionStatement: "The camera shows a young man in a red hoodie riding away on the bike. Tom owns a red hoodie. The bike was found in his garage. The answer is simple."
+  defenseStatement: "Tom was at work when the bike was taken. That garage is shared by two families. Lots of people own a red hoodie."
+  evidence:
+  - title: "Doorbell camera photo"
+    submittedBy: 0
+    kind: 0
+    media:
+      frames:
+      - label: "21:14:05"
+        image: {fileID: 0}
+        caption: "Porch at night. A person in a red hoodie rides away on a bike."
+        captionKr: "\ubc24\uc758 \ud604\uad00. \ube68\uac04 \ud6c4\ub4dc\ud2f0\ub97c \uc785\uc740 \uc0ac\ub78c\uc774 \uc790\uc804\uac70\ub97c \ud0c0\uace0 \ub5a0\ub09c\ub2e4."
+        objects:
+        - label: "Rider"
+          labelKr: "\ub77c\uc774\ub354"
+          area: {serializedVersion: 2, x: 0.36, y: 0.3, width: 0.22, height: 0.45}
+          needsZoom: 0
+          isClue: 0
+          note: "A young man in a red hoodie. The hood hides his face."
+          noteKr: "\ube68\uac04 \ud6c4\ub4dc\ud2f0\ub97c \uc785\uc740 \uc80a\uc740 \ub0a8\uc790. \ud6c4\ub4dc\uc5d0 \uac00\ub824 \uc5bc\uad74\uc774 \uc548 \ubcf4\uc778\ub2e4."
+        - label: "Logo"
+          labelKr: "\ub85c\uace0"
+          area: {serializedVersion: 2, x: 0.45, y: 0.4, width: 0.05, height: 0.06}
+          needsZoom: 1
+          isClue: 1
+          note: "A big white logo on the back of the hoodie. Tom's red hoodie has no logo."
+          noteKr: "\ud6c4\ub4dc\ud2f0 \ub4f1\uc5d0 \ucee4\ub2e4\ub780 \ud770\uc0c9 \ub85c\uace0\uac00 \uc788\ub2e4. \ud1b0\uc758 \ube68\uac04 \ud6c4\ub4dc\ud2f0\uc5d0\ub294 \ub85c\uace0\uac00 \uc5c6\ub2e4."
+        - label: "Porch light"
+          labelKr: "\ud604\uad00 \uc870\uba85"
+          area: {serializedVersion: 2, x: 0.08, y: 0.06, width: 0.12, height: 0.12}
+          needsZoom: 0
+          isClue: 0
+          note: "The porch light is on, but the picture is still blurry."
+          noteKr: "\ud604\uad00 \uc870\uba85\uc740 \ucf1c\uc838 \uc788\uc9c0\ub9cc \uc0ac\uc9c4\uc740 \uc5ec\uc804\ud788 \ud750\ub9bf\ud558\ub2e4."
+        - label: "Bike"
+          labelKr: "\uc790\uc804\uac70"
+          area: {serializedVersion: 2, x: 0.3, y: 0.62, width: 0.32, height: 0.25}
+          needsZoom: 0
+          isClue: 0
+          note: "The stolen bike. A silver frame with a basket."
+          noteKr: "\ub3c4\ub09c\ub2f9\ud55c \uc790\uc804\uac70. \uc740\uc0c9 \ud504\ub808\uc784\uc5d0 \ubc14\uad6c\ub2c8\uac00 \ub2ec\ub824 \uc788\ub2e4."
+    summary: "A blurry photo of a person in a red hoodie riding the bike away. Time: 9:14 PM."
+    examinedDetail: "Zoomed in, the thief's hoodie has a big white logo on the back. Tom's red hoodie, taken by police, has no logo at all."
+    collectedIllegally: 0
+    illegalNote: ""
+    korean:
+      title: "\ud604\uad00 \uce74\uba54\ub77c \uc0ac\uc9c4"
+      summary: "\ube68\uac04 \ud6c4\ub4dc\ud2f0\ub97c \uc785\uc740 \uc0ac\ub78c\uc774 \uc790\uc804\uac70\ub97c \ud0c0\uace0 \uac00\ub294 \ud750\ub9bf\ud55c \uc0ac\uc9c4. \uc2dc\uac01: \uc624\ud6c4 9\uc2dc 14\ubd84."
+      examinedDetail: "\ud655\ub300\ud574 \ubcf4\ub2c8 \ubc94\uc778\uc758 \ud6c4\ub4dc\ud2f0 \ub4f1\uc5d0\ub294 \ucee4\ub2e4\ub780 \ud770\uc0c9 \ub85c\uace0\uac00 \uc788\uc2b5\ub2c8\ub2e4. \uacbd\ucc30\uc774 \uac00\uc838\uac04 \ud1b0\uc758 \ube68\uac04 \ud6c4\ub4dc\ud2f0\uc5d0\ub294 \ub85c\uace0\uac00 \uc804\ud600 \uc5c6\uc2b5\ub2c8\ub2e4."
+      illegalNote: ""
+  - title: "Bike found in garage"
+    submittedBy: 0
+    kind: 4
+    summary: "Police found the stolen bike in the garage at Tom's address."
+    examinedDetail: "The house is a duplex. The garage is shared with the family next door, and both families have a key."
+    collectedIllegally: 0
+    illegalNote: ""
+    korean:
+      title: "\ucc28\uace0\uc5d0\uc11c \ubc1c\uacac\ub41c \uc790\uc804\uac70"
+      summary: "\uacbd\ucc30\uc774 \ud1b0\uc758 \uc9d1 \ucc28\uace0\uc5d0\uc11c \ub3c4\ub09c\ub2f9\ud55c \uc790\uc804\uac70\ub97c \ucc3e\uc558\uc2b5\ub2c8\ub2e4."
+      examinedDetail: "\uadf8 \uc9d1\uc740 \ub450 \uac00\uad6c\uac00 \uc0ac\ub294 \uc9d1\uc785\ub2c8\ub2e4. \ucc28\uace0\ub294 \uc606\uc9d1 \uac00\uc871\uacfc \uac19\uc774 \uc4f0\uace0, \ub450 \uac00\uc871 \ubaa8\ub450 \uc5f4\uc1e0\uac00 \uc788\uc2b5\ub2c8\ub2e4."
+      illegalNote: ""
+  - title: "Work shift record"
+    submittedBy: 1
+    kind: 6
+    summary: "The pizza place says Tom worked until 9:30 PM that night."
+    examinedDetail: "The cash register shows Tom personally rang up an order at 9:12 PM, two minutes before the photo. He could not have been on the porch."
+    collectedIllegally: 0
+    illegalNote: ""
+    korean:
+      title: "\uadfc\ubb34 \uae30\ub85d"
+      summary: "\ud53c\uc790 \uac00\uac8c\ub294 \ud1b0\uc774 \uadf8\ub0a0 \ubc24 9\uc2dc 30\ubd84\uae4c\uc9c0 \uc77c\ud588\ub2e4\uace0 \ub9d0\ud569\ub2c8\ub2e4."
+      examinedDetail: "\uacc4\uc0b0\ub300 \uae30\ub85d\uc744 \ubcf4\uba74 \ud1b0\uc774 \uc0ac\uc9c4\ubcf4\ub2e4 2\ubd84 \uc804\uc778 \uc624\ud6c4 9\uc2dc 12\ubd84\uc5d0 \uc9c1\uc811 \uc8fc\ubb38\uc744 \ubc1b\uc558\uc2b5\ub2c8\ub2e4. \uadf8 \uc2dc\uac04\uc5d0 \ud604\uad00\uc5d0 \uc788\uc744 \uc218 \uc5c6\uc5c8\uc2b5\ub2c8\ub2e4."
+      illegalNote: ""
+  truthIsGuilt: 0
+  correctSentence: 0
+  guiltNeedsIllegalEvidence: 0
+  illegalEvidencePenalty: 15
+  truthReveal: "Tom did not do it. The teenage son of the family next door took the bike and hid it in the shared garage."
+  sentencingGuide: "Small theft, first offense: usually a fine."
+  headlineCorrect: "Neighbor's son admits taking bike; Tom Reyes back at work"
+  headlineWrong: "Wrong man punished: neighbor's son confesses to bike theft"
+  headlineLawfulRelease: ""
+  background: "Tom is 19, has no criminal record, and works 30 hours a week to help pay his mother's rent."
+  reactionConvicted: "Tom shouts \"I was at work!\" as he is led away. His mother is crying."
+  reactionReleased: "Tom lets out a long breath. His mother hugs him in the hallway."
+  pressQuestionConvicted: "Judge, Tom Reyes says he was at work that night. Are you sure you punished the right man?"
+  pressQuestionReleased: "Judge, the stolen bike was found in Tom Reyes' garage. Why did you let him walk?"
+  documents:
+  - id: "ind"
+    kind: 0
+    submittedBy: 0
+    title: "Indictment"
+    titleKr: "\uacf5\uc18c\uc7a5"
+    header: "State v. Tom Reyes"
+    headerKr: "\uad6d\uac00 \ub300 \ud1b0 \ub808\uc608\uc2a4"
+    lines:
+    - id: "ind.charge"
+      text: "Charge: Theft (Criminal Code Art. 12)."
+      textKr: "\uc8c4\uba85: \uc808\ub3c4 (\ud615\ubc95 \uc81c12\uc870)."
+    - id: "ind.fact"
+      text: "On Friday at about 21:14, the defendant took a bicycle from the porch of Ellen Park's house."
+      textKr: "\ud53c\uace0\uc778\uc740 \uae08\uc694\uc77c 21\uc2dc 14\ubd84\uacbd, \uc5d8\ub80c \ubc15\uc758 \uc9d1 \ud604\uad00\uc5d0\uc11c \uc790\uc804\uac70 1\ub300\ub97c \uac00\uc838\uac14\ub2e4."
+    - id: "ind.found"
+      text: "Two days later, the bicycle was found in the garage at the defendant's address."
+      textKr: "\uc774\ud2c0 \ub4a4, \uadf8 \uc790\uc804\uac70\ub294 \ud53c\uace0\uc778 \uc8fc\uc18c\uc9c0\uc758 \ucc28\uace0\uc5d0\uc11c \ubc1c\uacac\ub418\uc5c8\ub2e4."
+    media:
+      frames: []
+  - id: "own"
+    kind: 1
+    submittedBy: 0
+    title: "Statement of Ellen Park"
+    titleKr: "\uc5d8\ub80c \ubc15 \uc9c4\uc220\uc11c"
+    header: "Owner of the bicycle"
+    headerKr: "\uc790\uc804\uac70 \uc8fc\uc778"
+    lines:
+    - id: "own.mine"
+      text: "The bike is mine. I bought it in March for $1,200, and I have the receipt."
+      textKr: "\uadf8 \uc790\uc804\uac70\ub294 \uc81c \uac83\uc785\ub2c8\ub2e4. 3\uc6d4\uc5d0 1,200\ub2ec\ub7ec\ub97c \uc8fc\uace0 \uc0c0\uace0 \uc601\uc218\uc99d\ub3c4 \uc788\uc2b5\ub2c8\ub2e4."
+    - id: "own.porch"
+      text: "I left it on my porch around 8 PM on Friday."
+      textKr: "\uae08\uc694\uc77c \uc800\ub141 8\uc2dc\ucbe4 \ud604\uad00\uc5d0 \uc138\uc6cc \ub450\uc5c8\uc2b5\ub2c8\ub2e4."
+    - id: "own.noperm"
+      text: "I never gave anyone permission to take it."
+      textKr: "\ub204\uad6c\uc5d0\uac8c\ub3c4 \uac00\uc838\uac00\ub3c4 \ub41c\ub2e4\uace0 \ud55c \uc801\uc774 \uc5c6\uc2b5\ub2c8\ub2e4."
+    - id: "own.seen"
+      text: "I didn't see who took it. My doorbell camera took a photo."
+      textKr: "\ub204\uac00 \uac00\uc838\uac14\ub294\uc9c0\ub294 \ubabb \ubd24\uc2b5\ub2c8\ub2e4. \ud604\uad00 \uce74\uba54\ub77c\uc5d0 \uc0ac\uc9c4\uc774 \ucc0d\ud614\uc2b5\ub2c8\ub2e4."
+    media:
+      frames: []
+  - id: "pol"
+    kind: 2
+    submittedBy: 0
+    title: "Police report: bicycle recovered"
+    titleKr: "\uacbd\ucc30 \ubcf4\uace0\uc11c: \uc790\uc804\uac70 \ud68c\uc218"
+    header: "Officer J. Hart"
+    headerKr: "\ub2f4\ub2f9 \uacbd\ucc30\uad00 J. \ud558\ud2b8"
+    lines:
+    - id: "pol.garage"
+      text: "The bicycle was found inside the garage at 14 Elm Row, the defendant's address."
+      textKr: "\uc790\uc804\uac70\ub294 \ud53c\uace0\uc778\uc758 \uc8fc\uc18c\uc9c0\uc778 \uc5d8\ub984\ub85c 14\ubc88\uc9c0 \ucc28\uace0 \uc548\uc5d0\uc11c \ubc1c\uacac\ub418\uc5c8\ub2e4."
+    - id: "pol.shared"
+      text: "The house is a duplex. The garage is shared by two households, and both have keys."
+      textKr: "\uadf8 \uc9d1\uc740 \ub450 \uac00\uad6c\uac00 \uc0ac\ub294 \uc9d1\uc774\ub2e4. \ucc28\uace0\ub294 \ub450 \uac00\uad6c\uac00 \ud568\uaed8 \uc4f0\uba70, \ub450 \uac00\uad6c \ubaa8\ub450 \uc5f4\uc1e0\uac00 \uc788\ub2e4."
+    - id: "pol.noprint"
+      text: "No fingerprints were taken from the bicycle."
+      textKr: "\uc790\uc804\uac70\uc5d0\uc11c \uc9c0\ubb38\uc740 \ucc44\ucde8\ud558\uc9c0 \uc54a\uc558\ub2e4."
+    media:
+      frames: []
+  - id: "cam"
+    kind: 4
+    submittedBy: 0
+    title: "Doorbell camera photo"
+    titleKr: "\ud604\uad00 \uce74\uba54\ub77c \uc0ac\uc9c4"
+    header: "Taken automatically at Ellen Park's door"
+    headerKr: "\uc5d8\ub80c \ubc15\uc758 \ud604\uad00\uc5d0\uc11c \uc790\ub3d9\uc73c\ub85c \ucd2c\uc601\ub428"
+    lines: []
+    media:
+      frames:
+      - label: "21:14:05"
+        image: {fileID: 0}
+        caption: "Porch at night. A person in a red hoodie rides away on a bike."
+        captionKr: "\ubc24\uc758 \ud604\uad00. \ube68\uac04 \ud6c4\ub4dc\ud2f0\ub97c \uc785\uc740 \uc0ac\ub78c\uc774 \uc790\uc804\uac70\ub97c \ud0c0\uace0 \ub5a0\ub09c\ub2e4."
+        objects:
+        - id: "cam.rider"
+          label: "Rider"
+          labelKr: "\ub77c\uc774\ub354"
+          area: {serializedVersion: 2, x: 0.36, y: 0.3, width: 0.22, height: 0.45}
+          needsZoom: 0
+          isClue: 0
+          note: "A young man in a red hoodie rides away on the bike. The hood hides his face."
+          noteKr: "\ube68\uac04 \ud6c4\ub4dc\ud2f0\ub97c \uc785\uc740 \uc80a\uc740 \ub0a8\uc790\uac00 \uc790\uc804\uac70\ub97c \ud0c0\uace0 \ub5a0\ub09c\ub2e4. \ud6c4\ub4dc\uc5d0 \uac00\ub824 \uc5bc\uad74\uc774 \uc548 \ubcf4\uc778\ub2e4."
+        - id: "cam.logo"
+          label: "Logo"
+          labelKr: "\ub85c\uace0"
+          area: {serializedVersion: 2, x: 0.45, y: 0.4, width: 0.05, height: 0.06}
+          needsZoom: 1
+          isClue: 0
+          note: "A big white logo on the back of the hoodie."
+          noteKr: "\ud6c4\ub4dc\ud2f0 \ub4f1\uc5d0 \ucee4\ub2e4\ub780 \ud770\uc0c9 \ub85c\uace0\uac00 \uc788\ub2e4."
+        - id: "cam.light"
+          label: "Porch light"
+          labelKr: "\ud604\uad00 \uc870\uba85"
+          area: {serializedVersion: 2, x: 0.08, y: 0.06, width: 0.12, height: 0.12}
+          needsZoom: 0
+          isClue: 0
+          note: "The porch light is on, but the picture is blurry."
+          noteKr: "\ud604\uad00 \uc870\uba85\uc740 \ucf1c\uc838 \uc788\uc9c0\ub9cc \uc0ac\uc9c4\uc740 \ud750\ub9bf\ud558\ub2e4."
+        - id: "cam.bike"
+          label: "Bike"
+          labelKr: "\uc790\uc804\uac70"
+          area: {serializedVersion: 2, x: 0.3, y: 0.62, width: 0.32, height: 0.25}
+          needsZoom: 0
+          isClue: 0
+          note: "The stolen bike: a silver frame with a basket."
+          noteKr: "\ub3c4\ub09c\ub2f9\ud55c \uc790\uc804\uac70. \uc740\uc0c9 \ud504\ub808\uc784\uc5d0 \ubc14\uad6c\ub2c8\uac00 \ub2ec\ub824 \uc788\ub2e4."
+  - id: "seize"
+    kind: 3
+    submittedBy: 0
+    title: "Seizure record"
+    titleKr: "\uc555\uc218 \ubaa9\ub85d"
+    header: "Items taken from the defendant's room"
+    headerKr: "\ud53c\uace0\uc778\uc758 \ubc29\uc5d0\uc11c \uc555\uc218\ud55c \ubb3c\uac74"
+    lines:
+    - id: "seize.hoodie"
+      text: "Item 1: one red hooded sweatshirt. Plain, no logo or print. Size M."
+      textKr: "1\ubc88: \ube68\uac04 \ud6c4\ub4dc\ud2f0 1\ubc8c. \ubb34\ub2ac \uc5c6\uc74c, \ub85c\uace0\ub098 \ud504\ub9b0\ud2b8 \uc5c6\uc74c. M \uc0ac\uc774\uc988."
+    - id: "seize.where"
+      text: "Found in the defendant's bedroom closet."
+      textKr: "\ud53c\uace0\uc778\uc758 \uce68\uc2e4 \uc637\uc7a5\uc5d0\uc11c \ubc1c\uacac."
+    media:
+      frames: []
+  - id: "shift"
+    kind: 3
+    submittedBy: 1
+    title: "Shift record: Luigi's Pizza"
+    titleKr: "\uadfc\ubb34 \uae30\ub85d: \ub8e8\uc774\uc9c0 \ud53c\uc790"
+    header: "Submitted by the defense"
+    headerKr: "\ubcc0\ud638\uc778 \uc81c\ucd9c"
+    lines:
+    - id: "shift.hours"
+      text: "Tom Reyes. Friday shift: 17:00 to 21:30."
+      textKr: "\ud1b0 \ub808\uc608\uc2a4. \uae08\uc694\uc77c \uadfc\ubb34: 17:00 ~ 21:30."
+    - id: "shift.sign"
+      text: "Signed: D. Costa, manager."
+      textKr: "\uc11c\uba85: \ub9e4\ub2c8\uc800 D. \ucf54\uc2a4\ud0c0."
+    media:
+      frames: []
+  chargeStatuteId: "c12"
+  defenseStatuteId: ""
+  proofs:
+  - elementId: "c12.owned"
+    factIds:
+    - "own.mine"
+  - elementId: "c12.took"
+    factIds: []
+  - elementId: "c12.intent"
+    factIds: []
+  unprovenElementId: "c12.took"
+  refutingFactIds:
+  - "cam.logo"
+  - "seize.hoodie"
+  - "pol.shared"
+  korean:
+    title: "\uc0ac\ub77c\uc9c4 \uc790\uc804\uac70"
+    defendantName: "\ud1b0 \ub808\uc608\uc2a4"
+    charge: "\uc808\ub3c4"
+    chargeExplained: "\uc808\ub3c4\ub294 \ub0a8\uc758 \ubb3c\uac74\uc744 \ubab0\ub798 \uac00\uc838\uac00\ub294 \uac83\uc744 \ub9d0\ud569\ub2c8\ub2e4."
+    summary: "\uae08\uc694\uc77c \ubc24, \uc774\uc6c3\uc9d1 \ud604\uad00\uc5d0 \uc788\ub358 \ube44\uc2fc \uc790\uc804\uac70\uac00 \uc0ac\ub77c\uc84c\uc2b5\ub2c8\ub2e4. \uc774\ud2c0 \ub4a4 \uacbd\ucc30\uc740 \ud1b0\uc758 \uc9d1 \ucc28\uace0\uc5d0\uc11c \uc790\uc804\uac70\ub97c \ucc3e\uc558\uc2b5\ub2c8\ub2e4. \ud1b0\uc740 19\uc0b4\uc774\uace0 \ud53c\uc790 \uac00\uac8c\uc5d0\uc11c \uc77c\ud569\ub2c8\ub2e4."
+    prosecutionStatement: "\uce74\uba54\ub77c\uc5d0 \ube68\uac04 \ud6c4\ub4dc\ud2f0\ub97c \uc785\uc740 \uc80a\uc740 \ub0a8\uc790\uac00 \uc790\uc804\uac70\ub97c \ud0c0\uace0 \uac00\ub294 \ubaa8\uc2b5\uc774 \ucc0d\ud614\uc2b5\ub2c8\ub2e4. \ud1b0\uc740 \ube68\uac04 \ud6c4\ub4dc\ud2f0\uac00 \uc788\uc2b5\ub2c8\ub2e4. \uc790\uc804\uac70\ub294 \uadf8\uc758 \ucc28\uace0\uc5d0\uc11c \ub098\uc654\uc2b5\ub2c8\ub2e4. \ub2f5\uc740 \uac04\ub2e8\ud569\ub2c8\ub2e4."
+    defenseStatement: "\uc790\uc804\uac70\uac00 \uc5c6\uc5b4\uc84c\uc744 \ub54c \ud1b0\uc740 \uc77c\ud558\uace0 \uc788\uc5c8\uc2b5\ub2c8\ub2e4. \uadf8 \ucc28\uace0\ub294 \ub450 \uac00\uc871\uc774 \uac19\uc774 \uc501\ub2c8\ub2e4. \ube68\uac04 \ud6c4\ub4dc\ud2f0\ub294 \ub204\uad6c\ub098 \uc785\uc2b5\ub2c8\ub2e4."
+    truthReveal: "\ud1b0\uc740 \ubc94\uc778\uc774 \uc544\ub2c8\uc5c8\uc2b5\ub2c8\ub2e4. \uc606\uc9d1 10\ub300 \uc544\ub4e4\uc774 \uc790\uc804\uac70\ub97c \uac00\uc838\uac00 \uac19\uc774 \uc4f0\ub294 \ucc28\uace0\uc5d0 \uc228\uacbc\uc2b5\ub2c8\ub2e4."
+    sentencingGuide: "\uc791\uc740 \uc808\ub3c4, \ucd08\ubc94: \ubcf4\ud1b5 \ubc8c\uae08."
+    headlineCorrect: "\uc606\uc9d1 \uc544\ub4e4, \uc790\uc804\uac70 \uac00\uc838\uac04 \uac83 \uc778\uc815\u2026 \ud1b0 \ub808\uc608\uc2a4\ub294 \ub2e4\uc2dc \uc77c\ud130\ub85c"
+    headlineWrong: "\uc5c9\ub6b1\ud55c \uc0ac\ub78c \ucc98\ubc8c: \uc606\uc9d1 \uc544\ub4e4\uc774 \uc790\uc804\uac70 \uc808\ub3c4 \uc790\ubc31"
+    headlineLawfulRelease: ""
+    background: "\ud1b0\uc740 19\uc0b4\uc774\uace0 \uc804\uacfc\uac00 \uc5c6\uc2b5\ub2c8\ub2e4. \uc5b4\uba38\ub2c8\uc758 \uc6d4\uc138\ub97c \ub3d5\uae30 \uc704\ud574 \uc77c\uc8fc\uc77c\uc5d0 30\uc2dc\uac04 \uc77c\ud569\ub2c8\ub2e4."
+    reactionConvicted: "\ub04c\ub824 \ub098\uac00\uba70 \ud1b0\uc774 \uc678\uce69\ub2c8\ub2e4. \"\uc800\ub294 \uc77c\ud558\uace0 \uc788\uc5c8\ub2e4\uace0\uc694!\" \uc5b4\uba38\ub2c8\ub294 \uc6b8\uace0 \uc788\uc2b5\ub2c8\ub2e4."
+    reactionReleased: "\ud1b0\uc774 \uae38\uac8c \uc228\uc744 \ub0b4\uc27d\ub2c8\ub2e4. \ubcf5\ub3c4\uc5d0\uc11c \uc5b4\uba38\ub2c8\uac00 \uadf8\ub97c \uaf2d \uc548\uc544\uc90d\ub2c8\ub2e4."
+    pressQuestionConvicted: "\ud310\uc0ac\ub2d8, \ud1b0 \ub808\uc608\uc2a4\ub294 \uadf8\ub0a0 \ubc24 \uc77c\ud558\uace0 \uc788\uc5c8\ub2e4\uace0 \ud569\ub2c8\ub2e4. \uc815\ub9d0 \ub9de\ub294 \uc0ac\ub78c\uc744 \ucc98\ubc8c\ud558\uc2e0 \uac81\ub2c8\uae4c?"
+    pressQuestionReleased: "\ud310\uc0ac\ub2d8, \ub3c4\ub09c\ub2f9\ud55c \uc790\uc804\uac70\uac00 \ud1b0 \ub808\uc608\uc2a4\uc758 \ucc28\uace0\uc5d0\uc11c \ub098\uc654\uc2b5\ub2c8\ub2e4. \uc65c \uadf8\ub97c \ud480\uc5b4\uc8fc\uc168\uc2b5\ub2c8\uae4c?"

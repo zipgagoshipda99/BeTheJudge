@@ -1,0 +1,194 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3d9e8f1a2b44c5d9e0f1a2b3c4d5e6f, type: 3}
+  m_Name: LawBook
+  m_EditorClassIdentifier: 
+  codeName: "Criminal Code"
+  codeNameKr: "\ud615\ubc95"
+  statutes:
+  - id: "c12"
+    number: "Art. 12"
+    kind: 0
+    lesserIncludedIds: []
+    title: "Theft"
+    titleKr: "\uc808\ub3c4"
+    body: "A person who takes away property that belongs to another person shall be punished."
+    bodyKr: "\ub2e4\ub978 \uc0ac\ub78c\uc758 \uc7ac\ubb3c\uc744 \uac00\uc838\uac04 \uc0ac\ub78c\uc740 \ucc98\ubc8c\ud55c\ub2e4."
+    penalty: "Penalty: imprisonment up to 6 years, or a fine up to $10,000."
+    penaltyKr: "\ud615\ubc8c: 6\ub144 \uc774\ud558\uc758 \uc9d5\uc5ed \ub610\ub294 1\ub9cc \ub2ec\ub7ec \uc774\ud558\uc758 \ubc8c\uae08."
+    elements:
+    - id: "c12.owned"
+      concept: "owned"
+      text: "The property belonged to someone else."
+      textKr: "\uadf8 \uc7ac\ubb3c\uc740 \ub2e4\ub978 \uc0ac\ub78c\uc758 \uac83\uc774\uc5c8\ub2e4."
+    - id: "c12.took"
+      concept: "took"
+      text: "The defendant took it away."
+      textKr: "\ud53c\uace0\uc778\uc774 \uadf8\uac83\uc744 \uac00\uc838\uac14\ub2e4."
+    - id: "c12.intent"
+      concept: "intent"
+      text: "The defendant meant to keep it as their own."
+      textKr: "\ud53c\uace0\uc778\uc740 \uadf8\uac83\uc744 \uc790\uae30 \uac83\uc73c\ub85c \uc0bc\uc744 \uc0dd\uac01\uc774\uc5c8\ub2e4."
+  - id: "c13"
+    number: "Art. 13"
+    kind: 0
+    lesserIncludedIds:
+    - "c12"
+    title: "Robbery"
+    titleKr: "\uac15\ub3c4"
+    body: "A person who takes another person's property by violence or threats shall be punished."
+    bodyKr: "\ud3ed\ud589\uc774\ub098 \ud611\ubc15\uc73c\ub85c \ub2e4\ub978 \uc0ac\ub78c\uc758 \uc7ac\ubb3c\uc744 \ube7c\uc557\uc740 \uc0ac\ub78c\uc740 \ucc98\ubc8c\ud55c\ub2e4."
+    penalty: "Penalty: imprisonment of 3 years or more."
+    penaltyKr: "\ud615\ubc8c: 3\ub144 \uc774\uc0c1\uc758 \uc9d5\uc5ed."
+    elements:
+    - id: "c13.owned"
+      concept: "owned"
+      text: "The property belonged to someone else."
+      textKr: "\uadf8 \uc7ac\ubb3c\uc740 \ub2e4\ub978 \uc0ac\ub78c\uc758 \uac83\uc774\uc5c8\ub2e4."
+    - id: "c13.violence"
+      concept: "violence"
+      text: "The defendant used violence or threats."
+      textKr: "\ud53c\uace0\uc778\uc774 \ud3ed\ud589\uc774\ub098 \ud611\ubc15\uc744 \ud588\ub2e4."
+    - id: "c13.took"
+      concept: "took"
+      text: "The defendant took the property by that violence or threat."
+      textKr: "\ud53c\uace0\uc778\uc774 \uadf8 \ud3ed\ud589\uc774\ub098 \ud611\ubc15\uc73c\ub85c \uc7ac\ubb3c\uc744 \ube7c\uc557\uc558\ub2e4."
+  - id: "c14"
+    number: "Art. 14"
+    kind: 0
+    lesserIncludedIds: []
+    title: "Embezzlement"
+    titleKr: "\ud6a1\ub839"
+    body: "A person who keeps or spends, as their own, property that was entrusted to them shall be punished."
+    bodyKr: "\ub9e1\uc544 \ub454 \ub2e4\ub978 \uc0ac\ub78c\uc758 \uc7ac\ubb3c\uc744 \uc790\uae30 \uac83\ucc98\ub7fc \uc4f0\uac70\ub098 \ub3cc\ub824\uc8fc\uc9c0 \uc54a\uc740 \uc0ac\ub78c\uc740 \ucc98\ubc8c\ud55c\ub2e4."
+    penalty: "Penalty: imprisonment up to 5 years, or a fine up to $15,000."
+    penaltyKr: "\ud615\ubc8c: 5\ub144 \uc774\ud558\uc758 \uc9d5\uc5ed \ub610\ub294 1\ub9cc 5\ucc9c \ub2ec\ub7ec \uc774\ud558\uc758 \ubc8c\uae08."
+    elements:
+    - id: "c14.entrusted"
+      concept: "entrusted"
+      text: "The property was entrusted to the defendant."
+      textKr: "\uadf8 \uc7ac\ubb3c\uc740 \ud53c\uace0\uc778\uc5d0\uac8c \ub9e1\uaca8\uc838 \uc788\uc5c8\ub2e4."
+    - id: "c14.kept"
+      concept: "kept"
+      text: "The defendant kept or spent it as their own."
+      textKr: "\ud53c\uace0\uc778\uc774 \uadf8\uac83\uc744 \uc790\uae30 \uac83\ucc98\ub7fc \uc4f0\uac70\ub098 \ub3cc\ub824\uc8fc\uc9c0 \uc54a\uc558\ub2e4."
+  - id: "c20"
+    number: "Art. 20"
+    kind: 0
+    lesserIncludedIds: []
+    title: "Assault"
+    titleKr: "\ud3ed\ud589"
+    body: "A person who uses force on another person shall be punished."
+    bodyKr: "\ub2e4\ub978 \uc0ac\ub78c\uc758 \ubab8\uc5d0 \ud798\uc744 \uac00\ud55c \uc0ac\ub78c\uc740 \ucc98\ubc8c\ud55c\ub2e4."
+    penalty: "Penalty: imprisonment up to 2 years, or a fine up to $5,000."
+    penaltyKr: "\ud615\ubc8c: 2\ub144 \uc774\ud558\uc758 \uc9d5\uc5ed \ub610\ub294 5\ucc9c \ub2ec\ub7ec \uc774\ud558\uc758 \ubc8c\uae08."
+    elements:
+    - id: "c20.force"
+      concept: "force"
+      text: "The defendant used force on the victim."
+      textKr: "\ud53c\uace0\uc778\uc774 \ud53c\ud574\uc790\uc5d0\uac8c \ud798\uc744 \uac00\ud588\ub2e4."
+    - id: "c20.intent"
+      concept: "intent"
+      text: "The defendant did it on purpose."
+      textKr: "\ud53c\uace0\uc778\uc740 \uc77c\ubd80\ub7ec \uadf8\ub807\uac8c \ud588\ub2e4."
+  - id: "c21"
+    number: "Art. 21"
+    kind: 0
+    lesserIncludedIds:
+    - "c20"
+    title: "Bodily injury"
+    titleKr: "\uc0c1\ud574"
+    body: "A person who injures another person's body shall be punished."
+    bodyKr: "\ub2e4\ub978 \uc0ac\ub78c\uc758 \ubab8\uc744 \ub2e4\uce58\uac8c \ud55c \uc0ac\ub78c\uc740 \ucc98\ubc8c\ud55c\ub2e4."
+    penalty: "Penalty: imprisonment up to 7 years, or a fine up to $10,000."
+    penaltyKr: "\ud615\ubc8c: 7\ub144 \uc774\ud558\uc758 \uc9d5\uc5ed \ub610\ub294 1\ub9cc \ub2ec\ub7ec \uc774\ud558\uc758 \ubc8c\uae08."
+    elements:
+    - id: "c21.force"
+      concept: "force"
+      text: "The defendant used force on the victim."
+      textKr: "\ud53c\uace0\uc778\uc774 \ud53c\ud574\uc790\uc5d0\uac8c \ud798\uc744 \uac00\ud588\ub2e4."
+    - id: "c21.injured"
+      concept: "injured"
+      text: "The victim was injured by that force."
+      textKr: "\uadf8 \ud798 \ub54c\ubb38\uc5d0 \ud53c\ud574\uc790\uac00 \ub2e4\ucce4\ub2e4."
+    - id: "c21.intent"
+      concept: "intent"
+      text: "The defendant did it on purpose."
+      textKr: "\ud53c\uace0\uc778\uc740 \uc77c\ubd80\ub7ec \uadf8\ub807\uac8c \ud588\ub2e4."
+  - id: "d5"
+    number: "Art. 5"
+    kind: 1
+    lesserIncludedIds: []
+    title: "Self-defence"
+    titleKr: "\uc815\ub2f9\ubc29\uc704"
+    body: "An act done to defend oneself or others against a present, unlawful attack is not punished, if the force used was reasonable."
+    bodyKr: "\uc9c0\uae08 \uc77c\uc5b4\ub098\uace0 \uc788\ub294 \ubd80\ub2f9\ud55c \uacf5\uaca9\uc73c\ub85c\ubd80\ud130 \uc790\uc2e0\uc774\ub098 \ub2e4\ub978 \uc0ac\ub78c\uc744 \uc9c0\ud0a4\uae30 \uc704\ud55c \ud589\uc704\ub294, \uc4f4 \ud798\uc774 \uc801\uc808\ud588\ub2e4\uba74 \ucc98\ubc8c\ud558\uc9c0 \uc54a\ub294\ub2e4."
+    penalty: ""
+    penaltyKr: ""
+    elements:
+    - id: "d5.attack"
+      concept: ""
+      text: "There was a present, unlawful attack on the defendant."
+      textKr: "\ud53c\uace0\uc778\uc5d0 \ub300\ud55c \ubd80\ub2f9\ud55c \uacf5\uaca9\uc774 \uc9c0\uae08 \uc77c\uc5b4\ub098\uace0 \uc788\uc5c8\ub2e4."
+    - id: "d5.defend"
+      concept: ""
+      text: "The defendant acted to stop that attack."
+      textKr: "\ud53c\uace0\uc778\uc740 \uadf8 \uacf5\uaca9\uc744 \ub9c9\uc73c\ub824\uace0 \ud589\ub3d9\ud588\ub2e4."
+    - id: "d5.reasonable"
+      concept: ""
+      text: "The force the defendant used was reasonable."
+      textKr: "\ud53c\uace0\uc778\uc774 \uc4f4 \ud798\uc740 \uc801\uc808\ud588\ub2e4."
+  - id: "d6"
+    number: "Art. 6"
+    kind: 1
+    lesserIncludedIds: []
+    title: "Necessity"
+    titleKr: "\uae34\uae09\ud53c\ub09c"
+    body: "An act done to avoid a present danger is not punished, if it was the only way out and caused less harm than it avoided."
+    bodyKr: "\uc9c0\uae08 \ub2e5\uce5c \uc704\ud5d8\uc744 \ud53c\ud558\uae30 \uc704\ud55c \ud589\uc704\ub294, \ub2e4\ub978 \ubc29\ubc95\uc774 \uc5c6\uc5c8\uace0 \ud53c\ud55c \ud53c\ud574\ubcf4\ub2e4 \ub07c\uce5c \ud53c\ud574\uac00 \uc791\ub2e4\uba74 \ucc98\ubc8c\ud558\uc9c0 \uc54a\ub294\ub2e4."
+    penalty: ""
+    penaltyKr: ""
+    elements:
+    - id: "d6.danger"
+      concept: ""
+      text: "There was a present danger."
+      textKr: "\uc9c0\uae08 \ub2e5\uce5c \uc704\ud5d8\uc774 \uc788\uc5c8\ub2e4."
+    - id: "d6.onlyway"
+      concept: ""
+      text: "There was no other way to avoid it."
+      textKr: "\uadf8 \uc704\ud5d8\uc744 \ud53c\ud560 \ub2e4\ub978 \ubc29\ubc95\uc774 \uc5c6\uc5c8\ub2e4."
+    - id: "d6.lessharm"
+      concept: ""
+      text: "The harm caused was smaller than the harm avoided."
+      textKr: "\ub07c\uce5c \ud53c\ud574\uac00 \ud53c\ud55c \ud53c\ud574\ubcf4\ub2e4 \uc791\uc558\ub2e4."
+  - id: "r30"
+    number: "Art. 30"
+    kind: 2
+    lesserIncludedIds: []
+    title: "Burden of proof"
+    titleKr: "\uc99d\uba85 \ucc45\uc784"
+    body: "The prosecution must prove every element of the crime. If any element is not proven beyond reasonable doubt, the court shall find the defendant not guilty."
+    bodyKr: "\uac80\uc0ac\ub294 \ubc94\uc8c4\uc758 \ubaa8\ub4e0 \uc694\uac74\uc744 \uc99d\uba85\ud574\uc57c \ud55c\ub2e4. \uc5b4\ub290 \ud558\ub098\ub77c\ub3c4 \ud569\ub9ac\uc801 \uc758\uc2ec \uc5c6\uc774 \uc99d\uba85\ub418\uc9c0 \uc54a\uc73c\uba74 \ubc95\uc6d0\uc740 \ubb34\uc8c4\ub97c \uc120\uace0\ud55c\ub2e4."
+    penalty: ""
+    penaltyKr: ""
+    elements: []
+  - id: "r31"
+    number: "Art. 31"
+    kind: 2
+    lesserIncludedIds: []
+    title: "Illegally collected evidence"
+    titleKr: "\uc704\ubc95\ud558\uac8c \uc218\uc9d1\ub41c \uc99d\uac70"
+    body: "Evidence collected in breach of the law cannot be used to prove guilt."
+    bodyKr: "\ubc95\uc744 \uc5b4\uae30\uace0 \uc218\uc9d1\ud55c \uc99d\uac70\ub294 \uc720\uc8c4\uc758 \uc99d\uac70\ub85c \uc4f8 \uc218 \uc5c6\ub2e4."
+    penalty: ""
+    penaltyKr: ""
+    elements: []

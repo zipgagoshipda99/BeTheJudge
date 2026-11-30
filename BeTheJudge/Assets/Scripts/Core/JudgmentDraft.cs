@@ -1,0 +1,142 @@
+using System.Collections.Generic;
+using System.Linq;
+
+namespace BeTheJudge
+{
+    public enum DraftVerdict
+    {
+        Incomplete,          // something is missing; the gavel won't come down
+        Guilty,              // every element of the offense is backed by a fact, and a sentence is chosen
+        NotGuiltyNoProof,    // at least one element is marked "not proven"
+        NotGuiltyJustified   // a justification (e.g. self-defence) is applied and all its elements are backed
+    }
+
+    /// <summary>
+    /// The judgment the player writes: which article applies, which fact backs each element,
+    /// which elements are not proven, an optional justification, and the sentence.
+    /// Pure data + completeness rules; whether it is RIGHT is JudgmentChecker's job.
+    /// </summary>
+    public class JudgmentDraft
+    {
+        public string OffenseId { get; private set; }
+        /// <summary>The article the prosecution charged. The offense can only be this or a lesser crime it includes.</summary>
+        public string ChargeId => charge?.id;
+        public bool IsReduced => charge != null && OffenseId != charge.id;
+        public string JustificationId { get; private set; }
+        public SentenceTier? Sentence { get; private set; }
+
+        readonly Dictionary<string, string> cited = new();   // elementId -> factId (offense or justification)
+        readonly HashSet<string> unproven = new();            // offense elementIds marked "not proven"
+        Statute charge;
+        Statute offense;
+
+        /// <summary>Starts the judgment from the indictment: the charged article is applied.</summary>
+        public void Begin(Statute chargedArticle)
+        {
+            cited.Clear();
+            unproven.Clear();
+            charge = chargedArticle;
+            offense = chargedArticle;
+            OffenseId = chargedArticle?.id;
+        }
+
+        /// <summary>The court may only find the charged crime or a lighter crime it contains (never heavier, never unrelated).</summary>
+        public bool CanReduceTo(Statute s) =>
+            charge != null && s != null && s.kind == StatuteKind.Offense &&
+            (s.id == charge.id || charge.lesserIncludedIds.Contains(s.id));
+
+        /// <summary>
+        /// Corrects the offense. Citations and "not proven" marks move to the element with the same concept;
+        /// marks on elements the new article doesn't have are dropped.
+        /// </summary>
+        public bool ReduceTo(Statute s)
+        {
+            if (!CanReduceTo(s)) return false;
+            if (s.id == OffenseId) return true;
+            foreach (var oldEl in offense.elements)
+            {
+                var newEl = string.IsNullOrEmpty(oldEl.concept) ? null : s.elements.Find(e => e.concept == oldEl.concept);
+                if (newEl != null && cited.TryGetValue(oldEl.id, out var fact)) cited[newEl.id] = fact;
+                if (newEl != null && unproven.Contains(oldEl.id)) unproven.Add(newEl.id);
+                cited.Remove(oldEl.id);
+                unproven.Remove(oldEl.id);
+            }
+            offense = s;
+            OffenseId = s.id;
+            return true;
+        }
+
+        public void ApplyStatute(Statute s)
+        {
+            // Offenses change only through Begin / ReduceTo; this applies a defence (e.g. self-defence).
+            if (s == null || s.kind != StatuteKind.Justification || JustificationId == s.id) return;
+            if (JustificationId != null) ClearElementsOf(JustificationId);
+            JustificationId = s.id;
+        }
+
+        public void RemoveJustification()
+        {
+            if (JustificationId != null) ClearElementsOf(JustificationId);
+            JustificationId = null;
+        }
+
+        void ClearElementsOf(string statuteId)
+        {
+            foreach (var key in cited.Keys.Where(k => k.StartsWith(statuteId + ".")).ToList()) cited.Remove(key);
+            unproven.RemoveWhere(k => k.StartsWith(statuteId + "."));
+        }
+
+        public void Cite(string elementId, string factId) => cited[elementId] = factId;
+        public void Uncite(string elementId) => cited.Remove(elementId);
+        public string CitedFact(string elementId) => cited.TryGetValue(elementId, out var f) ? f : null;
+        public IEnumerable<string> CitingElements(string factId) => cited.Where(kv => kv.Value == factId).Select(kv => kv.Key);
+
+        public void SetUnproven(string elementId, bool value)
+        {
+            if (value) unproven.Add(elementId);
+            else unproven.Remove(elementId);
+        }
+
+        public bool IsUnproven(string elementId) => unproven.Contains(elementId);
+        public IEnumerable<string> UnprovenElements => unproven;
+
+        public void SetSentence(SentenceTier? tier) => Sentence = tier;
+
+        public DraftVerdict Evaluate(LawBook book)
+        {
+            var offense = book.Find(OffenseId);
+            if (offense == null) return DraftVerdict.Incomplete;
+
+            var justification = book.Find(JustificationId);
+            if (justification != null && justification.elements.All(e => cited.ContainsKey(e.id)))
+                return DraftVerdict.NotGuiltyJustified;
+
+            if (offense.elements.Any(e => unproven.Contains(e.id)))
+                return DraftVerdict.NotGuiltyNoProof;
+
+            if (offense.elements.All(e => cited.ContainsKey(e.id)) && Sentence.HasValue)
+                return DraftVerdict.Guilty;
+
+            return DraftVerdict.Incomplete;
+        }
+
+        /// <summary>Converts the draft into the verdict the scoring rules understand.</summary>
+        public DraftRuling ToDecision(LawBook book) => new(Evaluate(book), Sentence ?? SentenceTier.Fine);
+    }
+
+    /// <summary>The bare ruling taken from a finished draft.</summary>
+    public readonly struct DraftRuling
+    {
+        public readonly DraftVerdict Verdict;
+        public readonly SentenceTier Sentence;
+
+        public DraftRuling(DraftVerdict verdict, SentenceTier sentence)
+        {
+            Verdict = verdict;
+            Sentence = sentence;
+        }
+
+        public bool Guilty => Verdict == DraftVerdict.Guilty;
+        public JudgeDecision AsJudgeDecision => new() { guilty = Guilty, sentence = Sentence };
+    }
+}

@@ -1,0 +1,64 @@
+using System.Linq;
+
+namespace BeTheJudge
+{
+    /// <summary>
+    /// Scores a written judgment against the case's hidden answer key.
+    /// The verdict itself is scored by VerdictJudge (same numbers as before); this class adds
+    /// points for the REASONING: right article, real proof for each element, pinpointing what can't be proven.
+    /// </summary>
+    public static class JudgmentChecker
+    {
+        const int HeavierThanProven = -20;
+        const int LighterThanProven = -8;
+        const int CorrectedCharge = 5;
+        const int WeakProofPerElement = -3;
+        const int PinpointedMissingProof = 3;
+        const int CitedContradiction = 2;
+
+        public static VerdictResult Evaluate(CaseModel c, JudgmentDraft draft, LawBook book, SaveData run)
+        {
+            var decision = draft.ToDecision(book);
+            var result = VerdictJudge.Evaluate(c, decision.AsJudgeDecision, illegalEvidenceAdmitted: false, run);
+            var offense = book.Find(draft.OffenseId);
+
+            if (decision.Verdict == DraftVerdict.Guilty && offense != null && c.truthIsGuilt)
+            {
+                var correct = book.Find(c.CorrectStatuteId);
+                if (correct != null && offense.id != correct.id)
+                {
+                    // Convicted under the wrong article: the charged crime when only a lesser one was proven, or the reverse.
+                    // VerdictJudge already credited a "right verdict" (and sentence/press bonuses); a wrong charge earns none of them.
+                    result.outcome = VerdictOutcome.WrongCharge;
+                    result.breakdown.RemoveAll(l => l.Points > 0);
+                    bool heavier = offense.lesserIncludedIds.Contains(correct.id);
+                    result.breakdown.Add(heavier
+                        ? new ScoreLine("Convicted of a heavier crime than proven", HeavierThanProven)
+                        : new ScoreLine("Convicted of a lighter crime than proven", LighterThanProven));
+                }
+                else
+                {
+                    if (correct != null && correct.id != c.chargeStatuteId)
+                        result.breakdown.Add(new ScoreLine("Corrected the charge", CorrectedCharge));
+                    foreach (var e in offense.elements.Where(e => !c.ProvesElement(e.id, draft.CitedFact(e.id))))
+                    {
+                        var element = e;
+                        result.breakdown.Add(new ScoreLine("Weak proof for: {0}", WeakProofPerElement, () => element.Text));
+                    }
+                }
+            }
+
+            if (decision.Verdict == DraftVerdict.NotGuiltyNoProof && !c.truthIsGuilt)
+            {
+                if (draft.IsUnproven(c.unprovenElementId))
+                {
+                    result.breakdown.Add(new ScoreLine("Pinpointed what could not be proven", PinpointedMissingProof));
+                    if (c.refutingFactIds.Contains(draft.CitedFact(c.unprovenElementId)))
+                        result.breakdown.Add(new ScoreLine("Cited the evidence that contradicts the charge", CitedContradiction));
+                }
+            }
+
+            return result;
+        }
+    }
+}

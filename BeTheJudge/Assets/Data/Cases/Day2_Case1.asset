@@ -1,0 +1,420 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7e1c2a94d3f4e6a8c5d2f1e0a9b8c71, type: 3}
+  m_Name: Day2_Case1
+  m_EditorClassIdentifier: 
+  day: 1
+  order: 2
+  title: "The Parking Lot Fight"
+  defendantName: "Derek Holt"
+  charge: "Bodily injury"
+  chargeExplained: "Injuring someone on purpose. Self-defence counts only if you were being attacked."
+  severity: 2
+  summary: "Outside a bar, Derek punched another man, Paul, and broke his nose. Derek says Paul attacked him first and he was only defending himself."
+  prosecutionStatement: "Derek walked up to Paul and hit him in the face. Paul needed surgery. This was an attack, not self-defense."
+  defenseStatement: "Paul swung first. Derek's friend saw everything. And Paul has a history of fighting. Derek only protected himself."
+  evidence:
+  - title: "Hospital report"
+    submittedBy: 0
+    kind: 2
+    summary: "Paul's nose was broken and needed surgery."
+    examinedDetail: "The injury matches a single hard punch. It does not show who started the fight."
+    collectedIllegally: 0
+    illegalNote: ""
+    korean:
+      title: "\ubcd1\uc6d0 \uc9c4\ub2e8\uc11c"
+      summary: "\ud3f4\uc740 \ucf54\ubf08\uac00 \ubd80\ub7ec\uc838 \uc218\uc220\uc774 \ud544\uc694\ud588\uc2b5\ub2c8\ub2e4."
+      examinedDetail: "\ubd80\uc0c1\uc740 \uac15\ud55c \uc8fc\uba39 \ud55c \ubc29\uacfc \uc77c\uce58\ud569\ub2c8\ub2e4. \ud558\uc9c0\ub9cc \ub204\uac00 \uc2f8\uc6c0\uc744 \uc2dc\uc791\ud588\ub294\uc9c0\ub294 \uc54c\ub824\uc8fc\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4."
+      illegalNote: ""
+  - title: "Friend's witness statement"
+    submittedBy: 1
+    kind: 5
+    summary: "Derek's friend says Paul swung first."
+    examinedDetail: "Phone records show the friend was texting at that moment, sitting in a car about 30 meters away."
+    collectedIllegally: 0
+    illegalNote: ""
+    korean:
+      title: "\uce5c\uad6c\uc758 \ubaa9\uaca9 \uc9c4\uc220"
+      summary: "\ub370\ub9ad\uc758 \uce5c\uad6c\ub294 \ud3f4\uc774 \uba3c\uc800 \uc8fc\uba39\uc744 \ud718\ub458\ub800\ub2e4\uace0 \ub9d0\ud569\ub2c8\ub2e4."
+      examinedDetail: "\ud1b5\ud654 \uae30\ub85d\uc744 \ubcf4\uba74 \uce5c\uad6c\ub294 \uadf8 \uc21c\uac04 \uc57d 30\ubbf8\ud130 \ub5a8\uc5b4\uc9c4 \ucc28 \uc548\uc5d0\uc11c \ubb38\uc790\ub97c \ubcf4\ub0b4\uace0 \uc788\uc5c8\uc2b5\ub2c8\ub2e4."
+      illegalNote: ""
+  - title: "Parking lot camera"
+    submittedBy: 0
+    kind: 1
+    media:
+      frames:
+      - label: "23:41:02"
+        image: {fileID: 0}
+        caption: "Derek walks across the lot toward Paul."
+        captionKr: "\ub370\ub9ad\uc774 \uc8fc\ucc28\uc7a5\uc744 \uac00\ub85c\uc9c8\ub7ec \ud3f4\uc5d0\uac8c \uac78\uc5b4\uac04\ub2e4."
+        objects:
+        - label: "Derek"
+          labelKr: "\ub370\ub9ad"
+          area: {serializedVersion: 2, x: 0.2, y: 0.25, width: 0.14, height: 0.55}
+          needsZoom: 0
+          isClue: 0
+          note: "He walks fast, straight at Paul."
+          noteKr: "\ud3f4\uc744 \ud5a5\ud574 \uace7\uc7a5, \ube60\ub974\uac8c \uac77\ub294\ub2e4."
+        - label: "Derek's hands"
+          labelKr: "\ub370\ub9ad\uc758 \uc190"
+          area: {serializedVersion: 2, x: 0.24, y: 0.52, width: 0.05, height: 0.06}
+          needsZoom: 1
+          isClue: 1
+          note: "His fists are already clenched."
+          noteKr: "\uc8fc\uba39\uc744 \uc774\ubbf8 \uaf49 \uc950\uace0 \uc788\ub2e4."
+        - label: "Paul"
+          labelKr: "\ud3f4"
+          area: {serializedVersion: 2, x: 0.65, y: 0.25, width: 0.14, height: 0.55}
+          needsZoom: 0
+          isClue: 0
+          note: "Paul has his back turned."
+          noteKr: "\ud3f4\uc740 \ub4f1\uc744 \ub3cc\ub9ac\uace0 \uc788\ub2e4."
+      - label: "23:41:06"
+        image: {fileID: 0}
+        caption: "Paul turns around."
+        captionKr: "\ud3f4\uc774 \ub4a4\ub3cc\uc544\ubcf8\ub2e4."
+        objects:
+        - label: "Paul"
+          labelKr: "\ud3f4"
+          area: {serializedVersion: 2, x: 0.58, y: 0.25, width: 0.14, height: 0.55}
+          needsZoom: 0
+          isClue: 0
+          note: "He looks surprised."
+          noteKr: "\ub180\ub780 \ud45c\uc815\uc774\ub2e4."
+        - label: "Car"
+          labelKr: "\uc790\ub3d9\ucc28"
+          area: {serializedVersion: 2, x: 0.05, y: 0.4, width: 0.18, height: 0.25}
+          needsZoom: 0
+          isClue: 1
+          note: "A car about 30 m away. Someone inside is looking down at a phone."
+          noteKr: "\uc57d 30\ubbf8\ud130 \ub5a8\uc5b4\uc9c4 \ucc28. \uc548\uc5d0 \uc788\ub294 \uc0ac\ub78c\uc774 \ud734\ub300\ud3f0\uc744 \ub0b4\ub824\ub2e4\ubcf4\uace0 \uc788\ub2e4."
+      - label: "23:41:07"
+        image: {fileID: 0}
+        caption: "Paul raises both hands and steps back."
+        captionKr: "\ud3f4\uc774 \ub450 \uc190\uc744 \ub4e4\uace0 \ub4a4\ub85c \ubb3c\ub7ec\uc120\ub2e4."
+        objects:
+        - label: "Paul's hands"
+          labelKr: "\ud3f4\uc758 \uc190"
+          area: {serializedVersion: 2, x: 0.62, y: 0.22, width: 0.06, height: 0.07}
+          needsZoom: 1
+          isClue: 1
+          note: "Palms open, facing out. Not fists."
+          noteKr: "\uc190\ubc14\ub2e5\uc744 \ud3b4\uc11c \uc55e\uc73c\ub85c \ubcf4\uc774\uace0 \uc788\ub2e4. \uc8fc\uba39\uc774 \uc544\ub2c8\ub2e4."
+        - label: "Derek"
+          labelKr: "\ub370\ub9ad"
+          area: {serializedVersion: 2, x: 0.45, y: 0.25, width: 0.14, height: 0.55}
+          needsZoom: 0
+          isClue: 0
+          note: "Derek keeps coming."
+          noteKr: "\ub370\ub9ad\uc774 \uacc4\uc18d \ub2e4\uac00\uc628\ub2e4."
+      - label: "23:41:08"
+        image: {fileID: 0}
+        caption: "Derek punches Paul. Paul falls."
+        captionKr: "\ub370\ub9ad\uc774 \ud3f4\uc744 \ub54c\ub9b0\ub2e4. \ud3f4\uc774 \uc4f0\ub7ec\uc9c4\ub2e4."
+        objects:
+        - label: "Paul"
+          labelKr: "\ud3f4"
+          area: {serializedVersion: 2, x: 0.6, y: 0.55, width: 0.2, height: 0.25}
+          needsZoom: 0
+          isClue: 0
+          note: "One punch. He goes down."
+          noteKr: "\uc8fc\uba39 \ud55c \ubc29\uc5d0 \uc4f0\ub7ec\uc9c4\ub2e4."
+    summary: "Camera footage of the fight from across the lot."
+    examinedDetail: "Derek walks toward Paul. Paul raises both hands, palms open, and steps back. Then Derek punches him."
+    collectedIllegally: 0
+    illegalNote: ""
+    korean:
+      title: "\uc8fc\ucc28\uc7a5 CCTV"
+      summary: "\uc8fc\ucc28\uc7a5 \uac74\ub108\ud3b8\uc5d0\uc11c \ucc0d\ud78c \uc2f8\uc6c0 \uc601\uc0c1."
+      examinedDetail: "\ub370\ub9ad\uc774 \ud3f4\uc5d0\uac8c \ub2e4\uac00\uac11\ub2c8\ub2e4. \ud3f4\uc740 \ub450 \uc190\uc744 \ud3b4\uc11c \ub4e4\uace0 \ub4a4\ub85c \ubb3c\ub7ec\uc12d\ub2c8\ub2e4. \uadf8\ub54c \ub370\ub9ad\uc774 \uc8fc\uba39\uc744 \ub0a0\ub9bd\ub2c8\ub2e4."
+      illegalNote: ""
+  - title: "Paul's past"
+    submittedBy: 1
+    kind: 6
+    summary: "Paul was once arrested for a bar fight."
+    examinedDetail: "That was 8 years ago, in another city. It says nothing about what happened this night."
+    collectedIllegally: 0
+    illegalNote: ""
+    korean:
+      title: "\ud3f4\uc758 \uacfc\uac70"
+      summary: "\ud3f4\uc740 \uc608\uc804\uc5d0 \uc220\uc9d1 \uc2f8\uc6c0\uc73c\ub85c \uccb4\ud3ec\ub41c \uc801\uc774 \uc788\uc2b5\ub2c8\ub2e4."
+      examinedDetail: "8\ub144 \uc804, \ub2e4\ub978 \ub3c4\uc2dc\uc5d0\uc11c \uc788\uc5c8\ub358 \uc77c\uc785\ub2c8\ub2e4. \uc774\ub0a0 \ubc24 \ubb34\uc2a8 \uc77c\uc774 \uc788\uc5c8\ub294\uc9c0\uc640\ub294 \uad00\uacc4\uac00 \uc5c6\uc2b5\ub2c8\ub2e4."
+      illegalNote: ""
+  truthIsGuilt: 1
+  correctSentence: 1
+  guiltNeedsIllegalEvidence: 0
+  illegalEvidencePenalty: 15
+  truthReveal: "Derek started it. He was angry about an argument inside the bar. It was his first offense and no weapon was used, so probation was the fair sentence."
+  sentencingGuide: "Real injury, no weapon, first offense: usually probation."
+  headlineCorrect: "Bar puncher gets probation, ordered to take anger classes"
+  headlineWrong: "Victim of parking lot punch: \"The court didn't even watch the video\""
+  headlineLawfulRelease: ""
+  background: "Derek has no criminal record. His boss says he is a hard worker but has a short temper."
+  reactionConvicted: "Derek clenches his jaw. Paul, his nose still bandaged, stares straight ahead."
+  reactionReleased: "Derek's friend claps once in the back row. Paul stands up and walks out without a word."
+  pressQuestionConvicted: "Judge, Derek Holt says he was only defending himself. Why didn't you believe him?"
+  pressQuestionReleased: "Judge, Paul needed surgery after that punch. Why does the man who threw it go free?"
+  documents:
+  - id: "ind"
+    kind: 0
+    submittedBy: 0
+    title: "Indictment"
+    titleKr: "\uacf5\uc18c\uc7a5"
+    header: "State v. Derek Holt"
+    headerKr: "\uad6d\uac00 \ub300 \ub370\ub9ad \ud640\ud2b8"
+    lines:
+    - id: "ind.charge"
+      text: "Charge: Bodily injury (Criminal Code Art. 21)."
+      textKr: "\uc8c4\uba85: \uc0c1\ud574 (\ud615\ubc95 \uc81c21\uc870)."
+    - id: "ind.fact"
+      text: "At about 23:41, in the parking lot of the Red Lantern bar, the defendant punched Paul Grant in the face and broke his nose."
+      textKr: "\ud53c\uace0\uc778\uc740 23\uc2dc 41\ubd84\uacbd \ub808\ub4dc \ub79c\ud134 \uc220\uc9d1 \uc8fc\ucc28\uc7a5\uc5d0\uc11c \ud3f4 \uadf8\ub79c\ud2b8\uc758 \uc5bc\uad74\uc744 \uc8fc\uba39\uc73c\ub85c \ub54c\ub824 \ucf54\ubf08\ub97c \ubd80\ub7ec\ub728\ub838\ub2e4."
+    media:
+      frames: []
+  - id: "paul"
+    kind: 1
+    submittedBy: 0
+    title: "Statement of Paul Grant"
+    titleKr: "\ud3f4 \uadf8\ub79c\ud2b8 \uc9c4\uc220\uc11c"
+    header: "Victim"
+    headerKr: "\ud53c\ud574\uc790"
+    lines:
+    - id: "paul.argue"
+      text: "We argued inside the bar about a game of pool."
+      textKr: "\uc220\uc9d1 \uc548\uc5d0\uc11c \ub2f9\uad6c \uac8c\uc784 \ub54c\ubb38\uc5d0 \ub9d0\ub2e4\ud23c\uc744 \ud588\uc2b5\ub2c8\ub2e4."
+    - id: "paul.hands"
+      text: "When he came at me in the parking lot, I put my hands up and backed away."
+      textKr: "\uc8fc\ucc28\uc7a5\uc5d0\uc11c \uadf8\uac00 \uc800\ud55c\ud14c \ub2e4\uac00\uc62c \ub54c, \uc800\ub294 \ub450 \uc190\uc744 \ub4e4\uace0 \ub4a4\ub85c \ubb3c\ub7ec\uc130\uc2b5\ub2c8\ub2e4."
+    - id: "paul.once"
+      text: "He hit me once. I fell and couldn't get up."
+      textKr: "\uadf8\uac00 \uc800\ub97c \ud55c \ubc88 \ub54c\ub838\uc2b5\ub2c8\ub2e4. \uc800\ub294 \uc4f0\ub7ec\uc838\uc11c \uc77c\uc5b4\ub098\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4."
+    media:
+      frames: []
+  - id: "derek"
+    kind: 1
+    submittedBy: 1
+    title: "Statement of Derek Holt"
+    titleKr: "\ub370\ub9ad \ud640\ud2b8 \uc9c4\uc220\uc11c"
+    header: "Defendant"
+    headerKr: "\ud53c\uace0\uc778"
+    lines:
+    - id: "derek.first"
+      text: "Paul swung at me first. I only defended myself."
+      textKr: "\ud3f4\uc774 \uba3c\uc800 \uc8fc\uba39\uc744 \ud718\ub458\ub800\uc2b5\ub2c8\ub2e4. \uc800\ub294 \uc81c \ubab8\uc744 \uc9c0\ucf30\uc744 \ubfd0\uc785\ub2c8\ub2e4."
+    - id: "derek.beers"
+      text: "I had two beers that night."
+      textKr: "\uadf8\ub0a0 \ubc24 \ub9e5\uc8fc\ub97c \ub450 \uc794 \ub9c8\uc168\uc2b5\ub2c8\ub2e4."
+    - id: "derek.sorry"
+      text: "I didn't mean to break his nose."
+      textKr: "\ucf54\ubf08\ub97c \ubd80\ub7ec\ub728\ub9ac\ub824\ub358 \uac74 \uc544\ub2c8\uc5c8\uc2b5\ub2c8\ub2e4."
+    media:
+      frames: []
+  - id: "mark"
+    kind: 1
+    submittedBy: 1
+    title: "Statement of Mark Lowe"
+    titleKr: "\ub9c8\ud06c \ub85c\uc6b0 \uc9c4\uc220\uc11c"
+    header: "Witness, friend of the defendant"
+    headerKr: "\uc99d\uc778, \ud53c\uace0\uc778\uc758 \uce5c\uad6c"
+    lines:
+    - id: "mark.saw"
+      text: "I saw Paul throw the first punch."
+      textKr: "\ud3f4\uc774 \uba3c\uc800 \uc8fc\uba39\uc744 \ub0a0\ub9ac\ub294 \uac78 \ubd24\uc2b5\ub2c8\ub2e4."
+    - id: "mark.car"
+      text: "I was sitting in my car at the time, about 30 meters away."
+      textKr: "\uadf8\ub54c \uc800\ub294 30\ubbf8\ud130\ucbe4 \ub5a8\uc5b4\uc9c4 \uc81c \ucc28 \uc548\uc5d0 \uc549\uc544 \uc788\uc5c8\uc2b5\ub2c8\ub2e4."
+    media:
+      frames: []
+  - id: "med"
+    kind: 5
+    submittedBy: 0
+    title: "Medical report"
+    titleKr: "\uc0c1\ud574 \uc9c4\ub2e8\uc11c"
+    header: "City Hospital emergency room"
+    headerKr: "\uc2dc\ub9bd\ubcd1\uc6d0 \uc751\uae09\uc2e4"
+    lines:
+    - id: "med.note"
+      text: "Both men were examined after the fight."
+      textKr: "\uc2f8\uc6c0 \ud6c4 \ub450 \uc0ac\ub78c \ubaa8\ub450 \uc9c4\ucc30\uc744 \ubc1b\uc558\ub2e4."
+    media:
+      frames:
+      - label: "Paul Grant"
+        image: {fileID: 0}
+        caption: "Body chart: Paul Grant (victim)"
+        captionKr: "\uc2e0\uccb4 \ubd80\uc704\ub3c4: \ud3f4 \uadf8\ub79c\ud2b8 (\ud53c\ud574\uc790)"
+        objects:
+        - id: "med.nose"
+          label: "Nose"
+          labelKr: "\ucf54"
+          area: {serializedVersion: 2, x: 0.47, y: 0.11, width: 0.06, height: 0.05}
+          needsZoom: 0
+          isClue: 0
+          note: "Broken nasal bone. 4 weeks to heal. Needs surgery."
+          noteKr: "\ucf54\ubf08 \uace8\uc808. \uc804\uce58 4\uc8fc. \uc218\uc220 \ud544\uc694."
+        - id: "med.paul_hands"
+          label: "Hands"
+          labelKr: "\uc190"
+          area: {serializedVersion: 2, x: 0.585, y: 0.53, width: 0.05, height: 0.06}
+          needsZoom: 1
+          isClue: 0
+          note: "No bruises on his knuckles or hands."
+          noteKr: "\uc8fc\uba39 \uad00\uc808\uacfc \uc190\uc5d0 \uba4d\uc774 \uc5c6\ub2e4."
+      - label: "Derek Holt"
+        image: {fileID: 0}
+        caption: "Body chart: Derek Holt (defendant)"
+        captionKr: "\uc2e0\uccb4 \ubd80\uc704\ub3c4: \ub370\ub9ad \ud640\ud2b8 (\ud53c\uace0\uc778)"
+        objects:
+        - id: "med.derek_knuckles"
+          label: "Right hand"
+          labelKr: "\uc624\ub978\uc190"
+          area: {serializedVersion: 2, x: 0.585, y: 0.53, width: 0.05, height: 0.06}
+          needsZoom: 1
+          isClue: 0
+          note: "Bruised knuckles on the right hand, from a hard punch."
+          noteKr: "\uc624\ub978\uc190 \uc8fc\uba39 \uad00\uc808\uc5d0 \uba4d. \uc138\uac8c \ub54c\ub9b0 \ud754\uc801."
+        - id: "med.derek_face"
+          label: "Face and body"
+          labelKr: "\uc5bc\uad74\uacfc \ubab8"
+          area: {serializedVersion: 2, x: 0.42, y: 0.08, width: 0.16, height: 0.45}
+          needsZoom: 0
+          isClue: 0
+          note: "No injuries to his face or body."
+          noteKr: "\uc5bc\uad74\uacfc \ubab8\uc5d0 \ub2e4\uce5c \uacf3\uc774 \uc5c6\ub2e4."
+  - id: "cctv"
+    kind: 4
+    submittedBy: 0
+    title: "Parking lot CCTV"
+    titleKr: "\uc8fc\ucc28\uc7a5 CCTV"
+    header: "Red Lantern bar, camera 2"
+    headerKr: "\ub808\ub4dc \ub79c\ud134 \uc220\uc9d1, 2\ubc88 \uce74\uba54\ub77c"
+    lines: []
+    media:
+      frames:
+      - label: "23:41:02"
+        image: {fileID: 0}
+        caption: "Derek walks across the lot toward Paul."
+        captionKr: "\ub370\ub9ad\uc774 \uc8fc\ucc28\uc7a5\uc744 \uac00\ub85c\uc9c8\ub7ec \ud3f4\uc5d0\uac8c \uac78\uc5b4\uac04\ub2e4."
+        objects:
+        - id: "cctv.walk"
+          label: "Derek"
+          labelKr: "\ub370\ub9ad"
+          area: {serializedVersion: 2, x: 0.2, y: 0.25, width: 0.14, height: 0.55}
+          needsZoom: 0
+          isClue: 0
+          note: "He walks fast, straight at Paul."
+          noteKr: "\ud3f4\uc744 \ud5a5\ud574 \uace7\uc7a5, \ube60\ub974\uac8c \uac77\ub294\ub2e4."
+        - id: "cctv.fists"
+          label: "Derek's hands"
+          labelKr: "\ub370\ub9ad\uc758 \uc190"
+          area: {serializedVersion: 2, x: 0.24, y: 0.52, width: 0.05, height: 0.06}
+          needsZoom: 1
+          isClue: 0
+          note: "His fists are already clenched."
+          noteKr: "\uc8fc\uba39\uc744 \uc774\ubbf8 \uaf49 \uc950\uace0 \uc788\ub2e4."
+        - id: "cctv.paulback"
+          label: "Paul"
+          labelKr: "\ud3f4"
+          area: {serializedVersion: 2, x: 0.65, y: 0.25, width: 0.14, height: 0.55}
+          needsZoom: 0
+          isClue: 0
+          note: "Paul has his back turned."
+          noteKr: "\ud3f4\uc740 \ub4f1\uc744 \ub3cc\ub9ac\uace0 \uc788\ub2e4."
+      - label: "23:41:06"
+        image: {fileID: 0}
+        caption: "Paul turns around."
+        captionKr: "\ud3f4\uc774 \ub4a4\ub3cc\uc544\ubcf8\ub2e4."
+        objects:
+        - id: "cctv.turn"
+          label: "Paul"
+          labelKr: "\ud3f4"
+          area: {serializedVersion: 2, x: 0.58, y: 0.25, width: 0.14, height: 0.55}
+          needsZoom: 0
+          isClue: 0
+          note: "He looks surprised."
+          noteKr: "\ub180\ub780 \ud45c\uc815\uc774\ub2e4."
+        - id: "cctv.car"
+          label: "Car"
+          labelKr: "\uc790\ub3d9\ucc28"
+          area: {serializedVersion: 2, x: 0.05, y: 0.4, width: 0.18, height: 0.25}
+          needsZoom: 0
+          isClue: 0
+          note: "A car about 30 m away. The man inside is looking down at a phone."
+          noteKr: "\uc57d 30\ubbf8\ud130 \ub5a8\uc5b4\uc9c4 \ucc28. \uc548\uc5d0 \uc788\ub294 \ub0a8\uc790\ub294 \ud734\ub300\ud3f0\uc744 \ub0b4\ub824\ub2e4\ubcf4\uace0 \uc788\ub2e4."
+      - label: "23:41:07"
+        image: {fileID: 0}
+        caption: "Paul raises both hands and steps back."
+        captionKr: "\ud3f4\uc774 \ub450 \uc190\uc744 \ub4e4\uace0 \ub4a4\ub85c \ubb3c\ub7ec\uc120\ub2e4."
+        objects:
+        - id: "cctv.palms"
+          label: "Paul's hands"
+          labelKr: "\ud3f4\uc758 \uc190"
+          area: {serializedVersion: 2, x: 0.62, y: 0.22, width: 0.06, height: 0.07}
+          needsZoom: 1
+          isClue: 0
+          note: "Palms open, facing out. Not fists."
+          noteKr: "\uc190\ubc14\ub2e5\uc744 \ud3b4\uc11c \uc55e\uc73c\ub85c \ubcf4\uc774\uace0 \uc788\ub2e4. \uc8fc\uba39\uc774 \uc544\ub2c8\ub2e4."
+        - id: "cctv.coming"
+          label: "Derek"
+          labelKr: "\ub370\ub9ad"
+          area: {serializedVersion: 2, x: 0.45, y: 0.25, width: 0.14, height: 0.55}
+          needsZoom: 0
+          isClue: 0
+          note: "Derek keeps coming at him."
+          noteKr: "\ub370\ub9ad\uc774 \uacc4\uc18d \uadf8\uc5d0\uac8c \ub2e4\uac00\uac04\ub2e4."
+      - label: "23:41:08"
+        image: {fileID: 0}
+        caption: "Derek punches Paul. Paul falls."
+        captionKr: "\ub370\ub9ad\uc774 \ud3f4\uc744 \ub54c\ub9b0\ub2e4. \ud3f4\uc774 \uc4f0\ub7ec\uc9c4\ub2e4."
+        objects:
+        - id: "cctv.punch"
+          label: "The punch"
+          labelKr: "\uc8fc\uba39"
+          area: {serializedVersion: 2, x: 0.5, y: 0.2, width: 0.25, height: 0.45}
+          needsZoom: 0
+          isClue: 0
+          note: "One hard punch to Paul's face. He goes down."
+          noteKr: "\ud3f4\uc758 \uc5bc\uad74\uc5d0 \uac15\ud55c \uc8fc\uba39 \ud55c \ubc29. \uadf8\ub300\ub85c \uc4f0\ub7ec\uc9c4\ub2e4."
+  chargeStatuteId: "c21"
+  defenseStatuteId: "d5"
+  proofs:
+  - elementId: "c21.force"
+    factIds:
+    - "cctv.punch"
+    - "med.derek_knuckles"
+    - "paul.once"
+  - elementId: "c21.injured"
+    factIds:
+    - "med.nose"
+  - elementId: "c21.intent"
+    factIds:
+    - "cctv.fists"
+    - "cctv.coming"
+  unprovenElementId: ""
+  refutingFactIds: []
+  korean:
+    title: "\uc8fc\ucc28\uc7a5 \uc2f8\uc6c0"
+    defendantName: "\ub370\ub9ad \ud640\ud2b8"
+    charge: "\uc0c1\ud574"
+    chargeExplained: "\uc77c\ubd80\ub7ec \ub0a8\uc744 \ub2e4\uce58\uac8c \ud558\ub294 \uac83\uc785\ub2c8\ub2e4. \uc815\ub2f9\ubc29\uc704\ub294 \ub0b4\uac00 \uba3c\uc800 \uacf5\uaca9\ub2f9\ud588\uc744 \ub54c\ub9cc \uc778\uc815\ub429\ub2c8\ub2e4."
+    summary: "\uc220\uc9d1 \ubc16\uc5d0\uc11c \ub370\ub9ad\uc774 \ud3f4\uc774\ub77c\ub294 \ub0a8\uc790\ub97c \ub54c\ub824 \ucf54\ubf08\ub97c \ubd80\ub7ec\ub728\ub838\uc2b5\ub2c8\ub2e4. \ub370\ub9ad\uc740 \ud3f4\uc774 \uba3c\uc800 \uacf5\uaca9\ud574\uc11c \uc790\uc2e0\uc744 \uc9c0\ucf30\uc744 \ubfd0\uc774\ub77c\uace0 \ub9d0\ud569\ub2c8\ub2e4."
+    prosecutionStatement: "\ub370\ub9ad\uc740 \ud3f4\uc5d0\uac8c \uac78\uc5b4\uac00\uc11c \uc5bc\uad74\uc744 \ub54c\ub838\uc2b5\ub2c8\ub2e4. \ud3f4\uc740 \uc218\uc220\uae4c\uc9c0 \ubc1b\uc558\uc2b5\ub2c8\ub2e4. \uc774\uac74 \uc815\ub2f9\ubc29\uc704\uac00 \uc544\ub2c8\ub77c \uacf5\uaca9\uc785\ub2c8\ub2e4."
+    defenseStatement: "\ud3f4\uc774 \uba3c\uc800 \uc8fc\uba39\uc744 \ud718\ub458\ub800\uc2b5\ub2c8\ub2e4. \ub370\ub9ad\uc758 \uce5c\uad6c\uac00 \ubaa8\ub4e0 \uac78 \ubd24\uc2b5\ub2c8\ub2e4. \uac8c\ub2e4\uac00 \ud3f4\uc740 \uc2f8\uc6c0\uc744 \ud55c \uc804\ub825\uc774 \uc788\uc2b5\ub2c8\ub2e4. \ub370\ub9ad\uc740 \uc790\uc2e0\uc744 \uc9c0\ucf30\uc744 \ubfd0\uc785\ub2c8\ub2e4."
+    truthReveal: "\ub370\ub9ad\uc774 \uba3c\uc800 \uc2dc\uc791\ud588\uc2b5\ub2c8\ub2e4. \uc220\uc9d1 \uc548\uc5d0\uc11c\uc758 \ub9d0\ub2e4\ud23c \ub54c\ubb38\uc5d0 \ud654\uac00 \ub098 \uc788\uc5c8\uc2b5\ub2c8\ub2e4. \ucd08\ubc94\uc774\uace0 \ubb34\uae30\ub97c \uc4f0\uc9c0 \uc54a\uc558\uae30 \ub54c\ubb38\uc5d0 \ubcf4\ud638\uad00\ucc30\uc774 \uc54c\ub9de\uc740 \ud615\ub7c9\uc774\uc5c8\uc2b5\ub2c8\ub2e4."
+    sentencingGuide: "\uc2e4\uc81c \ubd80\uc0c1, \ubb34\uae30 \uc5c6\uc74c, \ucd08\ubc94: \ubcf4\ud1b5 \ubcf4\ud638\uad00\ucc30."
+    headlineCorrect: "\uc8fc\ucc28\uc7a5 \ud3ed\ud589\ubc94\uc5d0 \ubcf4\ud638\uad00\ucc30\u2026 \ubd84\ub178 \uc870\uc808 \uc218\uc5c5 \uba85\ub839"
+    headlineWrong: "\uc8fc\ucc28\uc7a5 \ud3ed\ud589 \ud53c\ud574\uc790 \"\ubc95\uc6d0\uc740 \uc601\uc0c1\ub3c4 \uc548 \ubcf8 \uac83 \uac19\ub2e4\""
+    headlineLawfulRelease: ""
+    background: "\ub370\ub9ad\uc740 \uc804\uacfc\uac00 \uc5c6\uc2b5\ub2c8\ub2e4. \uadf8\uc758 \uc0c1\uc0ac\ub294 \uc131\uc2e4\ud558\uc9c0\ub9cc \uc6b1\ud558\ub294 \uc131\uaca9\uc774 \uc788\ub2e4\uace0 \ub9d0\ud569\ub2c8\ub2e4."
+    reactionConvicted: "\ub370\ub9ad\uc774 \uc774\ub97c \uc545\ubb45\ub2c8\ub2e4. \uc544\uc9c1 \ucf54\uc5d0 \ubd95\ub300\ub97c \uac10\uc740 \ud3f4\uc740 \uc55e\ub9cc \ubc14\ub77c\ubd05\ub2c8\ub2e4."
+    reactionReleased: "\ub4b7\uc904\uc5d0\uc11c \ub370\ub9ad\uc758 \uce5c\uad6c\uac00 \ubc15\uc218\ub97c \ud55c \ubc88 \uce69\ub2c8\ub2e4. \ud3f4\uc740 \uc544\ubb34 \ub9d0 \uc5c6\uc774 \uc77c\uc5b4\ub098 \ubc95\uc815\uc744 \ub098\uac11\ub2c8\ub2e4."
+    pressQuestionConvicted: "\ud310\uc0ac\ub2d8, \ub370\ub9ad \ud640\ud2b8\ub294 \uc790\uc2e0\uc744 \uc9c0\ucf30\uc744 \ubfd0\uc774\ub77c\uace0 \ud569\ub2c8\ub2e4. \uc65c \uadf8\uc758 \ub9d0\uc744 \ubbff\uc9c0 \uc54a\uc73c\uc168\uc2b5\ub2c8\uae4c?"
+    pressQuestionReleased: "\ud310\uc0ac\ub2d8, \ud3f4\uc740 \uadf8 \uc8fc\uba39\uc5d0 \ub9de\uace0 \uc218\uc220\uae4c\uc9c0 \ubc1b\uc558\uc2b5\ub2c8\ub2e4. \uc65c \ub54c\ub9b0 \uc0ac\ub78c\uc740 \ud480\ub824\ub0a9\ub2c8\uae4c?"

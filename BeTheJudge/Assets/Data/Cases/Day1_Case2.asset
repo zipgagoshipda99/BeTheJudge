@@ -1,0 +1,178 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7e1c2a94d3f4e6a8c5d2f1e0a9b8c71, type: 3}
+  m_Name: Day1_Case2
+  m_EditorClassIdentifier: 
+  day: 2
+  order: 1
+  title: "Shoplifting at Greenway Market"
+  defendantName: "Maria Lopez"
+  charge: "Shoplifting"
+  chargeExplained: "Shoplifting means taking items from a store without paying."
+  severity: 1
+  summary: "Maria, 34, walked out of a grocery store with baby formula and bread worth $38 without paying. A guard stopped her outside. She lost her job two months ago."
+  prosecutionStatement: "She hid the items and walked out. Shoplifting is a growing problem. The court should send a strong message with prison time."
+  defenseStatement: "Maria was stressed and her baby was crying. She simply forgot to pay. This was an honest mistake, not a crime."
+  evidence:
+  - title: "Store camera video"
+    submittedBy: 0
+    kind: 1
+    media:
+      frames:
+      - label: "14:02:10"
+        image: {fileID: 0}
+        caption: "Aisle 3. Maria takes baby formula and bread from the shelf."
+        captionKr: "3\ubc88 \ud1b5\ub85c. \ub9c8\ub9ac\uc544\uac00 \uc120\ubc18\uc5d0\uc11c \ubd84\uc720\uc640 \ube75\uc744 \uc9d1\ub294\ub2e4."
+        objects:
+        - label: "Maria"
+          labelKr: "\ub9c8\ub9ac\uc544"
+          area: {serializedVersion: 2, x: 0.4, y: 0.2, width: 0.18, height: 0.6}
+          needsZoom: 0
+          isClue: 0
+          note: "Her face is clearly visible."
+          noteKr: "\uc5bc\uad74\uc774 \uc120\uba85\ud558\uac8c \ubcf4\uc778\ub2e4."
+        - label: "Shelf"
+          labelKr: "\uc120\ubc18"
+          area: {serializedVersion: 2, x: 0.7, y: 0.1, width: 0.25, height: 0.7}
+          needsZoom: 0
+          isClue: 0
+          note: "Baby formula, $24 a can."
+          noteKr: "\ubd84\uc720, \ud55c \ud1b5\uc5d0 24\ub2ec\ub7ec."
+      - label: "14:02:41"
+        image: {fileID: 0}
+        caption: "Maria puts the items into her bag."
+        captionKr: "\ub9c8\ub9ac\uc544\uac00 \ubb3c\uac74\uc744 \uac00\ubc29\uc5d0 \ub123\ub294\ub2e4."
+        objects:
+        - label: "Bag"
+          labelKr: "\uac00\ubc29"
+          area: {serializedVersion: 2, x: 0.44, y: 0.5, width: 0.14, height: 0.18}
+          needsZoom: 0
+          isClue: 1
+          note: "She pushes the items deep into the bag and zips it shut."
+          noteKr: "\ubb3c\uac74\uc744 \uac00\ubc29 \uae4a\uc219\uc774 \ubc00\uc5b4 \ub123\uace0 \uc9c0\ud37c\ub97c \ub05d\uae4c\uc9c0 \uc7a0\uadfc\ub2e4."
+        - label: "Maria"
+          labelKr: "\ub9c8\ub9ac\uc544"
+          area: {serializedVersion: 2, x: 0.38, y: 0.15, width: 0.18, height: 0.4}
+          needsZoom: 0
+          isClue: 0
+          note: "She keeps her head down."
+          noteKr: "\uace0\uac1c\ub97c \uc219\uc774\uace0 \uc788\ub2e4."
+      - label: "14:03:05"
+        image: {fileID: 0}
+        caption: "Maria walks toward the exit with an empty cart."
+        captionKr: "\ub9c8\ub9ac\uc544\uac00 \ube48 \uce74\ud2b8\ub97c \ubc00\uba70 \ucd9c\uad6c \ucabd\uc73c\ub85c \uac77\ub294\ub2e4."
+        objects:
+        - label: "Maria's head"
+          labelKr: "\ub9c8\ub9ac\uc544\uc758 \uace0\uac1c"
+          area: {serializedVersion: 2, x: 0.5, y: 0.18, width: 0.06, height: 0.08}
+          needsZoom: 1
+          isClue: 1
+          note: "She looks back at the registers. Twice."
+          noteKr: "\uacc4\uc0b0\ub300 \ucabd\uc744 \ub3cc\uc544\ubcf8\ub2e4. \ub450 \ubc88."
+        - label: "Child seat"
+          labelKr: "\uce74\ud2b8 \uc544\uae30 \uc758\uc790"
+          area: {serializedVersion: 2, x: 0.32, y: 0.55, width: 0.06, height: 0.06}
+          needsZoom: 1
+          isClue: 1
+          note: "The child seat in the cart is empty. No baby is with her."
+          noteKr: "\uce74\ud2b8\uc758 \uc544\uae30 \uc758\uc790\ub294 \ube44\uc5b4 \uc788\ub2e4. \uc544\uae30\ub294 \ud568\uaed8 \uc788\uc9c0 \uc54a\ub2e4."
+        - label: "Exit"
+          labelKr: "\ucd9c\uad6c"
+          area: {serializedVersion: 2, x: 0.8, y: 0.2, width: 0.15, height: 0.6}
+          needsZoom: 0
+          isClue: 0
+          note: "The automatic doors."
+          noteKr: "\uc790\ub3d9\ubb38."
+      - label: "14:03:12"
+        image: {fileID: 0}
+        caption: "Maria walks out past the registers."
+        captionKr: "\ub9c8\ub9ac\uc544\uac00 \uacc4\uc0b0\ub300\ub97c \uc9c0\ub098 \ubc16\uc73c\ub85c \ub098\uac04\ub2e4."
+        objects:
+        - label: "Register"
+          labelKr: "\uacc4\uc0b0\ub300"
+          area: {serializedVersion: 2, x: 0.15, y: 0.35, width: 0.25, height: 0.35}
+          needsZoom: 0
+          isClue: 0
+          note: "Nobody at the register looks up."
+          noteKr: "\uacc4\uc0b0\ub300 \uc9c1\uc6d0\uc740 \uace0\uac1c\ub97c \ub4e4\uc9c0 \uc54a\ub294\ub2e4."
+        - label: "Maria"
+          labelKr: "\ub9c8\ub9ac\uc544"
+          area: {serializedVersion: 2, x: 0.6, y: 0.25, width: 0.15, height: 0.55}
+          needsZoom: 0
+          isClue: 0
+          note: "She walks fast."
+          noteKr: "\ube60\ub974\uac8c \uac77\ub294\ub2e4."
+    summary: "Video shows Maria putting formula and bread in her bag and walking past the registers."
+    examinedDetail: "The video is clear and her face is visible. She clearly takes the items."
+    collectedIllegally: 0
+    illegalNote: ""
+    korean:
+      title: "\ub9c8\ud2b8 CCTV \uc601\uc0c1"
+      summary: "\ub9c8\ub9ac\uc544\uac00 \ubd84\uc720\uc640 \ube75\uc744 \uac00\ubc29\uc5d0 \ub123\uace0 \uacc4\uc0b0\ub300\ub97c \uc9c0\ub098\uac00\ub294 \uc601\uc0c1."
+      examinedDetail: "\uc601\uc0c1\uc740 \uc120\uba85\ud558\uace0 \uc5bc\uad74\ub3c4 \ubcf4\uc785\ub2c8\ub2e4. \uadf8\ub140\uac00 \ubb3c\uac74\uc744 \uac00\uc838\uac00\ub294 \uac83\uc774 \ubd84\uba85\ud569\ub2c8\ub2e4."
+      illegalNote: ""
+  - title: "Maria's explanation"
+    submittedBy: 1
+    kind: 5
+    summary: "Maria says her baby was crying and she forgot to pay."
+    examinedDetail: "On the video, Maria looks back at the exit twice before leaving. Her baby is not with her. Her sister was watching the baby at home."
+    collectedIllegally: 0
+    illegalNote: ""
+    korean:
+      title: "\ub9c8\ub9ac\uc544\uc758 \ud574\uba85"
+      summary: "\ub9c8\ub9ac\uc544\ub294 \uc544\uae30\uac00 \uc6b8\uc5b4\uc11c \uacc4\uc0b0\ud558\ub294 \uac78 \uc78a\uc5c8\ub2e4\uace0 \ub9d0\ud569\ub2c8\ub2e4."
+      examinedDetail: "\uc601\uc0c1 \uc18d \ub9c8\ub9ac\uc544\ub294 \ub098\uac00\uae30 \uc804\uc5d0 \ucd9c\uad6c \ucabd\uc744 \ub450 \ubc88 \ub3cc\uc544\ubd05\ub2c8\ub2e4. \uc544\uae30\ub294 \ud568\uaed8 \uc788\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4. \uadf8\ub0a0 \uc544\uae30\ub294 \uc9d1\uc5d0\uc11c \uc5b8\ub2c8\uac00 \ub3cc\ubcf4\uace0 \uc788\uc5c8\uc2b5\ub2c8\ub2e4."
+      illegalNote: ""
+  - title: "Clean record and job loss"
+    submittedBy: 1
+    kind: 6
+    summary: "Maria has never been in trouble before. She was laid off two months ago."
+    examinedDetail: "A letter from her old employer confirms the layoff. Her record is completely clean."
+    collectedIllegally: 0
+    illegalNote: ""
+    korean:
+      title: "\uae68\ub057\ud55c \uc804\uacfc \uae30\ub85d\uacfc \uc2e4\uc9c1"
+      summary: "\ub9c8\ub9ac\uc544\ub294 \ud55c \ubc88\ub3c4 \ubb38\uc81c\ub97c \uc77c\uc73c\ud0a8 \uc801\uc774 \uc5c6\uc2b5\ub2c8\ub2e4. \ub450 \ub2ec \uc804\uc5d0 \ud574\uace0\ub410\uc2b5\ub2c8\ub2e4."
+      examinedDetail: "\uc608\uc804 \ud68c\uc0ac\uc758 \ud3b8\uc9c0\ub85c \ud574\uace0 \uc0ac\uc2e4\uc774 \ud655\uc778\ub429\ub2c8\ub2e4. \uc804\uacfc \uae30\ub85d\uc740 \uc804\ud600 \uc5c6\uc2b5\ub2c8\ub2e4."
+      illegalNote: ""
+  truthIsGuilt: 1
+  correctSentence: 0
+  guiltNeedsIllegalEvidence: 0
+  illegalEvidencePenalty: 15
+  truthReveal: "Maria did take the items on purpose. She had run out of money. It was her first offense and the value was small: a fine was the fair sentence."
+  sentencingGuide: "First offense, small value, no violence: usually a fine."
+  headlineCorrect: "Mother fined for $38 grocery theft; charity offers help"
+  headlineWrong: "Store says shoplifting \"basically legal now\" after judge's ruling"
+  headlineLawfulRelease: ""
+  background: "Maria is a single mother. She has never been in trouble before and has applied for 14 jobs since she was laid off."
+  reactionConvicted: "Maria nods quietly and looks at the floor. A charity worker in the back row writes something down."
+  reactionReleased: "Maria covers her mouth with her hand. The store manager shakes his head and walks out."
+  pressQuestionConvicted: "Judge, she's a jobless mother who took baby formula. Was punishing her really necessary?"
+  pressQuestionReleased: "Judge, the store camera shows her taking the items. Are you saying shoplifting is fine now?"
+  korean:
+    title: "\uadf8\ub9b0\uc6e8\uc774 \ub9c8\ud2b8 \uc808\ub3c4"
+    defendantName: "\ub9c8\ub9ac\uc544 \ub85c\ud398\uc988"
+    charge: "\ubb3c\uac74 \ud6d4\uce58\uae30 (\uc0c1\uc810 \uc808\ub3c4)"
+    chargeExplained: "\uc0c1\uc810 \uc808\ub3c4\ub294 \uac00\uac8c \ubb3c\uac74\uc744 \ub3c8\uc744 \ub0b4\uc9c0 \uc54a\uace0 \uac00\uc9c0\uace0 \ub098\uac00\ub294 \uac83\uc785\ub2c8\ub2e4."
+    summary: "34\uc0b4 \ub9c8\ub9ac\uc544\ub294 38\ub2ec\ub7ec\uc5b4\uce58 \ubd84\uc720\uc640 \ube75\uc744 \uacc4\uc0b0\ud558\uc9c0 \uc54a\uace0 \ub9c8\ud2b8\ub97c \ub098\uc130\uc2b5\ub2c8\ub2e4. \uacbd\ube44\uc6d0\uc774 \ubc16\uc5d0\uc11c \uadf8\ub140\ub97c \ubd99\uc7a1\uc558\uc2b5\ub2c8\ub2e4. \uadf8\ub140\ub294 \ub450 \ub2ec \uc804\uc5d0 \uc77c\uc790\ub9ac\ub97c \uc783\uc5c8\uc2b5\ub2c8\ub2e4."
+    prosecutionStatement: "\uadf8\ub140\ub294 \ubb3c\uac74\uc744 \uc228\uae30\uace0 \ubc16\uc73c\ub85c \ub098\uac14\uc2b5\ub2c8\ub2e4. \uc0c1\uc810 \uc808\ub3c4\ub294 \uc810\uc810 \ub298\uace0 \uc788\uc2b5\ub2c8\ub2e4. \ubc95\uc6d0\uc740 \uc9d5\uc5ed\ud615\uc73c\ub85c \uac15\ud55c \uba54\uc2dc\uc9c0\ub97c \ubcf4\ub0b4\uc57c \ud569\ub2c8\ub2e4."
+    defenseStatement: "\ub9c8\ub9ac\uc544\ub294 \uc9c0\uccd0 \uc788\uc5c8\uace0 \uc544\uae30\uac00 \uc6b8\uace0 \uc788\uc5c8\uc2b5\ub2c8\ub2e4. \uadf8\ub0e5 \uacc4\uc0b0\ud558\ub294 \uac78 \uae5c\ube61\ud588\uc744 \ubfd0\uc785\ub2c8\ub2e4. \ubc94\uc8c4\uac00 \uc544\ub2c8\ub77c \uc2e4\uc218\uc785\ub2c8\ub2e4."
+    truthReveal: "\ub9c8\ub9ac\uc544\ub294 \uc77c\ubd80\ub7ec \ubb3c\uac74\uc744 \uac00\uc838\uac14\uc2b5\ub2c8\ub2e4. \ub3c8\uc774 \ub5a8\uc5b4\uc84c\uae30 \ub54c\ubb38\uc785\ub2c8\ub2e4. \ucd08\ubc94\uc774\uace0 \uae08\uc561\uc774 \uc791\uc544\uc11c \ubc8c\uae08\uc774 \uc54c\ub9de\uc740 \ud615\ub7c9\uc774\uc5c8\uc2b5\ub2c8\ub2e4."
+    sentencingGuide: "\ucd08\ubc94, \uc791\uc740 \uae08\uc561, \ud3ed\ub825 \uc5c6\uc74c: \ubcf4\ud1b5 \ubc8c\uae08."
+    headlineCorrect: "38\ub2ec\ub7ec \uc2dd\ub8cc\ud488 \ud6d4\uce5c \uc5c4\ub9c8\uc5d0\uac8c \ubc8c\uae08\u2026 \uc790\uc120\ub2e8\uccb4\uac00 \ub3c4\uc6c0 \uc190\uae38"
+    headlineWrong: "\ub9c8\ud2b8 \uce21 \"\uc774\ubc88 \ud310\uacb0\ub85c \uc0c1\uc810 \uc808\ub3c4\uac00 \uc0ac\uc2e4\uc0c1 \ud569\ubc95\uc774 \ub410\ub2e4\""
+    headlineLawfulRelease: ""
+    background: "\ub9c8\ub9ac\uc544\ub294 \ud63c\uc790 \uc544\uc774\ub97c \ud0a4\uc6c1\ub2c8\ub2e4. \ud55c \ubc88\ub3c4 \ubb38\uc81c\ub97c \uc77c\uc73c\ud0a8 \uc801\uc774 \uc5c6\uace0, \ud574\uace0\ub41c \ub4a4 \uc77c\uc790\ub9ac 14\uacf3\uc5d0 \uc9c0\uc6d0\ud588\uc2b5\ub2c8\ub2e4."
+    reactionConvicted: "\ub9c8\ub9ac\uc544\uac00 \uc870\uc6a9\ud788 \uace0\uac1c\ub97c \ub044\ub355\uc774\uace0 \ubc14\ub2e5\uc744 \ubc14\ub77c\ubd05\ub2c8\ub2e4. \ub4b7\uc904\uc758 \uc790\uc120\ub2e8\uccb4 \uc9c1\uc6d0\uc774 \ubb34\uc5b8\uac00\ub97c \uc801\uc2b5\ub2c8\ub2e4."
+    reactionReleased: "\ub9c8\ub9ac\uc544\uac00 \uc190\uc73c\ub85c \uc785\uc744 \uac00\ub9bd\ub2c8\ub2e4. \ub9c8\ud2b8 \uc810\uc7a5\uc740 \uace0\uac1c\ub97c \uc800\uc73c\uba70 \ubc95\uc815\uc744 \ub098\uac11\ub2c8\ub2e4."
+    pressQuestionConvicted: "\ud310\uc0ac\ub2d8, \uc77c\uc790\ub9ac\ub97c \uc783\uc740 \uc5c4\ub9c8\uac00 \ubd84\uc720\ub97c \uac00\uc838\uac04 \uac81\ub2c8\ub2e4. \uaf2d \ucc98\ubc8c\ud574\uc57c \ud588\uc2b5\ub2c8\uae4c?"
+    pressQuestionReleased: "\ud310\uc0ac\ub2d8, \ub9c8\ud2b8 \uce74\uba54\ub77c\uc5d0 \ubb3c\uac74\uc744 \uac00\uc838\uac00\ub294 \ubaa8\uc2b5\uc774 \ucc0d\ud614\uc2b5\ub2c8\ub2e4. \uc774\uc81c \uc0c1\uc810 \uc808\ub3c4\ub294 \uad1c\ucc2e\ub2e4\ub294 \uac81\ub2c8\uae4c?"

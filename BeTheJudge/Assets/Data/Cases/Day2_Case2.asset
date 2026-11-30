@@ -1,0 +1,105 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7e1c2a94d3f4e6a8c5d2f1e0a9b8c71, type: 3}
+  m_Name: Day2_Case2
+  m_EditorClassIdentifier: 
+  day: 2
+  order: 2
+  title: "Pills in the Glovebox"
+  defendantName: "Kevin Marsh"
+  charge: "Selling drugs"
+  chargeExplained: "Having a large amount of drugs meant for selling, not for personal use."
+  severity: 2
+  summary: "Police stopped Kevin's car, saying a tail light was broken. They searched the car and found 300 pills. Kevin says the stop and the search were not legal."
+  prosecutionStatement: "Three hundred pills, his fingerprints, a tip that he sells at the arcade, and a wallet full of cash. Kevin is a dealer."
+  defenseStatement: "The police had no reason to stop him and no right to search his car. Without that illegal search, there is no case."
+  evidence:
+  - title: "Bag of 300 pills"
+    submittedBy: 0
+    kind: 4
+    summary: "A bag of 300 pills found in Kevin's glovebox."
+    examinedDetail: "The pills match a batch stolen from a pharmacy last month. Kevin's fingerprints are on the bag."
+    collectedIllegally: 1
+    illegalNote: "Police searched the car without a warrant and without Kevin's permission."
+    korean:
+      title: "\uc54c\uc57d 300\uac1c\uac00 \ub4e0 \ubd09\ud22c"
+      summary: "\ucf00\ube48\uc758 \uc870\uc218\uc11d \uc218\ub0a9\ud568\uc5d0\uc11c \ubc1c\uacac\ub41c \uc54c\uc57d 300\uac1c."
+      examinedDetail: "\uc54c\uc57d\uc740 \uc9c0\ub09c\ub2ec \uc57d\uad6d\uc5d0\uc11c \ub3c4\ub09c\ub2f9\ud55c \uc81c\ud488\uacfc \uc77c\uce58\ud569\ub2c8\ub2e4. \ubd09\ud22c\uc5d0\uc11c \ucf00\ube48\uc758 \uc9c0\ubb38\uc774 \ub098\uc654\uc2b5\ub2c8\ub2e4."
+      illegalNote: "\uacbd\ucc30\uc740 \uc601\uc7a5\ub3c4 \uc5c6\uc774, \ucf00\ube48\uc758 \ub3d9\uc758\ub3c4 \uc5c6\uc774 \ucc28\ub97c \ub4a4\uc84c\uc2b5\ub2c8\ub2e4."
+  - title: "Anonymous tip"
+    submittedBy: 0
+    kind: 5
+    summary: "A caller told police that Kevin sells pills at the downtown arcade."
+    examinedDetail: "The caller was never identified and cannot be questioned in court."
+    collectedIllegally: 0
+    illegalNote: ""
+    korean:
+      title: "\uc775\uba85 \uc81c\ubcf4"
+      summary: "\ub204\uad70\uac00 \uc804\ud654\ub85c \ucf00\ube48\uc774 \uc2dc\ub0b4 \uc624\ub77d\uc2e4\uc5d0\uc11c \uc54c\uc57d\uc744 \ud310\ub2e4\uace0 \uc54c\ub838\uc2b5\ub2c8\ub2e4."
+      examinedDetail: "\uc81c\ubcf4\uc790\uac00 \ub204\uad70\uc9c0 \ub05d\ub0b4 \ubc1d\ud600\uc9c0\uc9c0 \uc54a\uc558\uace0, \ubc95\uc815\uc5d0\uc11c \uc9c8\ubb38\ud560 \uc218\ub3c4 \uc5c6\uc2b5\ub2c8\ub2e4."
+      illegalNote: ""
+  - title: "Tail light repair receipt"
+    submittedBy: 1
+    kind: 3
+    summary: "A receipt for a new tail light, dated two days before the stop."
+    examinedDetail: "The receipt is real. The tail light was probably not broken, so the reason for the stop is doubtful."
+    collectedIllegally: 0
+    illegalNote: ""
+    korean:
+      title: "\ud6c4\ubbf8\ub4f1 \uc218\ub9ac \uc601\uc218\uc99d"
+      summary: "\ucc28\ub97c \uc138\uc6b0\uae30 \uc774\ud2c0 \uc804 \ub0a0\uc9dc\ub85c \ub41c \uc0c8 \ud6c4\ubbf8\ub4f1 \uc601\uc218\uc99d."
+      examinedDetail: "\uc601\uc218\uc99d\uc740 \uc9c4\uc9dc\uc785\ub2c8\ub2e4. \ud6c4\ubbf8\ub4f1\uc740 \uc544\ub9c8 \uae68\uc838 \uc788\uc9c0 \uc54a\uc558\uc744 \uac83\uc774\uace0, \uadf8\ub798\uc11c \ucc28\ub97c \uc138\uc6b4 \uc774\uc720\ubd80\ud130 \uc758\uc2ec\uc2a4\ub7fd\uc2b5\ub2c8\ub2e4."
+      illegalNote: ""
+  - title: "Cash in wallet"
+    submittedBy: 0
+    kind: 4
+    summary: "Kevin had $2,400 in cash."
+    examinedDetail: "His pay stub shows he cashed a $2,100 paycheck that same day."
+    collectedIllegally: 0
+    illegalNote: ""
+    korean:
+      title: "\uc9c0\uac11 \uc18d \ud604\uae08"
+      summary: "\ucf00\ube48\uc740 \ud604\uae08 2,400\ub2ec\ub7ec\ub97c \uac00\uc9c0\uace0 \uc788\uc5c8\uc2b5\ub2c8\ub2e4."
+      examinedDetail: "\uae09\uc5ec \uba85\uc138\uc11c\ub97c \ubcf4\uba74 \uadf8\ub0a0 2,100\ub2ec\ub7ec\uc9dc\ub9ac \uc6d4\uae09 \uc218\ud45c\ub97c \ud604\uae08\uc73c\ub85c \ubc14\uafe8\uc2b5\ub2c8\ub2e4."
+      illegalNote: ""
+  truthIsGuilt: 1
+  correctSentence: 2
+  guiltNeedsIllegalEvidence: 1
+  illegalEvidencePenalty: 15
+  truthReveal: "Kevin really was selling stolen pills. But the only real proof came from an illegal search. A judge who follows the law has to throw it out, even when the defendant is guilty."
+  sentencingGuide: "Selling a large amount of drugs: usually prison."
+  headlineCorrect: "Pill dealer Kevin Marsh jailed"
+  headlineWrong: "Freed suspect Kevin Marsh seen at arcade again; police \"frustrated\""
+  headlineLawfulRelease: "Pills linked to Kevin Marsh found again, a week after illegal search case collapsed"
+  background: "Kevin was arrested twice as a teenager for small thefts. He now works at a car wash."
+  reactionConvicted: "Kevin is led out in cuffs. His lawyer is already writing notes."
+  reactionReleased: "Kevin walks out free. The prosecutor slams her folder shut. \"You know he did it,\" she mutters."
+  pressQuestionConvicted: "Judge, the defense says the search was illegal. Did you ignore the law to get a conviction?"
+  pressQuestionReleased: "Judge, police found 300 pills in his car. How can you let a dealer walk?"
+  korean:
+    title: "\uc870\uc218\uc11d \uc218\ub0a9\ud568 \uc18d \uc54c\uc57d"
+    defendantName: "\ucf00\ube48 \ub9c8\uc2dc"
+    charge: "\ub9c8\uc57d \ud310\ub9e4"
+    chargeExplained: "\ud63c\uc790 \uc4f0\ub824\ub294 \uac8c \uc544\ub2c8\ub77c \ud314\ub824\uace0 \ub9ce\uc740 \uc591\uc758 \ub9c8\uc57d\uc744 \uac00\uc9c0\uace0 \uc788\ub294 \uac83\uc785\ub2c8\ub2e4."
+    summary: "\uacbd\ucc30\uc740 \ud6c4\ubbf8\ub4f1\uc774 \uae68\uc84c\ub2e4\uba70 \ucf00\ube48\uc758 \ucc28\ub97c \uc138\uc6e0\uc2b5\ub2c8\ub2e4. \uadf8\ub9ac\uace0 \ucc28\ub97c \ub4a4\uc838 \uc54c\uc57d 300\uac1c\ub97c \ucc3e\uc558\uc2b5\ub2c8\ub2e4. \ucf00\ube48\uc740 \ucc28\ub97c \uc138\uc6b4 \uac83\ub3c4, \ub4a4\uc9c4 \uac83\ub3c4 \ubd88\ubc95\uc774\ub77c\uace0 \ub9d0\ud569\ub2c8\ub2e4."
+    prosecutionStatement: "\uc54c\uc57d 300\uac1c, \uadf8\uc758 \uc9c0\ubb38, \uc624\ub77d\uc2e4\uc5d0\uc11c \uc57d\uc744 \ud310\ub2e4\ub294 \uc81c\ubcf4, \uadf8\ub9ac\uace0 \uc9c0\uac11 \uac00\ub4dd\ud55c \ud604\uae08. \ucf00\ube48\uc740 \ub9c8\uc57d\uc0c1\uc785\ub2c8\ub2e4."
+    defenseStatement: "\uacbd\ucc30\uc740 \ucf00\ube48\uc744 \uc138\uc6b8 \uc774\uc720\ub3c4, \ucc28\ub97c \ub4a4\uc9c8 \uad8c\ub9ac\ub3c4 \uc5c6\uc5c8\uc2b5\ub2c8\ub2e4. \uadf8 \ubd88\ubc95 \uc218\uc0c9\uc774 \uc5c6\uc5c8\ub2e4\uba74 \uc774 \uc0ac\uac74\ub3c4 \uc5c6\uc2b5\ub2c8\ub2e4."
+    truthReveal: "\ucf00\ube48\uc740 \uc815\ub9d0\ub85c \ud6d4\uce5c \uc54c\uc57d\uc744 \ud314\uace0 \uc788\uc5c8\uc2b5\ub2c8\ub2e4. \ud558\uc9c0\ub9cc \uc720\uc77c\ud55c \ud655\uc2e4\ud55c \uc99d\uac70\ub294 \ubd88\ubc95 \uc218\uc0c9\uc5d0\uc11c \ub098\uc654\uc2b5\ub2c8\ub2e4. \ubc95\uc744 \uc9c0\ud0a4\ub294 \ud310\uc0ac\ub77c\uba74 \ubc94\uc778\uc774\ub77c\ub3c4 \uadf8 \uc99d\uac70\ub97c \ube7c\uc57c \ud569\ub2c8\ub2e4."
+    sentencingGuide: "\ub9ce\uc740 \uc591\uc758 \ub9c8\uc57d \ud310\ub9e4: \ubcf4\ud1b5 \uc9d5\uc5ed."
+    headlineCorrect: "\uc54c\uc57d \ud310\ub9e4\uc0c1 \ucf00\ube48 \ub9c8\uc2dc, \uc9d5\uc5ed\ud615"
+    headlineWrong: "\ud480\ub824\ub09c \ucf00\ube48 \ub9c8\uc2dc, \ub2e4\uc2dc \uc624\ub77d\uc2e4\uc5d0 \ub098\ud0c0\ub098\u2026 \uacbd\ucc30 \"\ub2f5\ub2f5\ud558\ub2e4\""
+    headlineLawfulRelease: "\ubd88\ubc95 \uc218\uc0c9\uc73c\ub85c \uc0ac\uac74\uc774 \ubb34\ub108\uc9c4 \uc9c0 \uc77c\uc8fc\uc77c, \ucf00\ube48 \ub9c8\uc2dc \uad00\ub828 \uc54c\uc57d \ub610 \ubc1c\uacac"
+    background: "\ucf00\ube48\uc740 10\ub300 \ub54c \uc791\uc740 \uc808\ub3c4\ub85c \ub450 \ubc88 \uccb4\ud3ec\ub41c \uc801\uc774 \uc788\uc2b5\ub2c8\ub2e4. \uc9c0\uae08\uc740 \uc138\ucc28\uc7a5\uc5d0\uc11c \uc77c\ud569\ub2c8\ub2e4."
+    reactionConvicted: "\ucf00\ube48\uc774 \uc218\uac11\uc744 \ucc2c \ucc44 \ub04c\ub824 \ub098\uac11\ub2c8\ub2e4. \uadf8\uc758 \ubcc0\ud638\uc0ac\ub294 \ubc8c\uc368 \ubb34\uc5b8\uac00\ub97c \uc801\uace0 \uc788\uc2b5\ub2c8\ub2e4."
+    reactionReleased: "\ucf00\ube48\uc774 \uc790\uc720\uc758 \ubab8\uc73c\ub85c \uac78\uc5b4 \ub098\uac11\ub2c8\ub2e4. \uac80\uc0ac\uac00 \uc11c\ub958\ucca0\uc744 \ud0c1 \ub36e\uc73c\uba70 \uc911\uc5bc\uac70\ub9bd\ub2c8\ub2e4. \"\uc800 \uc0ac\ub78c\uc774 \ud55c \uac70 \uc544\uc2dc\uc796\uc544\uc694.\""
+    pressQuestionConvicted: "\ud310\uc0ac\ub2d8, \ubcc0\ud638\uc778\uc740 \uc218\uc0c9\uc774 \ubd88\ubc95\uc774\uc5c8\ub2e4\uace0 \ud569\ub2c8\ub2e4. \uc720\uc8c4 \ud310\uacb0\uc744 \uc704\ud574 \ubc95\uc744 \ubb34\uc2dc\ud558\uc2e0 \uac81\ub2c8\uae4c?"
+    pressQuestionReleased: "\ud310\uc0ac\ub2d8, \uacbd\ucc30\uc774 \uadf8\uc758 \ucc28\uc5d0\uc11c \uc54c\uc57d 300\uac1c\ub97c \ucc3e\uc558\uc2b5\ub2c8\ub2e4. \uc5b4\ub5bb\uac8c \ub9c8\uc57d\uc0c1\uc744 \ud480\uc5b4\uc904 \uc218 \uc788\uc2b5\ub2c8\uae4c?"

@@ -1,0 +1,105 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7e1c2a94d3f4e6a8c5d2f1e0a9b8c71, type: 3}
+  m_Name: Day3_Case2
+  m_EditorClassIdentifier: 
+  day: 3
+  order: 2
+  title: "Hit-and-Run on Route 9"
+  defendantName: "Laura Pierce"
+  charge: "Hit-and-run"
+  chargeExplained: "Hitting someone with a car and driving away without helping or calling for help."
+  severity: 3
+  summary: "A cyclist was hit on Route 9 at night and badly hurt. The driver did not stop. Police say it was Laura's car. Laura says she hit a deer that night, not a person."
+  prosecutionStatement: "Her paint was on the bike, she paid cash to fix her car the next morning, and her phone puts her on Route 9. She left a man bleeding on the road."
+  defenseStatement: "Laura hit a deer. That is why she fixed her car. And the police took her phone data without a warrant. The court should not use it."
+  evidence:
+  - title: "Paint on the bicycle"
+    submittedBy: 0
+    kind: 4
+    summary: "Paint fragments on the bike match the color of Laura's car."
+    examinedDetail: "The lab matched the exact paint code. Only 40 cars in the county have it."
+    collectedIllegally: 0
+    illegalNote: ""
+    korean:
+      title: "\uc790\uc804\uac70\uc5d0 \ubb3b\uc740 \ud398\uc778\ud2b8"
+      summary: "\uc790\uc804\uac70\uc5d0 \ubb3b\uc740 \ud398\uc778\ud2b8 \uc870\uac01\uc774 \ub85c\ub77c\uc758 \ucc28 \uc0c9\uacfc \uac19\uc2b5\ub2c8\ub2e4."
+      examinedDetail: "\uc2e4\ud5d8\uc2e4\uc774 \uc815\ud655\ud55c \ud398\uc778\ud2b8 \ucf54\ub4dc\uae4c\uc9c0 \uc77c\uce58\ud55c\ub2e4\uace0 \ud655\uc778\ud588\uc2b5\ub2c8\ub2e4. \uc774 \uc9c0\uc5ed\uc5d0\uc11c \uadf8 \uc0c9\uc758 \ucc28\ub294 40\ub300\ubfd0\uc785\ub2c8\ub2e4."
+      illegalNote: ""
+  - title: "Body shop visit"
+    submittedBy: 0
+    kind: 3
+    summary: "Laura had her car fixed at a cash-only body shop the next morning."
+    examinedDetail: "The invoice is dated 6:10 AM. The damage was on the front right bumper."
+    collectedIllegally: 0
+    illegalNote: ""
+    korean:
+      title: "\uc815\ube44\uc18c \ubc29\ubb38"
+      summary: "\ub85c\ub77c\ub294 \ub2e4\uc74c \ub0a0 \uc544\uce68 \ud604\uae08\ub9cc \ubc1b\ub294 \uc815\ube44\uc18c\uc5d0\uc11c \ucc28\ub97c \uace0\ucce4\uc2b5\ub2c8\ub2e4."
+      examinedDetail: "\uc601\uc218\uc99d \uc2dc\uac01\uc740 \uc544\uce68 6\uc2dc 10\ubd84\uc785\ub2c8\ub2e4. \uc55e\ucabd \uc624\ub978\ud3b8 \ubc94\ud37c\uac00 \ubd80\uc11c\uc838 \uc788\uc5c8\uc2b5\ub2c8\ub2e4."
+      illegalNote: ""
+  - title: "Phone location data"
+    submittedBy: 0
+    kind: 7
+    summary: "Phone data shows Laura's phone on Route 9 at 10:42 PM, the time of the crash."
+    examinedDetail: "The data is accurate. Her phone was at the crash site within one minute."
+    collectedIllegally: 1
+    illegalNote: "Police got her phone location records without a warrant."
+    korean:
+      title: "\ud734\ub300\ud3f0 \uc704\uce58 \uae30\ub85d"
+      summary: "\uc0ac\uace0 \uc2dc\uac01\uc778 \ubc24 10\uc2dc 42\ubd84, \ub85c\ub77c\uc758 \ud734\ub300\ud3f0\uc774 9\ubc88 \ub3c4\ub85c\uc5d0 \uc788\uc5c8\ub2e4\ub294 \uae30\ub85d."
+      examinedDetail: "\uae30\ub85d\uc740 \uc815\ud655\ud569\ub2c8\ub2e4. \uadf8\ub140\uc758 \ud734\ub300\ud3f0\uc740 1\ubd84 \ucc28\uc774\ub85c \uc0ac\uace0 \ud604\uc7a5\uc5d0 \uc788\uc5c8\uc2b5\ub2c8\ub2e4."
+      illegalNote: "\uacbd\ucc30\uc740 \uc601\uc7a5 \uc5c6\uc774 \uadf8\ub140\uc758 \ud734\ub300\ud3f0 \uc704\uce58 \uae30\ub85d\uc744 \uac00\uc838\uc654\uc2b5\ub2c8\ub2e4."
+  - title: "\"I hit a deer\""
+    submittedBy: 1
+    kind: 5
+    summary: "Laura says the damage came from hitting a deer."
+    examinedDetail: "The mechanic found no fur or animal marks on the bumper, but did find flecks of blue paint, the same blue as the bicycle."
+    collectedIllegally: 0
+    illegalNote: ""
+    korean:
+      title: "\"\uc0ac\uc2b4\uc744 \ucce4\uc5b4\uc694\""
+      summary: "\ub85c\ub77c\ub294 \ucc28\uac00 \ub9dd\uac00\uc9c4 \uac74 \uc0ac\uc2b4\uc744 \uccd0\uc11c\ub77c\uace0 \ub9d0\ud569\ub2c8\ub2e4."
+      examinedDetail: "\uc815\ube44\uc0ac\ub294 \ubc94\ud37c\uc5d0\uc11c \ud138\uc774\ub098 \ub3d9\ubb3c \ud754\uc801\uc744 \ucc3e\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4. \ub300\uc2e0 \uc790\uc804\uac70\uc640 \uac19\uc740 \ud30c\ub780\uc0c9 \ud398\uc778\ud2b8 \uc870\uac01\uc744 \ucc3e\uc558\uc2b5\ub2c8\ub2e4."
+      illegalNote: ""
+  truthIsGuilt: 1
+  correctSentence: 2
+  guiltNeedsIllegalEvidence: 0
+  illegalEvidencePenalty: 15
+  truthReveal: "Laura hit the cyclist, panicked and drove off. The paint, the body shop and the deer story were enough to prove it. The illegal phone data was never needed."
+  sentencingGuide: "Victim badly hurt and the driver fled: usually prison."
+  headlineCorrect: "Route 9 hit-and-run driver sentenced; cyclist out of hospital"
+  headlineWrong: "Route 9 driver goes free; cyclist's family plans protest"
+  headlineLawfulRelease: ""
+  background: "Laura has one speeding ticket from five years ago. She has no other record."
+  reactionConvicted: "The cyclist's wife closes her eyes and holds her son's hand."
+  reactionReleased: "The cyclist's wife stands up: \"She left him on the road!\""
+  pressQuestionConvicted: "Judge, the defense says the phone data was taken without a warrant. Was this verdict fair?"
+  pressQuestionReleased: "Judge, the cyclist is still in the hospital. Why is the driver going home tonight?"
+  korean:
+    title: "9\ubc88 \ub3c4\ub85c \ube91\uc18c\ub2c8"
+    defendantName: "\ub85c\ub77c \ud53c\uc5b4\uc2a4"
+    charge: "\ube91\uc18c\ub2c8"
+    chargeExplained: "\ucc28\ub85c \uc0ac\ub78c\uc744 \uce5c \ub4a4, \ub3d5\uac70\ub098 \uc2e0\uace0\ud558\uc9c0 \uc54a\uace0 \uadf8\ub0e5 \ub2ec\uc544\ub098\ub294 \uac83\uc785\ub2c8\ub2e4."
+    summary: "\ubc24\uc5d0 9\ubc88 \ub3c4\ub85c\uc5d0\uc11c \uc790\uc804\uac70\ub97c \ud0c0\ub358 \uc0ac\ub78c\uc774 \ucc28\uc5d0 \uce58\uc5ec \ud06c\uac8c \ub2e4\ucce4\uc2b5\ub2c8\ub2e4. \uc6b4\uc804\uc790\ub294 \uba48\ucd94\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4. \uacbd\ucc30\uc740 \ub85c\ub77c\uc758 \ucc28\ub77c\uace0 \ub9d0\ud569\ub2c8\ub2e4. \ub85c\ub77c\ub294 \uadf8\ub0a0 \ubc24 \uc0ac\ub78c\uc774 \uc544\ub2c8\ub77c \uc0ac\uc2b4\uc744 \ucce4\ub2e4\uace0 \ub9d0\ud569\ub2c8\ub2e4."
+    prosecutionStatement: "\uc790\uc804\uac70\uc5d0\uc11c \uadf8\ub140\uc758 \ucc28 \ud398\uc778\ud2b8\uac00 \ub098\uc654\uace0, \ub2e4\uc74c \ub0a0 \uc544\uce68 \ud604\uae08\uc73c\ub85c \ucc28\ub97c \uace0\ucce4\uace0, \ud734\ub300\ud3f0 \uc704\uce58\ub3c4 9\ubc88 \ub3c4\ub85c\uc600\uc2b5\ub2c8\ub2e4. \uadf8\ub140\ub294 \ud53c \ud758\ub9ac\ub294 \uc0ac\ub78c\uc744 \ub3c4\ub85c\uc5d0 \ub450\uace0 \ub5a0\ub0ac\uc2b5\ub2c8\ub2e4."
+    defenseStatement: "\ub85c\ub77c\ub294 \uc0ac\uc2b4\uc744 \ucce4\uc2b5\ub2c8\ub2e4. \uadf8\ub798\uc11c \ucc28\ub97c \uace0\uce5c \uac81\ub2c8\ub2e4. \uadf8\ub9ac\uace0 \uacbd\ucc30\uc740 \uc601\uc7a5 \uc5c6\uc774 \uadf8\ub140\uc758 \ud734\ub300\ud3f0 \uc704\uce58 \uae30\ub85d\uc744 \uac00\uc838\uac14\uc2b5\ub2c8\ub2e4. \ubc95\uc6d0\uc740 \uadf8\uac78 \uc4f0\uba74 \uc548 \ub429\ub2c8\ub2e4."
+    truthReveal: "\ub85c\ub77c\uac00 \uc790\uc804\uac70 \uc6b4\uc804\uc790\ub97c \ucce4\uace0, \uac81\uc5d0 \uc9c8\ub824 \ub2ec\uc544\ub0ac\uc2b5\ub2c8\ub2e4. \ud398\uc778\ud2b8, \uc815\ube44\uc18c \uae30\ub85d, \uadf8\ub9ac\uace0 \uac70\uc9d3\ub9d0\uc778 \uc0ac\uc2b4 \uc774\uc57c\uae30\ub9cc\uc73c\ub85c\ub3c4 \uc99d\uba85\ud560 \uc218 \uc788\uc5c8\uc2b5\ub2c8\ub2e4. \ubd88\ubc95 \ud734\ub300\ud3f0 \uae30\ub85d\uc740 \ucc98\uc74c\ubd80\ud130 \ud544\uc694 \uc5c6\uc5c8\uc2b5\ub2c8\ub2e4."
+    sentencingGuide: "\ud53c\ud574\uc790\uac00 \ud06c\uac8c \ub2e4\ucce4\uace0 \uc6b4\uc804\uc790\uac00 \ub2ec\uc544\ub0a8: \ubcf4\ud1b5 \uc9d5\uc5ed."
+    headlineCorrect: "9\ubc88 \ub3c4\ub85c \ube91\uc18c\ub2c8 \uc6b4\uc804\uc790 \uc2e4\ud615\u2026 \ud53c\ud574\uc790\ub294 \ud1f4\uc6d0"
+    headlineWrong: "9\ubc88 \ub3c4\ub85c \uc6b4\uc804\uc790 \ud480\ub824\ub098\u2026 \ud53c\ud574\uc790 \uac00\uc871, \uc2dc\uc704 \uc608\uace0"
+    headlineLawfulRelease: ""
+    background: "\ub85c\ub77c\ub294 5\ub144 \uc804 \uc18d\ub3c4\uc704\ubc18 \ub531\uc9c0\uac00 \ud55c \ubc88 \uc788\uc2b5\ub2c8\ub2e4. \uadf8 \uc678\uc5d0\ub294 \uae30\ub85d\uc774 \uc5c6\uc2b5\ub2c8\ub2e4."
+    reactionConvicted: "\uc790\uc804\uac70 \uc6b4\uc804\uc790\uc758 \uc544\ub0b4\uac00 \ub208\uc744 \uac10\uace0 \uc544\ub4e4\uc758 \uc190\uc744 \uaf2d \uc7a1\uc2b5\ub2c8\ub2e4."
+    reactionReleased: "\uc790\uc804\uac70 \uc6b4\uc804\uc790\uc758 \uc544\ub0b4\uac00 \uc77c\uc5b4\uc12d\ub2c8\ub2e4. \"\uadf8 \uc0ac\ub78c\uc744 \ub3c4\ub85c\uc5d0 \ubc84\ub824\ub450\uace0 \uac14\ub2e4\uace0\uc694!\""
+    pressQuestionConvicted: "\ud310\uc0ac\ub2d8, \ubcc0\ud638\uc778\uc740 \ud734\ub300\ud3f0 \uae30\ub85d\uc744 \uc601\uc7a5 \uc5c6\uc774 \uac00\uc838\uac14\ub2e4\uace0 \ud569\ub2c8\ub2e4. \uc774 \ud310\uacb0\uc740 \uacf5\uc815\ud588\uc2b5\ub2c8\uae4c?"
+    pressQuestionReleased: "\ud310\uc0ac\ub2d8, \ud53c\ud574\uc790\ub294 \uc544\uc9c1 \ubcd1\uc6d0\uc5d0 \uc788\uc2b5\ub2c8\ub2e4. \uc65c \uc6b4\uc804\uc790\ub294 \uc624\ub298 \ubc24 \uc9d1\uc5d0 \uac11\ub2c8\uae4c?"
