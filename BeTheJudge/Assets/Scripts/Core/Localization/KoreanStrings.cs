@@ -251,6 +251,45 @@ namespace BeTheJudge
             ["Court time"] = "법정 시간",
             ["Asking the law clerk for advice uses court time. It resets every morning."] = "재판연구원에게 조언을 구하면 법정 시간이 듭니다. 매일 아침 다시 채워집니다.",
             ["Asked the clerk for the answer"] = "재판연구원에게 답을 물음",
+
+            // ---- Raised defence and sentence range ----
+            ["Raised by the defence. Rule on it in the judgment."] = "변호인이 주장한 사정입니다. 판결문에서 판단하세요.",
+            ["Cited the evidence against the defence"] = "변호인 주장을 깨는 증거를 인용함",
+
+            // ---- Clerk's check before the gavel ----
+            ["Ask the clerk to check ({0} court time)"] = "연구원에게 검토 맡기기 (법정 시간 {0})",
+            ["Clerk: I see no weak citations, Your Honor."] = "연구원: 근거가 약한 인용은 없어 보입니다, 판사님.",
+            ["Clerk: {0} citation(s) look weak, Your Honor."] = "연구원: 근거가 약해 보이는 인용이 {0}개 있습니다, 판사님.",
+
+            // ---- Formal judgment (Case Summary) ----
+            ["Order"] = "주문",
+
+            // ---- Review memo and probation ----
+            ["Review memo"] = "상급심 검토 메모",
+            ["Review memo (probation)"] = "상급심 검토 메모 (수습 기간)",
+            ["No problems found in your reasoning."] = "판단 과정에서 문제를 찾지 못했습니다.",
+            ["Only {0} was proven. Nothing proves: \"{1}\" Contrary evidence: {2}"] = "증명된 것은 {0}뿐입니다. 다음을 증명하는 것이 없습니다: \"{1}\" 반대 근거: {2}",
+            ["The heavier crime, {0}, was proven. There was no reason to correct the charge."] = "더 무거운 죄인 {0}이(가) 증명되었습니다. 죄명을 바로잡을 이유가 없었습니다.",
+            ["{0} \"{1}\" was never proven. Contrary evidence: {2}"] = "{0} \"{1}\"은(는) 증명되지 않았습니다. 반대 근거: {2}",
+            ["{0} did not hold up. Evidence: {1}"] = "'{0}' 주장은 맞지 않았습니다. 근거: {1}",
+            ["{0} \"{1}\" was proven. Proof: {2}"] = "{0} \"{1}\"은(는) 증명되었습니다. 근거: {2}",
+            ["Right verdict, but the usual sentence here is: {0}."] = "판결은 맞지만, 이런 사건의 보통 형량은 다음과 같습니다: {0}.",
+            ["{0} \"{1}\": your citation doesn't prove it. Proof: {2}"] = "{0} \"{1}\": 인용한 사실로는 증명되지 않습니다. 근거: {2}",
+            ["Probation: half the penalty"] = "수습 기간: 감점 절반",
+            ["Reasons"] = "이유",
+            ["The defendant is sentenced to: {0}."] = "피고인을 다음 형에 처한다: {0}.",
+            ["The defendant is not guilty."] = "피고인은 무죄.",
+            ["Article applied: {0}"] = "적용 법조: {0}",
+            ["Defence raised - {0}: rejected."] = "피고인 측 주장 - {0}: 배척한다.",
+            ["Defence raised - {0}: accepted."] = "피고인 측 주장 - {0}: 받아들인다.",
+            ["Every condition of the crime was proven."] = "범죄의 조건이 모두 증명되었다.",
+            ["{0} applies, so the act is not punished."] = "{0}에 해당하므로 처벌하지 아니한다.",
+            ["Not every condition of the crime was proven, so the defendant is acquitted."] = "범죄의 조건 중 증명되지 않은 것이 있으므로 무죄를 선고한다.",
+            ["{0} {1} - not proven. Contrary evidence: {2}"] = "{0} {1} - 증명되지 않음. 반대 근거: {2}",
+            ["{0} {1} - not proven."] = "{0} {1} - 증명되지 않음.",
+            ["{0} {1} - proven: {2}"] = "{0} {1} - 증명됨: {2}",
+            ["{0} {1} - not answered."] = "{0} {1} - 답하지 않음.",
+            ["{0} - charged with {1}  \u2192  found: {2}"] = "{0} - 혐의: {1}  \u2192  인정: {2}",
             ["Your Honor, the point in dispute seems to be {0}: \"{1}\""] = "판사님, 다툼이 되는 건 {0}인 것 같습니다: \"{1}\"",
             ["Your Honor, the charge also needs this: \"{0}\" I'm not sure that part holds up."] = "판사님, 이 죄가 되려면 이것도 필요합니다: \"{0}\" 그 부분이 확실한지 모르겠습니다.",
             ["Your Honor, the defence claims {0}. Whether that holds up decides this case."] = "판사님, 변호인 주장은 '{0}'입니다. 그 주장이 맞는지가 이 사건의 핵심입니다.",

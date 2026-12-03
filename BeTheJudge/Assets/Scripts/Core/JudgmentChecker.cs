@@ -15,6 +15,7 @@ namespace BeTheJudge
         const int WeakProofPerElement = -3;
         const int PinpointedMissingProof = 3;
         const int CitedContradiction = 2;
+        const int RefutedDefence = 2;
 
         public static VerdictResult Evaluate(CaseModel c, JudgmentDraft draft, LawBook book, SaveData run, int hintsUsed = 0)
         {
@@ -57,6 +58,12 @@ namespace BeTheJudge
                         result.breakdown.Add(new ScoreLine("Cited the evidence that contradicts the charge", CitedContradiction));
                 }
             }
+
+            // Rejected a false defence by citing the fact that disproves one of its conditions.
+            var defence = book.Find(draft.JustificationId);
+            if (decision.Verdict == DraftVerdict.Guilty && c.truthIsGuilt && defence != null &&
+                defence.elements.Any(e => draft.IsUnproven(e.id) && c.refutingFactIds.Contains(draft.CitedFact(e.id))))
+                result.breakdown.Add(new ScoreLine("Cited the evidence against the defence", RefutedDefence));
 
             if (hintsUsed >= ClerkAdvisor.MaxSteps)
                 result.breakdown.Add(new ScoreLine("Asked the clerk for the answer", -ClerkAdvisor.AnswerReputationCost));

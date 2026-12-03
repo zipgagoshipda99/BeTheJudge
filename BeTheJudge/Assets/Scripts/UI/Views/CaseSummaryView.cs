@@ -10,7 +10,8 @@ namespace BeTheJudge.UI
     public class CaseSummaryView : ScreenView
     {
         readonly Label title, ruling, examinedHead, unexaminedHead;
-        readonly VisualElement examined, unexamined, illegalBox, illegal;
+        readonly VisualElement examined, unexamined, illegalBox, illegal, memoBox, memo;
+        readonly Label memoHead;
         readonly Button next;
 
         public CaseSummaryView(VisualElement root, GameManager game) : base(root, game)
@@ -23,6 +24,9 @@ namespace BeTheJudge.UI
             unexamined = Q<VisualElement>("cs-unexamined");
             illegalBox = Q<VisualElement>("cs-illegal-box");
             illegal = Q<VisualElement>("cs-illegal");
+            memoBox = Q<VisualElement>("cs-memo-box");
+            memo = Q<VisualElement>("cs-memo");
+            memoHead = Q<Label>("cs-memo-head");
             next = Q<Button>("cs-continue");
             next.clicked += () => Game.ContinueAfterCaseSummary();
         }
@@ -61,6 +65,16 @@ namespace BeTheJudge.UI
                 FillList(unexamined, rec.Unexamined, c, missing: true);
             }
 
+            // Probation day: the appeal court's memo comes right away, so a mistake can be fixed in the next case.
+            bool showMemo = rec.Draft != null && Game.ShowMemoAfterEachCase;
+            SetVisible(memoBox, showMemo);
+            memo.Clear();
+            if (showMemo)
+            {
+                memoHead.text = Loc.T("Review memo (probation)");
+                foreach (var line in Game.MemoFor(rec)) AddLabel(memo, line, "memo-line");
+            }
+
             // Read from the record, not the live session: during the fade the next case may already be open.
             illegal.Clear();
             SetVisible(illegalBox, rec.IllegalRulings.Count > 0);
@@ -80,19 +94,15 @@ namespace BeTheJudge.UI
             examined.Clear();
             unexamined.Clear();
 
+            // Written out in court style: the order, then the reasons (the player's answers, formally).
+            var j = FormalJudgment.Write(c, draft, book);
+            var order = AddLabel(examined, $"<b>{Loc.T("Order")}</b>   {j.Order}", "case-file__item");
+            order.AddManipulator(TermTooltip.For("sentence"));
+            AddLabel(examined, $"<b>{Loc.T("Reasons")}</b>", "case-file__item");
+            foreach (var line in j.Reasons) AddLabel(examined, "  " + line, "case-file__item");
+
             var offense = book.Find(draft.OffenseId);
-            if (offense != null)
-            {
-                AddLabel(examined, draft.ArticleLine, "case-file__item");
-                foreach (var e in offense.elements)
-                {
-                    var fact = draft.CitedFact(e.id) is string id ? c.FindFact(id) : null;
-                    string cited = draft.IsUnproven(e.id) ? Loc.T("Not proven") : fact.HasValue ? fact.Value.Text : "—";
-                    AddLabel(examined, $"- {e.Text}: {cited}", "case-file__item");
-                }
-            }
             var just = book.Find(draft.JustificationId);
-            if (just != null) AddLabel(examined, just.NumberAndTitle, "case-file__item");
 
             var citedIds = new System.Collections.Generic.HashSet<string>();
             foreach (var s in new[] { offense, just })

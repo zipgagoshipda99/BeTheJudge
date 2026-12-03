@@ -100,7 +100,8 @@ namespace BeTheJudge
             if (!Day.HasNextCase) return;
             Day.StartNextCase();
             // New format: the judgment starts from the indictment, with the charged article already applied.
-            if (CurrentCase.UsesJudgment) CurrentSession.Draft.Begin(lawBook.Find(CurrentCase.chargeStatuteId));
+            if (CurrentCase.UsesJudgment)
+                CurrentSession.Draft.Begin(lawBook.Find(CurrentCase.chargeStatuteId), lawBook.Find(CurrentCase.defenseStatuteId));
             SetState(CurrentCase.UsesJudgment ? GameState.Hearing : GameState.Trial);
         }
 
@@ -186,6 +187,26 @@ namespace BeTheJudge
             return true;
         }
 
+        public bool CanAskReview => CurrentSession != null && CurrentCase.UsesJudgment && !CurrentSession.ReviewResult.HasValue
+                                    && Day.CourtTimeLeft >= ClerkAdvisor.ReviewCost;
+
+        /// <summary>The clerk checks the citations before the gavel and says how many look weak (not which). Once per case.</summary>
+        public int? AskReview()
+        {
+            if (!CanAskReview) return null;
+            Day.TrySpendCourtTime(ClerkAdvisor.ReviewCost);
+            CurrentSession.RecordReview(ClerkAdvisor.WeakCitations(CurrentCase, CurrentSession.Draft, lawBook));
+            StatsChanged?.Invoke();
+            return CurrentSession.ReviewResult;
+        }
+
+        /// <summary>The appeal court's memo on a finished case (missed condition, the right fact, why).</summary>
+        public System.Collections.Generic.List<string> MemoFor(CaseRecord rec) =>
+            ReviewMemo.Write(rec.Case, rec.Draft, lawBook, rec.Result.outcome);
+
+        /// <summary>On the probation day the memo is shown right after each case, not only in the Day Summary.</summary>
+        public bool ShowMemoAfterEachCase => Probation.Applies(Run.day);
+
         /// <summary>The text of a hint step for the open case, in the current language.</summary>
         public string ClerkHint(int step) => CurrentCase == null ? "" : ClerkAdvisor.Hint(CurrentCase, lawBook, step);
 
@@ -195,6 +216,7 @@ namespace BeTheJudge
             if (CurrentSession == null || DraftVerdict == DraftVerdict.Incomplete) return;
             var draft = CurrentSession.Draft;
             var result = JudgmentChecker.Evaluate(CurrentCase, draft, lawBook, Run, CurrentSession.HintsUsed);
+            if (Probation.Applies(Run.day)) Probation.Apply(result);
             var record = Day.Record(draft.ToDecision(lawBook).AsJudgeDecision, result);
             Chronicle.Record(Run.day, record);
             SetState(GameState.CaseSummary);
@@ -207,6 +229,7 @@ namespace BeTheJudge
         {
             if (CurrentSession == null) return;
             var result = VerdictJudge.Evaluate(CurrentCase, decision, CurrentSession.AnyIllegalAdmitted, Run);
+            if (Probation.Applies(Run.day)) Probation.Apply(result);
             var record = Day.Record(decision, result);
             Chronicle.Record(Run.day, record);
             SetState(GameState.CaseSummary);
@@ -227,6 +250,8 @@ namespace BeTheJudge
             if (Day.PressFinished)
             {
                 Run.AddReputation(Day.TotalDelta);
+                if (Probation.Applies(Run.day) && Run.reputation < Probation.MinReputation)
+                    Run.AddReputation(Probation.MinReputation - Run.reputation);   // nobody is fired on the first day
                 SetState(GameState.DaySummary);
             }
             else

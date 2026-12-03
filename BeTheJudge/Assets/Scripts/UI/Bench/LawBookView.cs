@@ -129,9 +129,17 @@ namespace BeTheJudge.UI
                 return;
             }
 
+            if (cur.kind == StatuteKind.Justification && draft.RaisedDefenceId == cur.id)
+            {
+                apply.AddToClassList("hidden");
+                note.text = Loc.T("Raised by the defence. Rule on it in the judgment.");
+                return;
+            }
+
             if (cur.kind == StatuteKind.Justification)
             {
                 apply.RemoveFromClassList("hidden");
+                apply.SetEnabled(draft.RaisedDefenceId == null);
                 apply.SetEnabled(true);
                 apply.text = Loc.T(draft.JustificationId == cur.id ? "Remove this defence" : "Accept this defence");
                 return;

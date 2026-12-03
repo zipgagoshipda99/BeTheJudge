@@ -28,6 +28,8 @@ namespace BeTheJudge
             : IsReduced ? Loc.F("Charged: {0}  \u2192  Found: {1}", charge.NumberAndTitle, offense.NumberAndTitle)
             : offense.NumberAndTitle;
         public string JustificationId { get; private set; }
+        /// <summary>The defence the defendant raised (e.g. self-defence). It stays on the paper until the judge rules on it.</summary>
+        public string RaisedDefenceId { get; private set; }
         public SentenceTier? Sentence { get; private set; }
 
         readonly Dictionary<string, string> cited = new();   // elementId -> factId (offense or justification)
@@ -35,14 +37,17 @@ namespace BeTheJudge
         Statute charge;
         Statute offense;
 
-        /// <summary>Starts the judgment from the indictment: the charged article is applied.</summary>
-        public void Begin(Statute chargedArticle)
+        /// <summary>Starts the judgment from the indictment: the charged article is applied, and the defence's claim if any.</summary>
+        public void Begin(Statute chargedArticle, Statute raisedDefence = null)
         {
             cited.Clear();
             unproven.Clear();
             charge = chargedArticle;
             offense = chargedArticle;
             OffenseId = chargedArticle?.id;
+            Sentence = null;
+            RaisedDefenceId = raisedDefence != null && raisedDefence.kind == StatuteKind.Justification ? raisedDefence.id : null;
+            JustificationId = RaisedDefenceId;
         }
 
         /// <summary>The court may only find the charged crime or a lighter crime it contains (never heavier, never unrelated).</summary>
@@ -68,19 +73,21 @@ namespace BeTheJudge
             }
             offense = s;
             OffenseId = s.id;
+            if (Sentence.HasValue && !s.Allows(Sentence.Value)) Sentence = null;
             return true;
         }
 
         public void ApplyStatute(Statute s)
         {
             // Offenses change only through Begin / ReduceTo; this applies a defence (e.g. self-defence).
-            if (s == null || s.kind != StatuteKind.Justification || JustificationId == s.id) return;
+            if (s == null || s.kind != StatuteKind.Justification || JustificationId == s.id || RaisedDefenceId != null) return;
             if (JustificationId != null) ClearElementsOf(JustificationId);
             JustificationId = s.id;
         }
 
         public void RemoveJustification()
         {
+            if (RaisedDefenceId != null) return;   // the judge must rule on a raised defence, not hide it
             if (JustificationId != null) ClearElementsOf(JustificationId);
             JustificationId = null;
         }
@@ -119,7 +126,16 @@ namespace BeTheJudge
         public bool IsUnproven(string elementId) => unproven.Contains(elementId);
         public IEnumerable<string> UnprovenElements => unproven;
 
-        public void SetSentence(SentenceTier? tier) => Sentence = tier;
+        /// <summary>Chooses the sentence; a tier the applied article doesn't allow is ignored.</summary>
+        public void SetSentence(SentenceTier? tier)
+        {
+            if (tier.HasValue && offense != null && !offense.Allows(tier.Value)) return;
+            Sentence = tier;
+        }
+
+        /// <summary>The defence was answered "not proven" on at least one condition.</summary>
+        public bool DefenceRejected(LawBook book) =>
+            book.Find(JustificationId) is { } j && j.elements.Exists(e => unproven.Contains(e.id));
 
         public DraftVerdict Evaluate(LawBook book)
         {
@@ -127,11 +143,15 @@ namespace BeTheJudge
             if (offense == null) return DraftVerdict.Incomplete;
 
             var justification = book.Find(JustificationId);
-            if (justification != null && justification.elements.All(e => cited.ContainsKey(e.id)))
+            if (justification != null && justification.elements.All(e => cited.ContainsKey(e.id) && !unproven.Contains(e.id)))
                 return DraftVerdict.NotGuiltyJustified;
 
             if (offense.elements.Any(e => unproven.Contains(e.id)))
                 return DraftVerdict.NotGuiltyNoProof;
+
+            // A defence on the paper must be ruled on: shown (acquittal above) or rejected on some condition.
+            if (justification != null && !DefenceRejected(book))
+                return DraftVerdict.Incomplete;
 
             if (offense.elements.All(e => cited.ContainsKey(e.id)) && Sentence.HasValue)
                 return DraftVerdict.Guilty;

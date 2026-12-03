@@ -124,6 +124,35 @@ namespace BeTheJudge.Tests
         }
 
         [Test]
+        public void ClerkCheck_CountsWeakCitationsOnly_OncePerCase_ForOneCourtTime()
+        {
+            var c = OpenCase("Day1_Case1");
+            BenchPlayer.Collect(gm, "own.mine");
+            string line = c.documents[0].LineId(0);
+            BenchPlayer.Collect(gm, line);
+            gm.EditDraft(d => { d.AnswerProven("c12.owned", "own.mine"); d.AnswerProven("c12.took", line); });
+            int time = gm.Day.CourtTimeLeft;
+
+            Assert.IsTrue(gm.CanAskReview);
+            Assert.AreEqual(1, gm.AskReview(), "own.mine proves ownership; the other citation proves nothing");
+            Assert.AreEqual(time - ClerkAdvisor.ReviewCost, gm.Day.CourtTimeLeft);
+            Assert.IsFalse(gm.CanAskReview, "once per case");
+            Assert.IsNull(gm.AskReview());
+            Assert.AreEqual(1, gm.CurrentSession.ReviewResult);
+        }
+
+        [Test]
+        public void ClerkCheck_OnTheOverCharge_FlagsOnlyTheUnprovableCondition()
+        {
+            var c = OpenCase("Day1_Case3");
+            var d = gm.CurrentSession.Draft;
+            d.Cite("c13.owned", "clerk.money");
+            d.Cite("c13.violence", "clerk.knife");
+            d.Cite("c13.took", "cctv.grab");
+            Assert.AreEqual(1, ClerkAdvisor.WeakCitations(c, d, book), "only 'violence or threats' has no real proof");
+        }
+
+        [Test]
         public void TheAnswerStep_CostsReputation_InTheDaySummary()
         {
             OpenCase("Day1_Case1");

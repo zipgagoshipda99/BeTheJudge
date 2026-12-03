@@ -36,11 +36,12 @@ namespace BeTheJudge.Tests
         }
 
         [Test]
-        public void AlwaysWrongJudge_IsFiredAfterDayOne()
+        public void AlwaysWrongJudge_SurvivesProbation_ThenIsFired()
         {
             Driver.Play(gm, perfect: false);
             Assert.AreEqual(EndReason.Fired, gm.EndReason);
             Assert.AreEqual(0, gm.Run.reputation);
+            Assert.Greater(gm.Run.day, Probation.Day, "nobody is fired on the probation day");
         }
 
         [Test]
@@ -123,6 +124,18 @@ namespace BeTheJudge.Tests
             if (offense.id != gm.CurrentSession.Draft.OffenseId) gm.EditDraft(d => d.ReduceTo(offense));
 
             bool convict = perfect ? c.truthIsGuilt : !c.truthIsGuilt;
+            // A defence raised by the defendant is on the paper and must be ruled on.
+            var defence = gm.LawBook.Find(gm.CurrentSession.Draft.RaisedDefenceId);
+            if (defence != null && convict)
+            {
+                var against = defence.elements[0].id;
+                gm.EditDraft(d => d.AnswerUnproven(against));
+                if (perfect && c.refutingFactIds.Count > 0)
+                {
+                    Collect(gm, c.refutingFactIds[0]);
+                    gm.EditDraft(d => d.Cite(against, c.refutingFactIds[0]));
+                }
+            }
             if (convict)
             {
                 foreach (var e in offense.elements)
@@ -133,6 +146,7 @@ namespace BeTheJudge.Tests
                     gm.EditDraft(d => d.Cite(e.id, factId));
                 }
                 var sentence = perfect ? c.correctSentence : SentenceTier.Prison;
+                if (!offense.Allows(sentence)) sentence = offense.minSentence;
                 gm.EditDraft(d => d.SetSentence(sentence));
             }
             else

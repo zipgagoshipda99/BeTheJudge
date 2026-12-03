@@ -12,7 +12,8 @@ namespace BeTheJudge.UI
     {
         readonly GameManager game;
         readonly VisualElement overlay, elements, defenseBox, defenseElements, sentences, picker;
-        readonly Label caseLine, article, question, defense, defenseQuestion, penalty, guide, background, status, pickerTitle;
+        readonly Label caseLine, article, question, defense, defenseQuestion, penalty, guide, background, status, pickerTitle, reviewResult;
+        readonly Button reviewAsk;
         readonly ScrollView pickerList;
 
         string pickingElementId;
@@ -42,6 +43,9 @@ namespace BeTheJudge.UI
             background = root.Q<Label>("jd-background");
             status = root.Q<Label>("jd-status");
             pickerTitle = root.Q<Label>("jd-picker-title");
+            reviewAsk = root.Q<Button>("jd-review-ask");
+            reviewResult = root.Q<Label>("jd-review-result");
+            reviewAsk.clicked += () => game.AskReview();
             pickerList = root.Q<ScrollView>("jd-picker-list");
 
             // Plain labels on the paper; the real legal term and its meaning on hover.
@@ -117,7 +121,9 @@ namespace BeTheJudge.UI
             var c = game.CurrentCase;
             var draft = Draft;
 
-            caseLine.text = Loc.F("{0} - charged with {1}", c.DefendantName, c.Charge);
+            caseLine.text = draft.IsReduced && Book.Find(draft.OffenseId) is { } found
+                ? Loc.F("{0} - charged with {1}  \u2192  found: {2}", c.DefendantName, c.Charge, found.Title)
+                : Loc.F("{0} - charged with {1}", c.DefendantName, c.Charge);
 
             var offense = Book.Find(draft.OffenseId);
             article.text = draft.ArticleLine;
@@ -133,7 +139,7 @@ namespace BeTheJudge.UI
             if (just != null)
             {
                 defense.text = just.NumberAndTitle;
-                foreach (var e in just.elements) defenseElements.Add(MakeRow(e, allowUnproven: false));
+                foreach (var e in just.elements) defenseElements.Add(MakeRow(e, allowUnproven: true));
             }
 
             // Sentence: the article's range, the guideline, and (with the upgrade) the defendant's background.
@@ -151,10 +157,12 @@ namespace BeTheJudge.UI
                     { text = $"{CaseModel.SentenceLabel(tier)}\n<size=18>{CaseModel.SentenceExplained(tier)}</size>" };
                 b.AddToClassList("jd-sentence");
                 b.EnableInClassList("jd-sentence--on", draft.Sentence == tier);
+                b.SetEnabled(offense == null || offense.Allows(tier));   // outside the article's range
                 sentences.Add(b);
             }
 
             status.text = StatusText(game.DraftVerdict, draft, just);
+            RefreshReview();
 
             pickerList.Clear();
             if (pickingElementId != null)
@@ -205,6 +213,18 @@ namespace BeTheJudge.UI
                     pickerList.Add(clear);
                 }
             }
+        }
+
+        /// <summary>The clerk's once-per-case check: how many citations look weak, never which.</summary>
+        void RefreshReview()
+        {
+            int? weak = game.CurrentSession?.ReviewResult;
+            reviewAsk.EnableInClassList("hidden", weak.HasValue);
+            reviewAsk.text = Loc.F("Ask the clerk to check ({0} court time)", ClerkAdvisor.ReviewCost);
+            reviewAsk.SetEnabled(game.CanAskReview);
+            reviewResult.text = !weak.HasValue ? ""
+                : weak.Value == 0 ? Loc.T("Clerk: I see no weak citations, Your Honor.")
+                : Loc.F("Clerk: {0} citation(s) look weak, Your Honor.", weak.Value);
         }
 
         /// <summary>

@@ -306,7 +306,7 @@ namespace BeTheJudge.Tests
             Assert.AreEqual(GameState.CaseSummary, gm.State);
             var summary = new CaseSummaryView(root.Q("case-summary-screen"), gm) { Stage = new CourtroomStage(root.Q("stage"), null) };
             summary.OnShow();
-            Assert.IsTrue(root.Q("cs-examined").Query<Label>().ToList().Any(l => l.text == line), "case summary shows charged -> found");
+            Assert.IsTrue(root.Q("cs-examined").Query<Label>().ToList().Any(l => l.text.Contains(line)), "case summary shows charged -> found");
 
             gm.ContinueAfterCaseSummary();
             var press = new PressView(root.Q("press-screen"), gm);

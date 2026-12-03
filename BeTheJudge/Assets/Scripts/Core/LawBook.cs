@@ -41,12 +41,15 @@ namespace BeTheJudge
         public List<StatuteElement> elements = new();
         [Tooltip("Lighter crimes contained in this one (e.g. Robbery contains Theft). The judge may correct the charge down to these.")]
         public List<string> lesserIncludedIds = new();
+        [Tooltip("The lightest sentence this article allows (e.g. Robbery: prison only). Lighter tiers can't be chosen.")]
+        public SentenceTier minSentence = SentenceTier.Fine;
 
         public string Title => Loc.Pick(title, titleKr);
         public string Body => Loc.Pick(body, bodyKr);
         public string Penalty => Loc.Pick(penalty, penaltyKr);
         public string NumberAndTitle => $"{number}  {Title}";
         public bool CanApply => kind != StatuteKind.Procedure;
+        public bool Allows(SentenceTier tier) => tier >= minSentence;
     }
 
     /// <summary>The fictional country's criminal code: the book on the judge's desk.</summary>

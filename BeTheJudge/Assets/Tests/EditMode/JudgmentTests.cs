@@ -99,6 +99,67 @@ namespace BeTheJudge.Tests
         }
 
         [Test]
+        public void RaisedDefence_IsOnTheJudgmentFromTheStart_AndMustBeRuledOn()
+        {
+            var d = new JudgmentDraft();
+            var injury = book.Find("c21");
+            d.Begin(injury, book.Find("d5"));
+            Assert.AreEqual("d5", d.JustificationId, "the defence's claim is on the paper from the start");
+            foreach (var e in injury.elements) d.Cite(e.id, "x");
+            d.SetSentence(SentenceTier.Probation);
+            Assert.AreEqual(DraftVerdict.Incomplete, d.Evaluate(book), "the claim can't be ignored");
+
+            d.RemoveJustification();
+            Assert.AreEqual("d5", d.JustificationId, "a raised defence can't be taken off the paper");
+
+            d.AnswerUnproven("d5.attack");
+            Assert.AreEqual(DraftVerdict.Guilty, d.Evaluate(book), "rejecting the defence lets the conviction stand");
+        }
+
+        [Test]
+        public void RaisedDefence_AllConditionsShown_Acquits_AndAnUnprovenChargeWinsAnyway()
+        {
+            var d = new JudgmentDraft();
+            d.Begin(book.Find("c21"), book.Find("d5"));
+            foreach (var e in book.Find("d5").elements) d.AnswerProven(e.id, "x");
+            Assert.AreEqual(DraftVerdict.NotGuiltyJustified, d.Evaluate(book));
+
+            var e2 = new JudgmentDraft();
+            e2.Begin(book.Find("c21"), book.Find("d5"));
+            e2.AnswerUnproven("c21.injured");
+            Assert.AreEqual(DraftVerdict.NotGuiltyNoProof, e2.Evaluate(book), "if the charge isn't proven the defence doesn't matter");
+        }
+
+        [Test]
+        public void OpeningDerek_PutsSelfDefenceOnThePaper_AndRefutingItScores()
+        {
+            OpenCase("Day2_Case1");
+            Assert.AreEqual("d5", gm.CurrentSession.Draft.JustificationId);
+            BenchPlayer.Judge(gm, perfect: true);
+            var r = gm.LastRecord.Result;
+            Assert.AreEqual(VerdictOutcome.Correct, r.outcome);
+            Assert.IsTrue(r.breakdown.Any(l => l.EnglishKey == "Cited the evidence against the defence" && l.Points > 0));
+        }
+
+        [Test]
+        public void SentenceOutsideTheArticlesRange_CantBeChosen()
+        {
+            var robbery = book.Find("c13");
+            Assert.IsFalse(robbery.Allows(SentenceTier.Fine), "robbery: 3 years or more in prison");
+            Assert.IsTrue(robbery.Allows(SentenceTier.Prison));
+            Assert.IsTrue(book.Find("c12").Allows(SentenceTier.Fine));
+
+            var d = new JudgmentDraft();
+            d.Begin(robbery);
+            d.SetSentence(SentenceTier.Fine);
+            Assert.IsNull(d.Sentence);
+            d.SetSentence(SentenceTier.Prison);
+            Assert.AreEqual(SentenceTier.Prison, d.Sentence);
+            d.ReduceTo(book.Find("c12"));
+            Assert.AreEqual(SentenceTier.Prison, d.Sentence, "still allowed for theft");
+        }
+
+        [Test]
         public void ProcedureRules_CannotBeApplied()
         {
             var d = new JudgmentDraft();
@@ -295,7 +356,7 @@ namespace BeTheJudge.Tests
             var d = new JudgmentDraft();
             d.Begin(book.Find("c13"));
             d.Cite("c13.owned", "f1"); d.Cite("c13.violence", "x"); d.Cite("c13.took", "f2");
-            d.SetSentence(SentenceTier.Fine);
+            d.SetSentence(SentenceTier.Prison);
             var r = JudgmentChecker.Evaluate(c, d, book, new SaveData());
             Assert.AreEqual(VerdictOutcome.WrongCharge, r.outcome);
             Assert.IsTrue(r.breakdown.Any(l => l.EnglishKey == "Convicted of a heavier crime than proven" && l.Points == -20));
@@ -352,6 +413,7 @@ namespace BeTheJudge.Tests
             foreach (var id in new[] { "derek.first", "paul.argue" }) gm.ToggleFact(id);
             gm.EditDraft(d =>
             {
+                d.AnswerUnproven("d5.attack");
                 d.ReduceTo(book.Find("c20"));
                 d.Cite("c20.force", "derek.first");
                 d.Cite("c20.intent", "paul.argue");
@@ -371,12 +433,14 @@ namespace BeTheJudge.Tests
             foreach (var id in new[] { "clerk.money", "clerk.knife" }) gm.ToggleFact(id);
             gm.ReviewDocument("cctv");
             gm.ToggleFact("cctv.grab");
-            gm.EditDraft(d => { d.Cite("c13.owned", "clerk.money"); d.Cite("c13.violence", "clerk.knife"); d.Cite("c13.took", "cctv.grab"); d.SetSentence(SentenceTier.Fine); });
+            gm.EditDraft(d => { d.Cite("c13.owned", "clerk.money"); d.Cite("c13.violence", "clerk.knife"); d.Cite("c13.took", "cctv.grab"); d.SetSentence(SentenceTier.Prison); });
             gm.DeliverJudgment();
             var r = gm.LastRecord.Result;
             Assert.AreEqual(VerdictOutcome.WrongCharge, r.outcome);
-            Assert.IsFalse(r.breakdown.Any(l => l.Points > 0), "no positive lines for a wrong charge: " + string.Join(", ", r.breakdown.Select(l => l.EnglishKey)));
-            Assert.LessOrEqual(r.ReputationDelta, -20);
+            Assert.IsFalse(r.breakdown.Any(l => l.Points > 0 && l.EnglishKey != "Probation: half the penalty"),
+                "no positive lines for a wrong charge: " + string.Join(", ", r.breakdown.Select(l => l.EnglishKey)));
+            Assert.IsTrue(r.breakdown.Any(l => l.EnglishKey == "Convicted of a heavier crime than proven" && l.Points == -20));
+            Assert.Less(r.ReputationDelta, 0, "still a loss, even on the probation day");
         }
 
         [Test]
@@ -384,7 +448,7 @@ namespace BeTheJudge.Tests
         {
             OpenCase("Day2_Case1");
             foreach (var id in new[] { "derek.first", "paul.argue" }) gm.ToggleFact(id);
-            gm.EditDraft(d => { d.ReduceTo(book.Find("c20")); d.Cite("c20.force", "derek.first"); d.Cite("c20.intent", "paul.argue"); d.SetSentence(SentenceTier.Probation); });
+            gm.EditDraft(d => { d.AnswerUnproven("d5.attack"); d.ReduceTo(book.Find("c20")); d.Cite("c20.force", "derek.first"); d.Cite("c20.intent", "paul.argue"); d.SetSentence(SentenceTier.Probation); });
             gm.DeliverJudgment();
             Assert.Less(gm.LastRecord.Result.ReputationDelta, 0);
         }
@@ -396,6 +460,7 @@ namespace BeTheJudge.Tests
             foreach (var id in new[] { "derek.first", "paul.argue", "med.note" }) gm.ToggleFact(id);
             gm.EditDraft(d =>
             {
+                d.AnswerUnproven("d5.attack");
                 d.Cite("c21.force", "derek.first");
                 d.Cite("c21.injured", "med.note");
                 d.Cite("c21.intent", "paul.argue");

@@ -27,6 +27,10 @@ namespace BeTheJudge
         public int HintsUsed { get; private set; }
         public void UseHint() => HintsUsed++;
 
+        /// <summary>The clerk's check before the gavel: null until asked (once per case), then the weak-citation count.</summary>
+        public int? ReviewResult { get; private set; }
+        public void RecordReview(int weakCount) => ReviewResult = weakCount;
+
         // ---- New format: documents and facts ----
 
         public bool IsReviewed(string documentId) => reviewedDocuments.Contains(documentId);

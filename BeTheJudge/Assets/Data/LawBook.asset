@@ -43,6 +43,7 @@ MonoBehaviour:
     kind: 0
     lesserIncludedIds:
     - "c12"
+    minSentence: 2
     title: "Robbery"
     titleKr: "\uac15\ub3c4"
     body: "A person who takes another person's property by violence or threats shall be punished."

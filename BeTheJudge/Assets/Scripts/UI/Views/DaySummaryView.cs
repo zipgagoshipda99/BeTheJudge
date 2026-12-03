@@ -46,6 +46,14 @@ namespace BeTheJudge.UI
 
                 AddLabel(block, rec.Result.TruthReveal);
                 foreach (var line in rec.Result.breakdown) AddLabel(block, line.Text, "breakdown-line");
+                if (rec.Draft != null)
+                {
+                    var memoBox = new VisualElement();
+                    memoBox.AddToClassList("memo");
+                    AddLabel(memoBox, Loc.T("Review memo"), "memo__head");
+                    foreach (var line in Game.MemoFor(rec)) AddLabel(memoBox, line, "memo-line");
+                    block.Add(memoBox);
+                }
                 if (rec.PressScore.HasValue)
                     AddLabel(block, Loc.F("Press: {0}", rec.PressScore.Value.Text), "breakdown-line");
 

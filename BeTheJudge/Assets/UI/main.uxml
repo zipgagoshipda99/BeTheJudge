@@ -184,6 +184,10 @@
                     </ui:VisualElement>
                     <ui:Label text="Your ruling" class="sheet__h t"/>
                     <ui:Label name="cs-ruling" class="sheet__body"/>
+                    <ui:VisualElement name="cs-memo-box" class="memo hidden">
+                        <ui:Label name="cs-memo-head" class="memo__head"/>
+                        <ui:VisualElement name="cs-memo"/>
+                    </ui:VisualElement>
                     <ui:Label name="cs-examined-head" text="Evidence you examined" class="sheet__h"/>
                     <ui:VisualElement name="cs-examined"/>
                     <ui:Label name="cs-unexamined-head" text="Evidence you never examined" class="sheet__h"/>
@@ -291,6 +295,10 @@
                         <ui:VisualElement name="jd-sentences" class="row"/>
                     </ui:ScrollView>
                     <ui:Label name="jd-status" class="jd-status"/>
+                    <ui:VisualElement class="jd-review">
+                        <ui:Button name="jd-review-ask" class="btn btn--small"/>
+                        <ui:Label name="jd-review-result" class="jd-review__result"/>
+                    </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement name="jd-picker" class="jd-picker hidden">
                     <ui:Label name="jd-picker-title" class="jd-section"/>

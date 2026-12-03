@@ -12,6 +12,27 @@ namespace BeTheJudge
     {
         public const int MaxSteps = 3;
         public const int AnswerReputationCost = 3;
+        /// <summary>The clerk's check before the gavel: once per case, for this much court time.</summary>
+        public const int ReviewCost = 1;
+
+        /// <summary>
+        /// How many citations back a condition with a fact that doesn't really prove it. Only a count, never which one.
+        /// Conditions are matched by concept to the crime actually proven, so a wrong article shows up only
+        /// through the condition it can't prove (e.g. robbery's violence), not as "everything is wrong".
+        /// </summary>
+        public static int WeakCitations(CaseModel c, JudgmentDraft draft, LawBook book)
+        {
+            var offense = book.Find(draft.OffenseId);
+            if (offense == null) return 0;
+            int weak = 0;
+            foreach (var e in offense.elements)
+            {
+                var fact = draft.CitedFact(e.id);
+                if (fact == null || draft.IsUnproven(e.id)) continue;
+                if (!AnswerKey.Proves(c, book, e, fact)) weak++;
+            }
+            return weak;
+        }
 
         public static int CourtTimeCost(int step) => step >= 2 ? 1 : 0;
 
@@ -25,17 +46,11 @@ namespace BeTheJudge
             return Issue.Proven;
         }
 
-        /// <summary>The facts that decide the case: those that contradict a claim, else those that prove the charge.</summary>
-        static List<Fact> KeyFacts(CaseModel c)
-        {
-            var ids = c.refutingFactIds.Count > 0 ? c.refutingFactIds : c.proofs.SelectMany(p => p.factIds).ToList();
-            return ids.Select(c.FindFact).Where(f => f.HasValue).Select(f => f.Value).ToList();
-        }
 
         public static string Hint(CaseModel c, LawBook book, int step)
         {
             var issue = IssueOf(c);
-            var facts = KeyFacts(c);
+            var facts = AnswerKey.KeyFacts(c);
             string fact = facts.Count > 0 ? facts[0].Text : "";
             var charge = book.Find(c.chargeStatuteId);
 
@@ -45,9 +60,9 @@ namespace BeTheJudge
                     return issue switch
                     {
                         Issue.NotProven => Loc.F("Your Honor, the point in dispute seems to be {0}: \"{1}\"",
-                            ElementTag(charge, c.unprovenElementId), ElementText(charge, c.unprovenElementId)),
+                            AnswerKey.ElementTag(charge, c.unprovenElementId), ElementText(charge, c.unprovenElementId)),
                         Issue.OverCharged => Loc.F("Your Honor, the charge also needs this: \"{0}\" I'm not sure that part holds up.",
-                            MissingElement(charge, book.Find(c.CorrectStatuteId))?.Text ?? ""),
+                            AnswerKey.MissingElement(charge, book.Find(c.CorrectStatuteId))?.Text ?? ""),
                         Issue.Defence => Loc.F("Your Honor, the defence claims {0}. Whether that holds up decides this case.",
                             book.Find(c.defenseStatuteId)?.Title ?? ""),
                         _ => Loc.T("Your Honor, the facts don't seem to be in dispute. Back each condition with the evidence.")
@@ -58,7 +73,7 @@ namespace BeTheJudge
                 default:
                     return issue switch
                     {
-                        Issue.NotProven => Loc.F("{0}: not proven. Contrary evidence: \"{1}\"", ElementTag(charge, c.unprovenElementId), fact),
+                        Issue.NotProven => Loc.F("{0}: not proven. Contrary evidence: \"{1}\"", AnswerKey.ElementTag(charge, c.unprovenElementId), fact),
                         Issue.OverCharged => Loc.F("Only {0} is proven. Correct the charge in the criminal code. Evidence: \"{1}\"",
                             book.Find(c.CorrectStatuteId)?.Title ?? "", fact),
                         Issue.Defence => c.truthIsGuilt
@@ -69,16 +84,6 @@ namespace BeTheJudge
             }
         }
 
-        static string ElementTag(Statute s, string elementId)
-        {
-            int i = s?.elements.FindIndex(e => e.id == elementId) ?? -1;
-            return i >= 0 ? Loc.F("Element {0}", i + 1) : "";
-        }
-
         static string ElementText(Statute s, string elementId) => s?.elements.Find(e => e.id == elementId)?.Text ?? "";
-
-        /// <summary>The element the charge has and the proven (lesser) crime lacks, e.g. robbery's violence.</summary>
-        static StatuteElement MissingElement(Statute charge, Statute proven) =>
-            charge?.elements.FirstOrDefault(e => proven == null || !proven.elements.Exists(x => x.concept == e.concept));
     }
 }
