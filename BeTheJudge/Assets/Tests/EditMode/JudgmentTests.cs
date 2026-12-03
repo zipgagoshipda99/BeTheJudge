@@ -60,6 +60,31 @@ namespace BeTheJudge.Tests
         }
 
         [Test]
+        public void Draft_TwoAnswers_ReplaceEachOther()
+        {
+            var theft = book.Find("c12");
+            var took = theft.elements[1].id;
+            var d = new JudgmentDraft();
+            d.Begin(theft);
+
+            d.AnswerProven(took, "f1");
+            Assert.AreEqual("f1", d.CitedFact(took));
+            Assert.IsFalse(d.IsUnproven(took));
+
+            d.AnswerUnproven(took);
+            Assert.IsTrue(d.IsUnproven(took));
+            Assert.IsNull(d.CitedFact(took), "the supporting fact can't stay as if it contradicted the charge");
+
+            d.Cite(took, "f2");   // contradicting evidence, cited under "not proven"
+            Assert.IsTrue(d.IsUnproven(took));
+            Assert.AreEqual("f2", d.CitedFact(took));
+
+            d.AnswerProven(took, "f1");
+            Assert.IsFalse(d.IsUnproven(took), "choosing a supporting fact switches the answer to proven");
+            Assert.AreEqual("f1", d.CitedFact(took));
+        }
+
+        [Test]
         public void Draft_JustificationWithAllElementsCited_Acquits()
         {
             var d = new JudgmentDraft();

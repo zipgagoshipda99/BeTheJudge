@@ -53,6 +53,8 @@ namespace BeTheJudge
         [Header("Sentencing")]
         [Tooltip("Always shown on the verdict screen.")]
         [TextArea(1, 3)] public string sentencingGuide;
+        [Tooltip("Per-article guides, shown only while that article is applied (so the charge's guide can't hint at the lesser crime).")]
+        public List<ArticleGuide> articleGuides = new();
         [Tooltip("Record, family, remorse. Shown with the Sentencing discretion upgrade.")]
         [TextArea(1, 3)] public string background;
 
@@ -133,6 +135,12 @@ namespace BeTheJudge
         public string ProsecutionStatement => Loc.Pick(prosecutionStatement, korean.prosecutionStatement);
         public string DefenseStatement => Loc.Pick(defenseStatement, korean.defenseStatement);
         public string SentencingGuide => Loc.Pick(sentencingGuide, korean.sentencingGuide);
+        /// <summary>The guide for the article applied in the judgment; falls back to the case's general guide.</summary>
+        public string SentencingGuideFor(string statuteId)
+        {
+            var g = articleGuides.Find(x => x.statuteId == statuteId);
+            return g != null ? Loc.Pick(g.text, g.textKr) : SentencingGuide;
+        }
         public string Background => Loc.Pick(background, korean.background);
         public string TruthReveal => Loc.Pick(truthReveal, korean.truthReveal);
 
@@ -167,6 +175,15 @@ namespace BeTheJudge
             SentenceTier.Prison => "Locked up. The heaviest choice.",
             _ => ""
         });
+    }
+
+    /// <summary>A sentencing guide line for one article of the law book.</summary>
+    [System.Serializable]
+    public class ArticleGuide
+    {
+        public string statuteId;
+        [TextArea(1, 3)] public string text;
+        [TextArea(1, 3)] public string textKr;
     }
 
     /// <summary>Korean versions of a case's text fields.</summary>

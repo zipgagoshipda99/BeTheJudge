@@ -269,24 +269,28 @@
         </ui:VisualElement>
         <ui:VisualElement name="judgment-overlay" class="paper-overlay hidden">
             <ui:VisualElement class="doc-desk">
-                <ui:ScrollView mode="Vertical" horizontal-scroller-visibility="Hidden" name="judgment-paper" class="big-paper big-paper--judgment">
-                    <ui:Label text="JUDGMENT" class="big-paper__title t"/>
-                    <ui:Label name="jd-case" class="big-paper__header"/>
-                    <ui:Label text="Article applied" class="jd-section t"/>
-                    <ui:Label name="jd-article" class="big-paper__line"/>
-                    <ui:VisualElement name="jd-elements"/>
-                    <ui:VisualElement name="jd-defense-box">
-                        <ui:Label text="Defence raised" class="jd-section t"/>
-                        <ui:Label name="jd-defense" class="big-paper__line"/>
-                        <ui:VisualElement name="jd-defense-elements"/>
-                    </ui:VisualElement>
-                    <ui:Label text="Sentence" class="jd-section t"/>
-                    <ui:Label name="jd-penalty" class="big-paper__muted"/>
-                    <ui:Label name="jd-guide" class="big-paper__muted"/>
-                    <ui:Label name="jd-background" class="big-paper__muted"/>
-                    <ui:VisualElement name="jd-sentences" class="row"/>
+                <ui:VisualElement class="big-paper jd-sheet">
+                    <ui:ScrollView mode="Vertical" horizontal-scroller-visibility="Hidden" name="judgment-paper" class="grow">
+                        <ui:Label text="JUDGMENT" class="big-paper__title t"/>
+                        <ui:Label name="jd-case" class="big-paper__header"/>
+                        <ui:Label text="Article applied" class="jd-section t"/>
+                        <ui:Label name="jd-article" class="big-paper__line"/>
+                        <ui:Label name="jd-question" class="jd-question"/>
+                        <ui:VisualElement name="jd-elements"/>
+                        <ui:VisualElement name="jd-defense-box">
+                            <ui:Label text="Defence raised" class="jd-section t"/>
+                            <ui:Label name="jd-defense" class="big-paper__line"/>
+                            <ui:Label name="jd-defense-question" class="jd-question"/>
+                            <ui:VisualElement name="jd-defense-elements"/>
+                        </ui:VisualElement>
+                        <ui:Label text="Sentence" class="jd-section t"/>
+                        <ui:Label name="jd-penalty" class="big-paper__muted"/>
+                        <ui:Label name="jd-guide" class="big-paper__muted"/>
+                        <ui:Label name="jd-background" class="big-paper__muted"/>
+                        <ui:VisualElement name="jd-sentences" class="row"/>
+                    </ui:ScrollView>
                     <ui:Label name="jd-status" class="jd-status"/>
-                </ui:ScrollView>
+                </ui:VisualElement>
                 <ui:VisualElement name="jd-picker" class="jd-picker hidden">
                     <ui:Label name="jd-picker-title" class="jd-section"/>
                     <ui:ScrollView mode="Vertical" horizontal-scroller-visibility="Hidden" name="jd-picker-list" class="grow"/>

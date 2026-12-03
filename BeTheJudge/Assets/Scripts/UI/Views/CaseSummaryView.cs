@@ -83,7 +83,7 @@ namespace BeTheJudge.UI
             var offense = book.Find(draft.OffenseId);
             if (offense != null)
             {
-                AddLabel(examined, offense.NumberAndTitle, "case-file__item");
+                AddLabel(examined, draft.ArticleLine, "case-file__item");
                 foreach (var e in offense.elements)
                 {
                     var fact = draft.CitedFact(e.id) is string id ? c.FindFact(id) : null;

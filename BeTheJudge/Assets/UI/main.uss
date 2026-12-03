@@ -1203,20 +1203,29 @@ Label {
 /* ===== Judgment ===== */
 .jd-section { font-size: 25px; -unity-font-definition: url("../Fonts/KoPubWorld Batang Bold SDF.asset"); color: rgb(122, 75, 30); margin-top: 18px; margin-bottom: 6px; }
 .big-paper .jd-section { color: rgb(122, 75, 30); }
-.jd-row { flex-direction: row; align-items: center; padding: 8px 6px; border-bottom-width: 1px; border-bottom-color: rgb(201, 187, 152); }
-.jd-row__element { flex-basis: 0; flex-grow: 1; font-size: 24px; }
-.jd-row__slot {
-    flex-basis: 0; flex-grow: 1.4; min-height: 44px; margin: 0 10px; padding: 6px 10px;
-    border-width: 2px; border-color: rgb(185, 169, 130); border-radius: 4px; font-size: 21px;
-    -unity-text-align: middle-left;
+.jd-sheet { padding: 36px 52px 0 52px; }
+.jd-question { font-size: 22px; color: rgb(109, 98, 82); margin-top: 8px; margin-bottom: 2px; }
+.jd-row { flex-direction: row; align-items: center; padding: 10px 6px; border-bottom-width: 1px; border-bottom-color: rgb(201, 187, 152); }
+.jd-row__element { flex-basis: 0; flex-grow: 1; font-size: 24px; margin-right: 10px; }
+.jd-answers { flex-basis: 0; flex-grow: 1.6; flex-direction: row; }
+.jd-answer {
+    flex-basis: 0; min-height: 52px; padding: 6px 10px; margin-left: 8px;
+    border-width: 2px; border-color: rgb(185, 169, 130); border-radius: 4px;
+    font-size: 21px; color: rgb(109, 98, 82); -unity-text-align: middle-left;
 }
-.jd-row__slot:hover { border-color: var(--accent); }
-.jd-row__slot--filled { background-color: rgba(250, 210, 80, 0.35); border-color: rgb(168, 135, 63); }
-.jd-row__slot--unproven { background-color: rgba(163, 50, 42, 0.12); border-color: rgb(163, 50, 42); }
-.jd-toggle { font-size: 16px; padding: 4px 10px; }
+.jd-answer:hover { border-color: var(--accent); }
+.jd-answer--proven { flex-grow: 1.7; }
+.jd-answer--unproven { flex-grow: 0; flex-shrink: 0; flex-basis: 190px; }
+.jd-answer--chosen { color: var(--ink); }
+.jd-answer--proven.jd-answer--chosen { background-color: rgba(250, 210, 80, 0.35); border-color: rgb(168, 135, 63); }
+.jd-answer--unproven.jd-answer--chosen { background-color: rgba(163, 50, 42, 0.12); border-color: rgb(163, 50, 42); }
+.jd-answer--faded { opacity: 0.45; }
 .jd-sentence { flex-grow: 1; font-size: 20px; margin: 6px 10px 6px 0; padding: 10px; background-color: rgb(222, 210, 180); color: var(--ink); border-width: 2px; border-color: rgb(185, 169, 130); border-radius: 6px; }
 .jd-sentence--on { border-color: rgb(122, 75, 30); background-color: rgb(250, 228, 170); }
-.jd-status { font-size: 26px; -unity-font-definition: url("../Fonts/KoPubWorld Batang Bold SDF.asset"); margin-top: 20px; -unity-text-align: middle-center; }
+.jd-status {
+    font-size: 26px; -unity-font-definition: url("../Fonts/KoPubWorld Batang Bold SDF.asset"); -unity-text-align: middle-center;
+    padding: 14px 0 18px 0; border-top-width: 2px; border-top-color: var(--ink);
+}
 .jd-picker { width: 640px; margin-left: 16px; background-color: var(--panel); border-radius: 6px; padding: 16px; }
 .jd-picker .jd-section { color: var(--accent); }
 .jd-fact { font-size: 22px; padding: 10px 12px; margin-bottom: 6px; background-color: var(--panel-2); color: var(--text); border-radius: 4px; white-space: normal; -unity-text-align: middle-left; }

@@ -12,10 +12,11 @@ namespace BeTheJudge.UI
     {
         readonly GameManager game;
         readonly VisualElement overlay, elements, defenseBox, defenseElements, sentences, picker;
-        readonly Label caseLine, article, defense, penalty, guide, background, status, pickerTitle;
+        readonly Label caseLine, article, question, defense, defenseQuestion, penalty, guide, background, status, pickerTitle;
         readonly ScrollView pickerList;
 
         string pickingElementId;
+        bool pickingCounter;   // picking a contradicting fact under "not proven"
 
         /// <summary>The judge wants to see the document a cited fact came from (BenchView opens the case file).</summary>
         public event System.Action<string> OpenSourceRequested;
@@ -33,7 +34,9 @@ namespace BeTheJudge.UI
             picker = root.Q("jd-picker");
             caseLine = root.Q<Label>("jd-case");
             article = root.Q<Label>("jd-article");
+            question = root.Q<Label>("jd-question");
             defense = root.Q<Label>("jd-defense");
+            defenseQuestion = root.Q<Label>("jd-defense-question");
             penalty = root.Q<Label>("jd-penalty");
             guide = root.Q<Label>("jd-guide");
             background = root.Q<Label>("jd-background");
@@ -62,11 +65,23 @@ namespace BeTheJudge.UI
             ClosePicker();
         }
 
-        // ---- Picking a fact for an element ----
+        // ---- Answering an element's question ----
 
-        public void OpenPicker(string elementId)
+        /// <summary>"Proven": the judge picks the fact that backs it.</summary>
+        public void AnswerProven(string elementId) => OpenPicker(elementId, counter: false);
+
+        /// <summary>"Not proven": the answer is set at once; a contradicting fact can be picked afterwards.</summary>
+        public void AnswerUnproven(string elementId) => game.EditDraft(d => d.AnswerUnproven(elementId));
+
+        /// <summary>Under "not proven", picks the fact that contradicts the element.</summary>
+        public void PickCounterEvidence(string elementId) => OpenPicker(elementId, counter: true);
+
+        public void OpenPicker(string elementId) => OpenPicker(elementId, counter: false);
+
+        void OpenPicker(string elementId, bool counter)
         {
             pickingElementId = elementId;
+            pickingCounter = counter;
             picker.RemoveFromClassList("hidden");
             Refresh();
         }
@@ -80,7 +95,8 @@ namespace BeTheJudge.UI
 
         public void Cite(string elementId, string factId)
         {
-            game.EditDraft(d => d.Cite(elementId, factId));
+            bool counter = pickingCounter && pickingElementId == elementId;
+            game.EditDraft(d => { if (counter) d.Cite(elementId, factId); else d.AnswerProven(elementId, factId); });
             ClosePicker();
         }
 
@@ -93,10 +109,9 @@ namespace BeTheJudge.UI
             caseLine.text = Loc.F("{0} - charged with {1}", c.DefendantName, c.Charge);
 
             var offense = Book.Find(draft.OffenseId);
-            var charge = Book.Find(draft.ChargeId);
-            article.text = offense == null ? ""
-                : draft.IsReduced && charge != null ? Loc.F("Charged: {0}  \u2192  Found: {1}", charge.NumberAndTitle, offense.NumberAndTitle)
-                : offense.NumberAndTitle;
+            article.text = draft.ArticleLine;
+            question.text = Loc.T("Did the prosecution prove it?");
+            defenseQuestion.text = Loc.T("Did the defence prove it?");
             elements.Clear();
             if (offense != null)
                 foreach (var e in offense.elements) elements.Add(MakeRow(e, allowUnproven: true));
@@ -112,7 +127,7 @@ namespace BeTheJudge.UI
 
             // Sentence: the article's range, the guideline, and (with the upgrade) the defendant's background.
             penalty.text = offense != null ? offense.Penalty : "";
-            guide.text = Loc.F("Sentencing guide: {0}", c.SentencingGuide);
+            guide.text = Loc.F("Sentencing guide: {0}", c.SentencingGuideFor(draft.OffenseId));
             bool showBackground = UpgradeEffects.ShowsBackground(game.Run) && !string.IsNullOrEmpty(c.Background);
             background.text = showBackground ? Loc.F("Background: {0}", c.Background) : "";
             background.EnableInClassList("hidden", !showBackground);
@@ -135,7 +150,8 @@ namespace BeTheJudge.UI
             {
                 var element = offense?.elements.FirstOrDefault(e => e.id == pickingElementId)
                               ?? just?.elements.FirstOrDefault(e => e.id == pickingElementId);
-                pickerTitle.text = $"{CitationLabels.ElementTag(Book, draft, pickingElementId)}. {element?.Text}";
+                string purpose = Loc.T(pickingCounter ? "Contrary evidence" : "Grounds");
+                pickerTitle.text = $"{purpose} · {CitationLabels.ElementTag(Book, draft, pickingElementId)}. {element?.Text}";
                 var facts = game.CurrentSession.CollectedFacts.ToList();
                 if (facts.Count == 0)
                     pickerList.Add(new Label(Loc.T("Pick up lines from the case file first.")) { name = "jd-picker-empty" });
@@ -180,9 +196,14 @@ namespace BeTheJudge.UI
             }
         }
 
+        /// <summary>
+        /// One question per element: "Did the prosecution prove it?" with two answers.
+        /// "Proven" carries the supporting fact; "Not proven" may carry a contradicting fact.
+        /// </summary>
         VisualElement MakeRow(StatuteElement e, bool allowUnproven)
         {
             var draft = Draft;
+            string elementId = e.id;
             var row = new VisualElement();
             row.AddToClassList("jd-row");
 
@@ -193,27 +214,35 @@ namespace BeTheJudge.UI
             string factId = draft.CitedFact(e.id);
             var fact = factId != null ? game.CurrentCase.FindFact(factId) : null;
             bool unproven = draft.IsUnproven(e.id);
-            // The cited fact, with the document it came from underneath.
-            string slotText = fact.HasValue ? $"\"{fact.Value.Text}\"\n{CitationLabels.SourceLine(fact.Value)}" : "—";
-            if (unproven) slotText = fact.HasValue ? $"{Loc.T("Not proven")}\n{slotText}" : Loc.T("Not proven");
-            var slot = new Label(slotText);
-            slot.AddToClassList("jd-row__slot");
-            slot.EnableInClassList("jd-row__slot--filled", fact.HasValue);
-            slot.EnableInClassList("jd-row__slot--unproven", unproven);
-            string elementId = e.id;
-            slot.RegisterCallback<ClickEvent>(_ => OpenPicker(elementId));
-            row.Add(slot);
+            bool proven = fact.HasValue && !unproven;
 
+            var answers = new VisualElement();
+            answers.AddToClassList("jd-answers");
+            row.Add(answers);
+
+            answers.Add(MakeAnswer("jd-answer--proven", Loc.T("Proven"), Loc.T("Grounds"),
+                proven ? fact : null, chosen: proven, faded: unproven, () => AnswerProven(elementId)));
             if (allowUnproven)
-            {
-                var toggle = new Button(() => game.EditDraft(d => d.SetUnproven(elementId, !d.IsUnproven(elementId))))
-                    { text = Loc.T(unproven ? "Proven?" : "Not proven") };
-                toggle.AddToClassList("btn");
-                toggle.AddToClassList("btn--small");
-                toggle.AddToClassList("jd-toggle");
-                row.Add(toggle);
-            }
+                answers.Add(MakeAnswer("jd-answer--unproven", Loc.T("Not proven"), Loc.T("Contrary evidence"),
+                    unproven ? fact : null, chosen: unproven, faded: proven,
+                    () => { if (Draft.IsUnproven(elementId)) PickCounterEvidence(elementId); else AnswerUnproven(elementId); }));
             return row;
+        }
+
+        static Label MakeAnswer(string kind, string answer, string groundsLabel, Fact? fact, bool chosen, bool faded, System.Action onClick)
+        {
+            // The grounds line appears once the answer is chosen ("proven" always shows it, since it needs one).
+            string grounds = fact.HasValue
+                ? $"\"{fact.Value.Text}\"\n<size=80%>{CitationLabels.SourceLine(fact.Value)}</size>"
+                : $"{groundsLabel}: —";
+            bool showGrounds = chosen || kind == "jd-answer--proven";
+            var card = new Label(showGrounds ? $"<b>{answer}</b>\n{grounds}" : $"<b>{answer}</b>");
+            card.AddToClassList("jd-answer");
+            card.AddToClassList(kind);
+            card.EnableInClassList("jd-answer--chosen", chosen);
+            card.EnableInClassList("jd-answer--faded", faded);
+            card.RegisterCallback<ClickEvent>(_ => onClick());
+            return card;
         }
 
         public static string StatusText(DraftVerdict v, JudgmentDraft draft, Statute justification) => v switch

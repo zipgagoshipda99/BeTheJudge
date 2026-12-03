@@ -22,6 +22,11 @@ namespace BeTheJudge
         /// <summary>The article the prosecution charged. The offense can only be this or a lesser crime it includes.</summary>
         public string ChargeId => charge?.id;
         public bool IsReduced => charge != null && OffenseId != charge.id;
+
+        /// <summary>The article line shown on the judgment, case summary and press: "Charged: X -> Found: Y" once corrected.</summary>
+        public string ArticleLine => offense == null ? ""
+            : IsReduced ? Loc.F("Charged: {0}  \u2192  Found: {1}", charge.NumberAndTitle, offense.NumberAndTitle)
+            : offense.NumberAndTitle;
         public string JustificationId { get; private set; }
         public SentenceTier? Sentence { get; private set; }
 
@@ -90,6 +95,20 @@ namespace BeTheJudge
         public void Uncite(string elementId) => cited.Remove(elementId);
         public string CitedFact(string elementId) => cited.TryGetValue(elementId, out var f) ? f : null;
         public IEnumerable<string> CitingElements(string factId) => cited.Where(kv => kv.Value == factId).Select(kv => kv.Key);
+
+        /// <summary>Answers "proven" with the fact that backs it (clears a "not proven" answer).</summary>
+        public void AnswerProven(string elementId, string factId)
+        {
+            unproven.Remove(elementId);
+            cited[elementId] = factId;
+        }
+
+        /// <summary>Answers "not proven". A supporting fact cited earlier is dropped; a contradicting one may be cited after.</summary>
+        public void AnswerUnproven(string elementId)
+        {
+            cited.Remove(elementId);
+            unproven.Add(elementId);
+        }
 
         public void SetUnproven(string elementId, bool value)
         {

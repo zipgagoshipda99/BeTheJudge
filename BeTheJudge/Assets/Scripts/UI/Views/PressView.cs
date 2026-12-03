@@ -31,7 +31,8 @@ namespace BeTheJudge.UI
             progress.text = Loc.F("Question {0} of {1}", day.PressIndex + 1, day.Records.Count);
             reporter.text = PressRules.Reporter(day.PressIndex + day.Day);
             question.text = $"\"{rec.Case.PressQuestion(rec.Decision.guilty)}\"";
-            about.text = Loc.F("About: {0}  |  Your ruling: {1}", rec.Case.Title, rec.Decision.RulingText());
+            about.text = Loc.F("About: {0}  |  Your ruling: {1}", rec.Case.Title, rec.Decision.RulingText())
+                + (rec.Draft != null && rec.Draft.IsReduced ? "  |  " + rec.Draft.ArticleLine : "");
 
             answers.Clear();
             foreach (var stance in PressRules.Stances)

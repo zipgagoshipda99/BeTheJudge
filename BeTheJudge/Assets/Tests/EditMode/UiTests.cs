@@ -275,6 +275,99 @@ namespace BeTheJudge.Tests
 
         [TestCase(Language.EN)]
         [TestCase(Language.KR)]
+        public void CorrectedCharge_GuideFollowsTheArticle_AndResultScreensShowIt(Language lang)
+        {
+            Loc.Set(lang);
+            gm.InitForTests(TestUtil.RealCases(), TestUtil.RealLawBook());
+            while (gm.CurrentCase == null || gm.CurrentCase.name != "Day1_Case3")
+            {
+                if (gm.State == GameState.Docket || gm.State == GameState.CaseSummary) gm.OpenNextCase();
+                if (gm.State == GameState.Hearing) gm.FinishHearing();
+                if (gm.CurrentCase.name != "Day1_Case3") BenchPlayer.Judge(gm, perfect: true);
+            }
+            gm.FinishHearing();
+            var c = gm.CurrentCase;
+            var lb = gm.LawBook;
+            var paper = new JudgmentView(root, gm);
+            gm.StatsChanged += paper.Refresh;
+            var guide = root.Q<Label>("jd-guide");
+
+            // The guide shows only the applied article's line: the robbery guide must not hint at theft.
+            Assert.AreNotEqual(c.SentencingGuideFor("c13"), c.SentencingGuideFor("c12"));
+            paper.Open();
+            Assert.AreEqual(Loc.F("Sentencing guide: {0}", c.SentencingGuideFor("c13")), guide.text);
+            StringAssert.DoesNotContain(lb.Find("c12").Title, guide.text);
+            gm.EditDraft(d => d.ReduceTo(lb.Find("c12")));
+            Assert.AreEqual(Loc.F("Sentencing guide: {0}", c.SentencingGuideFor("c12")), guide.text);
+            paper.Close();
+
+            string line = Loc.F("Charged: {0}  →  Found: {1}", lb.Find("c13").NumberAndTitle, lb.Find("c12").NumberAndTitle);
+            BenchPlayer.Judge(gm, perfect: true);
+            Assert.AreEqual(GameState.CaseSummary, gm.State);
+            var summary = new CaseSummaryView(root.Q("case-summary-screen"), gm) { Stage = new CourtroomStage(root.Q("stage"), null) };
+            summary.OnShow();
+            Assert.IsTrue(root.Q("cs-examined").Query<Label>().ToList().Any(l => l.text == line), "case summary shows charged -> found");
+
+            gm.ContinueAfterCaseSummary();
+            var press = new PressView(root.Q("press-screen"), gm);
+            while (gm.Day.CurrentPressRecord.Case.name != "Day1_Case3") gm.AnswerPress(PressStance.ExplainReasoning);
+            press.OnShow();
+            StringAssert.Contains(line, root.Q<Label>("press-about").text);
+            CollectionAssert.IsEmpty(missingKorean, "Korean text missing: " + string.Join(" | ", missingKorean));
+        }
+
+        [TestCase(Language.EN)]
+        [TestCase(Language.KR)]
+        public void JudgmentPaper_AsksEachElementAsAQuestion_WithTwoAnswers(Language lang)
+        {
+            Loc.Set(lang);
+            gm.InitForTests(TestUtil.RealCases(), TestUtil.RealLawBook());
+            gm.OpenNextCase();
+            gm.FinishHearing();
+            var paper = new JudgmentView(root, gm);
+            gm.StatsChanged += paper.Refresh;
+            var offense = gm.LawBook.Find(gm.CurrentSession.Draft.OffenseId);
+            var took = offense.elements[1].id;
+            var fact = gm.CurrentCase.documents[0].LineId(0);
+            gm.ToggleFact(fact);
+            paper.Open();
+
+            Assert.AreEqual(Loc.T("Did the prosecution prove it?"), root.Q<Label>("jd-question").text);
+            var rows = root.Q("jd-elements").Query(className: "jd-row").ToList();
+            Assert.AreEqual(offense.elements.Count, rows.Count);
+            foreach (var row in rows)
+            {
+                Assert.IsNotNull(row.Q(className: "jd-answer--proven"), "each question offers 'proven'");
+                Assert.IsNotNull(row.Q(className: "jd-answer--unproven"), "each question offers 'not proven'");
+            }
+
+            // The status sits outside the scrolling paper, so the effect of an answer is always visible.
+            var status = root.Q<Label>("jd-status");
+            Assert.IsNull(root.Q("judgment-paper").Q("jd-status"), "status must not scroll away");
+            Assert.AreEqual(Loc.T("Unfinished"), status.text);
+
+            paper.AnswerUnproven(took);
+            Assert.IsTrue(gm.CurrentSession.Draft.IsUnproven(took));
+            Assert.AreEqual(Loc.T("Not guilty: the charge is not proven"), status.text);
+            Assert.IsTrue(rows.Count > 0 && root.Q("jd-elements").Q(className: "jd-answer--chosen") != null, "the chosen answer is marked");
+
+            // Picking under "not proven" cites the contradicting fact and keeps the answer.
+            paper.PickCounterEvidence(took);
+            paper.Cite(took, fact);
+            Assert.IsTrue(gm.CurrentSession.Draft.IsUnproven(took));
+            Assert.AreEqual(fact, gm.CurrentSession.Draft.CitedFact(took));
+
+            // Picking under "proven" switches the answer back.
+            paper.AnswerProven(took);
+            Assert.IsFalse(root.Q("jd-picker").ClassListContains("hidden"), "'proven' asks for the supporting fact");
+            paper.Cite(took, fact);
+            Assert.IsFalse(gm.CurrentSession.Draft.IsUnproven(took));
+            Assert.AreEqual(Loc.T("Unfinished"), status.text);
+            CollectionAssert.IsEmpty(missingKorean, "Korean text missing: " + string.Join(" | ", missingKorean));
+        }
+
+        [TestCase(Language.EN)]
+        [TestCase(Language.KR)]
         public void BenchOverlays_OpenAndRefresh_WithoutErrors(Language lang)
         {
             Loc.Set(lang);

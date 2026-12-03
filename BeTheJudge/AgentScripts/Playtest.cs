@@ -79,7 +79,8 @@ public static class Playtest
     public static string Judgment() { Field<JudgmentView>("judgmentView").Open(); return "judgment"; }
     public static string Picker(string element) { Field<JudgmentView>("judgmentView").OpenPicker(element); return "picker"; }
     public static string Cite(string element, string fact) { Field<JudgmentView>("judgmentView").Cite(element, fact); return "cited"; }
-    public static string Unproven(string element) { Game.EditDraft(d => d.SetUnproven(element, true)); return "unproven"; }
+    public static string Unproven(string element) { Field<JudgmentView>("judgmentView").AnswerUnproven(element); return "unproven"; }
+    public static string Counter(string element) { Field<JudgmentView>("judgmentView").PickCounterEvidence(element); return "counter picker"; }
 
     public static string Gavel() { Click("desk-gavel"); return Field<GavelOverlay>("gavel").IsOpen ? "gavel open" : "gavel closed"; }
     public static string Strike() { Field<GavelOverlay>("gavel").Strike(); return "strike " + Field<GavelOverlay>("gavel").Strikes; }
