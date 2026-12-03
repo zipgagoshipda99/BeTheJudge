@@ -75,6 +75,13 @@ namespace BeTheJudge
         [Tooltip("Facts that contradict the point in dispute: the unproven element, the over-charged part, or a false defence. The clerk's hints quote them.")]
         public List<string> refutingFactIds = new();
 
+        [Header("Gallery (public opinion before the verdict; never the truth)")]
+        [TextArea(1, 3)] public string galleryOpinion;
+
+        [Header("Follow-up, two days later (a letter, a notice, a police report on the desk)")]
+        [TextArea(1, 3)] public string followUpRight;
+        [TextArea(1, 3)] public string followUpWrong;
+
         [Header("Courtroom reaction (right after the verdict; must not give away the truth)")]
         [TextArea(1, 3)] public string reactionConvicted;
         [TextArea(1, 3)] public string reactionReleased;
@@ -135,6 +142,9 @@ namespace BeTheJudge
         public string Title => Loc.Pick(title, korean.title);
         public string DefendantName => Loc.Pick(defendantName, korean.defendantName);
         public string Charge => Loc.Pick(charge, korean.charge);
+        public string GalleryOpinion => Loc.Pick(galleryOpinion, korean.galleryOpinion);
+        public string FollowUp(bool rulingWasWrong) =>
+            rulingWasWrong ? Loc.Pick(followUpWrong, korean.followUpWrong) : Loc.Pick(followUpRight, korean.followUpRight);
         public string ChargeExplained => Loc.Pick(chargeExplained, korean.chargeExplained);
         public string Summary => Loc.Pick(summary, korean.summary);
         public string ProsecutionStatement => Loc.Pick(prosecutionStatement, korean.prosecutionStatement);
@@ -218,5 +228,8 @@ namespace BeTheJudge
         public string headlineCorrect;
         public string headlineWrong;
         public string headlineLawfulRelease;
+        [TextArea(1, 3)] public string galleryOpinion;
+        [TextArea(1, 3)] public string followUpRight;
+        [TextArea(1, 3)] public string followUpWrong;
     }
 }

@@ -30,13 +30,7 @@ namespace BeTheJudge.Tests
 
         CaseModel OpenCase(string name)
         {
-            while (gm.CurrentCase == null || gm.CurrentCase.name != name)
-            {
-                Assert.IsTrue(gm.Day.HasNextCase, "case not found today: " + name);
-                gm.OpenNextCase();
-                gm.FinishHearing();
-            }
-            return gm.CurrentCase;
+            return Driver.OpenCase(gm, name);
         }
 
         // ---------------- Draft rules ----------------
@@ -328,29 +322,6 @@ namespace BeTheJudge.Tests
             OpenCase("Day1_Case1");
             Assert.AreEqual("c12", gm.CurrentSession.Draft.OffenseId);
             Assert.AreEqual("c12", gm.CurrentSession.Draft.ChargeId);
-        }
-
-        [Test]
-        public void OldFormatCase_HasNoChargeApplied()
-        {
-            // Day 2 starts with old-format cases (evidence cards, Trial state).
-            int guard = 0;
-            while (!(gm.Run.day == 2 && gm.State == GameState.Trial) && guard++ < 100)
-            {
-                switch (gm.State)
-                {
-                    case GameState.Docket: gm.OpenNextCase(); break;
-                    case GameState.Hearing: gm.FinishHearing(); break;
-                    case GameState.Bench: BenchPlayer.Judge(gm, perfect: true); break;
-                    case GameState.CaseSummary: gm.ContinueAfterCaseSummary(); break;
-                    case GameState.Press: gm.AnswerPress(PressStance.ExplainReasoning); break;
-                    case GameState.DaySummary: gm.ContinueAfterDaySummary(); break;
-                    case GameState.Upgrade: gm.ChooseUpgrade(gm.UpgradeChoices[0]); break;
-                }
-            }
-            Assert.AreEqual(GameState.Trial, gm.State);
-            Assert.IsFalse(gm.CurrentCase.UsesJudgment);
-            Assert.IsNull(gm.CurrentSession.Draft.OffenseId);
         }
 
         [Test]

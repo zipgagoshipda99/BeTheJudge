@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7e1c2a94d3f4e6a8c5d2f1e0a9b8c71, type: 3}
   m_Name: Day2_Case2
   m_EditorClassIdentifier: 
-  day: 2
+  day: 3
   order: 2
   title: "Pills in the Glovebox"
   defendantName: "Kevin Marsh"
@@ -22,55 +22,8 @@ MonoBehaviour:
   summary: "Police stopped Kevin's car, saying a tail light was broken. They searched the car and found 300 pills. Kevin says the stop and the search were not legal."
   prosecutionStatement: "Three hundred pills, his fingerprints, a tip that he sells at the arcade, and a wallet full of cash. Kevin is a dealer."
   defenseStatement: "The police had no reason to stop him and no right to search his car. Without that illegal search, there is no case."
-  evidence:
-  - title: "Bag of 300 pills"
-    submittedBy: 0
-    kind: 4
-    summary: "A bag of 300 pills found in Kevin's glovebox."
-    examinedDetail: "The pills match a batch stolen from a pharmacy last month. Kevin's fingerprints are on the bag."
-    collectedIllegally: 1
-    illegalNote: "Police searched the car without a warrant and without Kevin's permission."
-    korean:
-      title: "\uc54c\uc57d 300\uac1c\uac00 \ub4e0 \ubd09\ud22c"
-      summary: "\ucf00\ube48\uc758 \uc870\uc218\uc11d \uc218\ub0a9\ud568\uc5d0\uc11c \ubc1c\uacac\ub41c \uc54c\uc57d 300\uac1c."
-      examinedDetail: "\uc54c\uc57d\uc740 \uc9c0\ub09c\ub2ec \uc57d\uad6d\uc5d0\uc11c \ub3c4\ub09c\ub2f9\ud55c \uc81c\ud488\uacfc \uc77c\uce58\ud569\ub2c8\ub2e4. \ubd09\ud22c\uc5d0\uc11c \ucf00\ube48\uc758 \uc9c0\ubb38\uc774 \ub098\uc654\uc2b5\ub2c8\ub2e4."
-      illegalNote: "\uacbd\ucc30\uc740 \uc601\uc7a5\ub3c4 \uc5c6\uc774, \ucf00\ube48\uc758 \ub3d9\uc758\ub3c4 \uc5c6\uc774 \ucc28\ub97c \ub4a4\uc84c\uc2b5\ub2c8\ub2e4."
-  - title: "Anonymous tip"
-    submittedBy: 0
-    kind: 5
-    summary: "A caller told police that Kevin sells pills at the downtown arcade."
-    examinedDetail: "The caller was never identified and cannot be questioned in court."
-    collectedIllegally: 0
-    illegalNote: ""
-    korean:
-      title: "\uc775\uba85 \uc81c\ubcf4"
-      summary: "\ub204\uad70\uac00 \uc804\ud654\ub85c \ucf00\ube48\uc774 \uc2dc\ub0b4 \uc624\ub77d\uc2e4\uc5d0\uc11c \uc54c\uc57d\uc744 \ud310\ub2e4\uace0 \uc54c\ub838\uc2b5\ub2c8\ub2e4."
-      examinedDetail: "\uc81c\ubcf4\uc790\uac00 \ub204\uad70\uc9c0 \ub05d\ub0b4 \ubc1d\ud600\uc9c0\uc9c0 \uc54a\uc558\uace0, \ubc95\uc815\uc5d0\uc11c \uc9c8\ubb38\ud560 \uc218\ub3c4 \uc5c6\uc2b5\ub2c8\ub2e4."
-      illegalNote: ""
-  - title: "Tail light repair receipt"
-    submittedBy: 1
-    kind: 3
-    summary: "A receipt for a new tail light, dated two days before the stop."
-    examinedDetail: "The receipt is real. The tail light was probably not broken, so the reason for the stop is doubtful."
-    collectedIllegally: 0
-    illegalNote: ""
-    korean:
-      title: "\ud6c4\ubbf8\ub4f1 \uc218\ub9ac \uc601\uc218\uc99d"
-      summary: "\ucc28\ub97c \uc138\uc6b0\uae30 \uc774\ud2c0 \uc804 \ub0a0\uc9dc\ub85c \ub41c \uc0c8 \ud6c4\ubbf8\ub4f1 \uc601\uc218\uc99d."
-      examinedDetail: "\uc601\uc218\uc99d\uc740 \uc9c4\uc9dc\uc785\ub2c8\ub2e4. \ud6c4\ubbf8\ub4f1\uc740 \uc544\ub9c8 \uae68\uc838 \uc788\uc9c0 \uc54a\uc558\uc744 \uac83\uc774\uace0, \uadf8\ub798\uc11c \ucc28\ub97c \uc138\uc6b4 \uc774\uc720\ubd80\ud130 \uc758\uc2ec\uc2a4\ub7fd\uc2b5\ub2c8\ub2e4."
-      illegalNote: ""
-  - title: "Cash in wallet"
-    submittedBy: 0
-    kind: 4
-    summary: "Kevin had $2,400 in cash."
-    examinedDetail: "His pay stub shows he cashed a $2,100 paycheck that same day."
-    collectedIllegally: 0
-    illegalNote: ""
-    korean:
-      title: "\uc9c0\uac11 \uc18d \ud604\uae08"
-      summary: "\ucf00\ube48\uc740 \ud604\uae08 2,400\ub2ec\ub7ec\ub97c \uac00\uc9c0\uace0 \uc788\uc5c8\uc2b5\ub2c8\ub2e4."
-      examinedDetail: "\uae09\uc5ec \uba85\uc138\uc11c\ub97c \ubcf4\uba74 \uadf8\ub0a0 2,100\ub2ec\ub7ec\uc9dc\ub9ac \uc6d4\uae09 \uc218\ud45c\ub97c \ud604\uae08\uc73c\ub85c \ubc14\uafe8\uc2b5\ub2c8\ub2e4."
-      illegalNote: ""
+  defendantPortrait: {fileID: 0}
+  evidence: []
   truthIsGuilt: 1
   correctSentence: 2
   guiltNeedsIllegalEvidence: 1
@@ -81,10 +34,219 @@ MonoBehaviour:
   headlineWrong: "Freed suspect Kevin Marsh seen at arcade again; police \"frustrated\""
   headlineLawfulRelease: "Pills linked to Kevin Marsh found again, a week after illegal search case collapsed"
   background: "Kevin was arrested twice as a teenager for small thefts. He now works at a car wash."
+  galleryOpinion: "People in the gallery mutter that everyone at the arcade knows Kevin. Others ask why the police stopped him at all."
+  followUpRight: "A police memo: officers will be retrained on when a car may be searched."
+  followUpWrong: "Appeal court notice: Kevin Marsh's case is under review because of how his car was searched."
   reactionConvicted: "Kevin is led out in cuffs. His lawyer is already writing notes."
   reactionReleased: "Kevin walks out free. The prosecutor slams her folder shut. \"You know he did it,\" she mutters."
   pressQuestionConvicted: "Judge, the defense says the search was illegal. Did you ignore the law to get a conviction?"
   pressQuestionReleased: "Judge, police found 300 pills in his car. How can you let a dealer walk?"
+  articleGuides: []
+  documents:
+  - id: "ind"
+    kind: 0
+    submittedBy: 0
+    title: "Indictment"
+    titleKr: "\uacf5\uc18c\uc7a5"
+    header: "State v. Kevin Marsh"
+    headerKr: "\uad6d\uac00 \ub300 \ucf00\ube48 \ub9c8\uc2dc"
+    lines:
+    - id: "ind.charge"
+      text: "Charge: Selling drugs (Criminal Code Art. 40)."
+      textKr: "\uc8c4\uba85: \ub9c8\uc57d \ud310\ub9e4 (\ud615\ubc95 \uc81c40\uc870)."
+    - id: "ind.fact"
+      text: "On the night of the stop, the defendant kept 300 stolen pills in his car in order to sell them."
+      textKr: "\ud53c\uace0\uc778\uc740 \ub2e8\uc18d \ub2f9\uc77c \ubc24 \ud314 \ubaa9\uc801\uc73c\ub85c \ub3c4\ub09c\ub2f9\ud55c \uc54c\uc57d 300\uac1c\ub97c \ucc28 \uc548\uc5d0 \ubcf4\uad00\ud558\uc600\ub2e4."
+    media:
+      frames: []
+  - id: "stop"
+    kind: 2
+    submittedBy: 0
+    title: "Police stop report"
+    titleKr: "\uacbd\ucc30 \ub2e8\uc18d \ubcf4\uace0\uc11c"
+    header: "Officer Brian Tate, Patrol Unit 7"
+    headerKr: "\uc21c\ucc30 7\ud300 \ube0c\ub77c\uc774\uc5b8 \ud14c\uc774\ud2b8 \uacbd\uad00"
+    lines:
+    - id: "stop.reason"
+      text: "21:40. I stopped the car because the left tail light was out."
+      textKr: "21\uc2dc 40\ubd84, \uc67c\ucabd \ud6c4\ubbf8\ub4f1\uc774 \uaebc\uc838 \uc788\uc5b4\uc11c \ucc28\ub97c \uc138\uc6e0\ub2e4."
+    - id: "stop.name"
+      text: "I knew the driver's name from a tip about pill sales at the arcade."
+      textKr: "\uc624\ub77d\uc2e4 \uc54c\uc57d \ud310\ub9e4 \uc81c\ubcf4 \ub54c\ubb38\uc5d0 \uc6b4\uc804\uc790\uc758 \uc774\ub984\uc744 \uc54c\uace0 \uc788\uc5c8\ub2e4."
+    - id: "stop.nowarrant"
+      text: "I had no search warrant, and the driver did not agree to a search."
+      textKr: "\uc218\uc0c9 \uc601\uc7a5\uc740 \uc5c6\uc5c8\uace0, \uc6b4\uc804\uc790\ub3c4 \uc218\uc0c9\uc5d0 \ub3d9\uc758\ud558\uc9c0 \uc54a\uc558\ub2e4."
+    - id: "stop.refused"
+      text: "The driver said, \"You can't search my car.\" I searched the glovebox anyway."
+      textKr: "\uc6b4\uc804\uc790\ub294 \"\ub0b4 \ucc28\ub97c \ub4a4\uc9c8 \uc218 \uc5c6\uc5b4\uc694\"\ub77c\uace0 \ub9d0\ud588\ub2e4. \ub098\ub294 \uadf8\ub798\ub3c4 \uc870\uc218\uc11d \uc218\ub0a9\ud568\uc744 \ub4a4\uc84c\ub2e4."
+    media:
+      frames: []
+  - id: "dash"
+    kind: 4
+    submittedBy: 0
+    title: "Patrol car dashcam"
+    titleKr: "\uc21c\ucc30\ucc28 \ube14\ub799\ubc15\uc2a4"
+    header: "Patrol Unit 7, front camera"
+    headerKr: "\uc21c\ucc30 7\ud300, \uc804\ubc29 \uce74\uba54\ub77c"
+    lines: []
+    media:
+      frames:
+      - label: "21:39:52"
+        image: {fileID: 0}
+        caption: "The patrol car follows Kevin's car."
+        captionKr: "\uc21c\ucc30\ucc28\uac00 \ucf00\ube48\uc758 \ucc28\ub97c \ub530\ub77c\uac04\ub2e4."
+        objects:
+        - id: "dash.light"
+          label: "Left tail light"
+          labelKr: "\uc67c\ucabd \ud6c4\ubbf8\ub4f1"
+          area: {serializedVersion: 2, x: 0.3, y: 0.52, width: 0.06, height: 0.05}
+          needsZoom: 1
+          isClue: 1
+          note: "The light is on and working."
+          noteKr: "\ubd88\uc774 \ucf1c\uc838 \uc788\uace0 \uc815\uc0c1\uc73c\ub85c \uc791\ub3d9\ud55c\ub2e4."
+        - id: "dash.plate"
+          label: "Licence plate"
+          labelKr: "\ubc88\ud638\ud310"
+          area: {serializedVersion: 2, x: 0.43, y: 0.6, width: 0.12, height: 0.06}
+          needsZoom: 0
+          isClue: 0
+          note: "Kevin Marsh's car."
+          noteKr: "\ucf00\ube48 \ub9c8\uc2dc\uc758 \ucc28."
+      - label: "21:40:15"
+        image: {fileID: 0}
+        caption: "Both cars pull over. The officer walks to the driver's window."
+        captionKr: "\ub450 \ucc28\uac00 \uae38\uac00\uc5d0 \uc120\ub2e4. \uacbd\uad00\uc774 \uc6b4\uc804\uc11d \ucc3d\ubb38\uc73c\ub85c \uac78\uc5b4\uac04\ub2e4."
+        objects:
+        - id: "dash.officer"
+          label: "Officer"
+          labelKr: "\uacbd\uad00"
+          area: {serializedVersion: 2, x: 0.62, y: 0.25, width: 0.14, height: 0.55}
+          needsZoom: 0
+          isClue: 0
+          note: "Officer Tate goes to the driver's side."
+          noteKr: "\ud14c\uc774\ud2b8 \uacbd\uad00\uc774 \uc6b4\uc804\uc11d \ucabd\uc73c\ub85c \uac04\ub2e4."
+        - id: "dash.right"
+          label: "Right tail light"
+          labelKr: "\uc624\ub978\ucabd \ud6c4\ubbf8\ub4f1"
+          area: {serializedVersion: 2, x: 0.55, y: 0.52, width: 0.06, height: 0.05}
+          needsZoom: 1
+          isClue: 0
+          note: "Also on."
+          noteKr: "\uc774\ucabd\ub3c4 \ucf1c\uc838 \uc788\ub2e4."
+  - id: "fix"
+    kind: 3
+    submittedBy: 1
+    title: "Tail light repair receipt"
+    titleKr: "\ud6c4\ubbf8\ub4f1 \uc218\ub9ac \uc601\uc218\uc99d"
+    header: "QuickFix Auto"
+    headerKr: "\ud035\ud53d\uc2a4 \uc790\ub3d9\ucc28 \uc815\ube44"
+    lines:
+    - id: "fix.date"
+      text: "New left tail light fitted. Dated two days before the stop."
+      textKr: "\uc67c\ucabd \ud6c4\ubbf8\ub4f1 \uc0c8\ub85c \uad50\uccb4. \ub2e8\uc18d \uc774\ud2c0 \uc804 \ub0a0\uc9dc."
+    media:
+      frames: []
+  - id: "tip"
+    kind: 3
+    submittedBy: 0
+    title: "Anonymous tip log"
+    titleKr: "\uc775\uba85 \uc81c\ubcf4 \uae30\ub85d"
+    header: "Police hotline"
+    headerKr: "\uacbd\ucc30 \uc81c\ubcf4 \uc804\ud654"
+    lines:
+    - id: "tip.call"
+      text: "Caller: \"Kevin Marsh sells pills at the downtown arcade.\""
+      textKr: "\uc81c\ubcf4\uc790: \"\ucf00\ube48 \ub9c8\uc2dc\uac00 \uc2dc\ub0b4 \uc624\ub77d\uc2e4\uc5d0\uc11c \uc54c\uc57d\uc744 \ud314\uc544\uc694.\""
+    - id: "tip.anon"
+      text: "The caller gave no name and was never found. They cannot be questioned in court."
+      textKr: "\uc81c\ubcf4\uc790\ub294 \uc774\ub984\uc744 \ubc1d\ud788\uc9c0 \uc54a\uc558\uace0 \ub05d\ub0b4 \ucc3e\uc9c0 \ubabb\ud588\ub2e4. \ubc95\uc815\uc5d0\uc11c \uc9c8\ubb38\ud560 \uc218 \uc5c6\ub2e4."
+    media:
+      frames: []
+  - id: "search"
+    kind: 3
+    submittedBy: 0
+    title: "Car search and seizure record"
+    titleKr: "\ucc28\ub7c9 \uc218\uc0c9\u00b7\uc555\uc218 \ubaa9\ub85d"
+    header: "Items taken from the defendant's car"
+    headerKr: "\ud53c\uace0\uc778\uc758 \ucc28\uc5d0\uc11c \uc555\uc218\ud55c \ubb3c\uac74"
+    lines:
+    - id: "search.pills"
+      text: "A bag of 300 pills, found in the glovebox. Far more than one person would use."
+      textKr: "\uc870\uc218\uc11d \uc218\ub0a9\ud568\uc5d0\uc11c \uc54c\uc57d 300\uac1c\uac00 \ub4e0 \ubd09\ud22c \ubc1c\uacac. \ud55c \uc0ac\ub78c\uc774 \uc4f0\uae30\uc5d0\ub294 \ub108\ubb34 \ub9ce\uc740 \uc591."
+    - id: "search.prints"
+      text: "The defendant's fingerprints are on the bag."
+      textKr: "\ubd09\ud22c\uc5d0\uc11c \ud53c\uace0\uc778\uc758 \uc9c0\ubb38\uc774 \ub098\uc634."
+    - id: "search.lab"
+      text: "Lab test: the pills are oxycodone from a batch stolen from a pharmacy last month."
+      textKr: "\uac10\uc815 \uacb0\uacfc: \uc9c0\ub09c\ub2ec \uc57d\uad6d\uc5d0\uc11c \ub3c4\ub09c\ub2f9\ud55c \uc625\uc2dc\ucf54\ub3c8 \uc54c\uc57d\uacfc \uac19\uc740 \uc81c\ud488."
+    media:
+      frames: []
+    collectedIllegally: 1
+    illegalNote: "The car was searched without a warrant and without the driver's permission."
+    illegalNoteKr: "\uc601\uc7a5\ub3c4 \uc6b4\uc804\uc790\uc758 \ub3d9\uc758\ub3c4 \uc5c6\uc774 \ucc28\ub97c \uc218\uc0c9\ud588\ub2e4."
+  - id: "arrest"
+    kind: 3
+    submittedBy: 0
+    title: "Arrest property record"
+    titleKr: "\uccb4\ud3ec \uc2dc \uc18c\uc9c0\ud488 \ubaa9\ub85d"
+    header: "Items on the defendant at arrest"
+    headerKr: "\uccb4\ud3ec \ub2f9\uc2dc \ud53c\uace0\uc778\uc758 \uc18c\uc9c0\ud488"
+    lines:
+    - id: "arrest.cash"
+      text: "$2,400 in cash, in the defendant's wallet."
+      textKr: "\ud53c\uace0\uc778\uc758 \uc9c0\uac11\uc5d0\uc11c \ud604\uae08 2,400\ub2ec\ub7ec."
+    media:
+      frames: []
+  - id: "pay"
+    kind: 3
+    submittedBy: 1
+    title: "Pay stub"
+    titleKr: "\uae09\uc5ec \uba85\uc138\uc11c"
+    header: "Sparkle Car Wash"
+    headerKr: "\uc2a4\ud30c\ud074 \uc138\ucc28\uc7a5"
+    lines:
+    - id: "pay.check"
+      text: "Paycheck of $2,100, cashed at 17:20 on the day of the stop."
+      textKr: "2,100\ub2ec\ub7ec \uae09\uc5ec \uc218\ud45c, \ub2e8\uc18d \ub2f9\uc77c 17\uc2dc 20\ubd84\uc5d0 \ud604\uae08\uc73c\ub85c \ubc14\uafc8."
+    media:
+      frames: []
+  - id: "record"
+    kind: 3
+    submittedBy: 0
+    title: "Criminal record check"
+    titleKr: "\ubc94\uc8c4 \uacbd\ub825 \uc870\ud68c"
+    header: "National police database"
+    headerKr: "\uacbd\ucc30 \uc804\uc0b0 \uc870\ud68c"
+    lines:
+    - id: "rec.priors"
+      text: "Two earlier convictions for small thefts, both as a teenager."
+      textKr: "10\ub300 \uc2dc\uc808 \uc880\ub3c4\ub451\uc9c8\ub85c \ub450 \ubc88 \uc720\uc8c4 \ud310\uacb0\uc744 \ubc1b\uc740 \uae30\ub85d."
+    media:
+      frames: []
+  chargeStatuteId: "c40"
+  defenseStatuteId: ""
+  correctStatuteId: ""
+  proofs:
+  - elementId: "c40.drugs"
+    factIds:
+    - "search.lab"
+  - elementId: "c40.had"
+    factIds:
+    - "search.pills"
+    - "search.prints"
+  - elementId: "c40.sell"
+    factIds:
+    - "search.pills"
+  factorProofs:
+  - factor: 5
+    factIds:
+    - "rec.priors"
+  unprovenElementId: "c40.had"
+  refutingFactIds:
+  - "stop.nowarrant"
+  - "stop.refused"
+  - "dash.light"
+  - "fix.date"
   korean:
     title: "\uc870\uc218\uc11d \uc218\ub0a9\ud568 \uc18d \uc54c\uc57d"
     defendantName: "\ucf00\ube48 \ub9c8\uc2dc"
@@ -99,6 +261,9 @@ MonoBehaviour:
     headlineWrong: "\ud480\ub824\ub09c \ucf00\ube48 \ub9c8\uc2dc, \ub2e4\uc2dc \uc624\ub77d\uc2e4\uc5d0 \ub098\ud0c0\ub098\u2026 \uacbd\ucc30 \"\ub2f5\ub2f5\ud558\ub2e4\""
     headlineLawfulRelease: "\ubd88\ubc95 \uc218\uc0c9\uc73c\ub85c \uc0ac\uac74\uc774 \ubb34\ub108\uc9c4 \uc9c0 \uc77c\uc8fc\uc77c, \ucf00\ube48 \ub9c8\uc2dc \uad00\ub828 \uc54c\uc57d \ub610 \ubc1c\uacac"
     background: "\ucf00\ube48\uc740 10\ub300 \ub54c \uc791\uc740 \uc808\ub3c4\ub85c \ub450 \ubc88 \uccb4\ud3ec\ub41c \uc801\uc774 \uc788\uc2b5\ub2c8\ub2e4. \uc9c0\uae08\uc740 \uc138\ucc28\uc7a5\uc5d0\uc11c \uc77c\ud569\ub2c8\ub2e4."
+    galleryOpinion: "\ubc29\uccad\uc11d\uc5d0\uc11c\ub294 \uc624\ub77d\uc2e4 \uc0ac\ub78c\ub4e4\uc740 \ub2e4 \ucf00\ube48\uc744 \uc548\ub2e4\uace0 \uc218\uad70\uac70\ub9bd\ub2c8\ub2e4. \uacbd\ucc30\uc774 \uc560\ucd08\uc5d0 \uc65c \uadf8\ub97c \uc138\uc6e0\ub294\uc9c0 \ubb3b\ub294 \uc0ac\ub78c\ub3c4 \uc788\uc2b5\ub2c8\ub2e4."
+    followUpRight: "\uacbd\ucc30 \ub0b4\ubd80 \ubb38\uc11c: \ucc28\ub7c9\uc744 \uc218\uc0c9\ud560 \uc218 \uc788\ub294 \uacbd\uc6b0\uc5d0 \ub300\ud574 \uacbd\uad00 \uc7ac\uad50\uc721\uc774 \uc2e4\uc2dc\ub429\ub2c8\ub2e4."
+    followUpWrong: "\uc0c1\uae09\uc2ec \ud1b5\uc9c0: \ucc28\ub7c9 \uc218\uc0c9 \ubc29\uc2dd \ub54c\ubb38\uc5d0 \ucf00\ube48 \ub9c8\uc2dc \uc0ac\uac74\uc774 \uc7ac\uac80\ud1a0\ub429\ub2c8\ub2e4."
     reactionConvicted: "\ucf00\ube48\uc774 \uc218\uac11\uc744 \ucc2c \ucc44 \ub04c\ub824 \ub098\uac11\ub2c8\ub2e4. \uadf8\uc758 \ubcc0\ud638\uc0ac\ub294 \ubc8c\uc368 \ubb34\uc5b8\uac00\ub97c \uc801\uace0 \uc788\uc2b5\ub2c8\ub2e4."
     reactionReleased: "\ucf00\ube48\uc774 \uc790\uc720\uc758 \ubab8\uc73c\ub85c \uac78\uc5b4 \ub098\uac11\ub2c8\ub2e4. \uac80\uc0ac\uac00 \uc11c\ub958\ucca0\uc744 \ud0c1 \ub36e\uc73c\uba70 \uc911\uc5bc\uac70\ub9bd\ub2c8\ub2e4. \"\uc800 \uc0ac\ub78c\uc774 \ud55c \uac70 \uc544\uc2dc\uc796\uc544\uc694.\""
     pressQuestionConvicted: "\ud310\uc0ac\ub2d8, \ubcc0\ud638\uc778\uc740 \uc218\uc0c9\uc774 \ubd88\ubc95\uc774\uc5c8\ub2e4\uace0 \ud569\ub2c8\ub2e4. \uc720\uc8c4 \ud310\uacb0\uc744 \uc704\ud574 \ubc95\uc744 \ubb34\uc2dc\ud558\uc2e0 \uac81\ub2c8\uae4c?"

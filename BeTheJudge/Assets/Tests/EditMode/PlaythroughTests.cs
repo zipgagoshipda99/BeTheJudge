@@ -66,6 +66,31 @@ namespace BeTheJudge.Tests
             int guard = 0;
             while (gm.State != GameState.End && guard++ < 200)
             {
+                Step(gm, perfect);
+                afterEachStep?.Invoke();
+            }
+            Assert.Less(guard, 200, "game got stuck in state " + gm.State);
+        }
+
+        /// <summary>Plays perfectly (across days if needed) until the named case is open at the bench.</summary>
+        public static CaseModel OpenCase(GameManager gm, string name)
+        {
+            for (int guard = 0; guard < 300; guard++)
+            {
+                if (gm.CurrentCase != null && gm.CurrentCase.name == name && gm.State is GameState.Hearing or GameState.Bench)
+                {
+                    gm.FinishHearing();
+                    return gm.CurrentCase;
+                }
+                Assert.AreNotEqual(GameState.End, gm.State, "case never came up: " + name);
+                Step(gm, perfect: true);
+            }
+            Assert.Fail("case never came up: " + name);
+            return null;
+        }
+
+        static void Step(GameManager gm, bool perfect)
+        {
                 switch (gm.State)
                 {
                     case GameState.Docket: gm.OpenNextCase(); break;
@@ -96,9 +121,6 @@ namespace BeTheJudge.Tests
                     case GameState.DaySummary: gm.ContinueAfterDaySummary(); break;
                     case GameState.Upgrade: gm.ChooseUpgrade(gm.UpgradeChoices[0]); break;
                 }
-                afterEachStep?.Invoke();
-            }
-            Assert.Less(guard, 200, "game got stuck in state " + gm.State);
         }
     }
 }

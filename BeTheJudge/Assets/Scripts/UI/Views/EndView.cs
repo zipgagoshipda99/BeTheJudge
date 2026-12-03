@@ -41,7 +41,10 @@ namespace BeTheJudge.UI
             paper.Clear();
             var headlines = Game.Chronicle.HeadlinesForDay(run.day);
             foreach (var h in headlines) AddLabel(paper, h, "");
-            SetVisible(paperBox, headlines.Count > 0);
+            // What the last rulings brought back, which the run ended before the judge could read.
+            var mail = Game.Chronicle.FollowUpsAfter(run.day);
+            foreach (var m in mail) AddLabel(paper, m, "mail-item");
+            SetVisible(paperBox, headlines.Count > 0 || mail.Count > 0);
 
             log.Clear();
             foreach (var line in Game.Chronicle.LogLines()) AddLabel(log, line);

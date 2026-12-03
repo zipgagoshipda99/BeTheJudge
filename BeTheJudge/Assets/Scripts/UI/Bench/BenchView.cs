@@ -29,6 +29,7 @@ namespace BeTheJudge.UI
             this.judgment = judgment;
             this.gavel = gavel;
             judgment.OpenSourceRequested += docId => caseFile.OpenDocument(docId);
+            lawBook.ChargeCorrected += OnChargeCorrected;
             fileCount = Q<Label>("desk-casefile-count");
             judgmentStatus = Q<Label>("desk-judgment-status");
 
@@ -50,6 +51,14 @@ namespace BeTheJudge.UI
             }
             tutorial.Restart();
             Refresh();
+        }
+
+        /// <summary>Correcting the charge is the case's turning point: a red stamp and a murmur in the courtroom.</summary>
+        void OnChargeCorrected(Statute found)
+        {
+            Stage.Stamp("CHARGE CORRECTED", good: true);
+            Stage.Say(Speaker.Courtroom, () => Loc.T("In the courtroom"),
+                () => Loc.F("A murmur runs through the gallery. The prosecutor looks up from his notes. The charge now reads: {0}.", found.Title));
         }
 
         /// <summary>The gavel only comes down on a finished judgment; otherwise the clerk says so.</summary>

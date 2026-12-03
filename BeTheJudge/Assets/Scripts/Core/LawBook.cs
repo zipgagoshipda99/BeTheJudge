@@ -45,6 +45,8 @@ namespace BeTheJudge
         public SentenceTier minSentence = SentenceTier.Fine;
         [Tooltip("The usual sentence before sentencing factors (first offense, weapon...) move it.")]
         public SentenceTier baseSentence = SentenceTier.Probation;
+        [Tooltip("The day this article enters the judge's criminal code (one new idea per day). 1 = from the start.")]
+        public int unlockDay = 1;
 
         public string Title => Loc.Pick(title, titleKr);
         public string Body => Loc.Pick(body, bodyKr);
@@ -52,6 +54,7 @@ namespace BeTheJudge
         public string NumberAndTitle => $"{number}  {Title}";
         public bool CanApply => kind != StatuteKind.Procedure;
         public bool Allows(SentenceTier tier) => tier >= minSentence;
+        public bool InForce(int day) => day >= unlockDay;
     }
 
     /// <summary>The fictional country's criminal code: the book on the judge's desk.</summary>
@@ -65,5 +68,8 @@ namespace BeTheJudge
         public string CodeName => Loc.Pick(codeName, codeNameKr);
 
         public Statute Find(string id) => string.IsNullOrEmpty(id) ? null : statutes.Find(s => s.id == id);
+
+        /// <summary>Articles that enter the code on this day (the morning court notice).</summary>
+        public List<Statute> NewOn(int day) => statutes.FindAll(s => s.unlockDay == day);
     }
 }

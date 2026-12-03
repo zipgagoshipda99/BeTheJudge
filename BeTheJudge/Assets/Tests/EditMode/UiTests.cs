@@ -235,12 +235,7 @@ namespace BeTheJudge.Tests
         {
             Loc.Set(lang);
             gm.InitForTests(TestUtil.RealCases(), TestUtil.RealLawBook());
-            while (gm.CurrentCase == null || gm.CurrentCase.name != "Day1_Case3")
-            {
-                if (gm.State == GameState.Docket || gm.State == GameState.CaseSummary) gm.OpenNextCase();
-                if (gm.State == GameState.Hearing) gm.FinishHearing();
-                if (gm.CurrentCase.name != "Day1_Case3") BenchPlayer.Judge(gm, perfect: true);
-            }
+            Driver.OpenCase(gm, "Day1_Case3");
             gm.FinishHearing();
             var book = new LawBookView(root, gm);
             var paper = new JudgmentView(root, gm);
@@ -279,12 +274,7 @@ namespace BeTheJudge.Tests
         {
             Loc.Set(lang);
             gm.InitForTests(TestUtil.RealCases(), TestUtil.RealLawBook());
-            while (gm.CurrentCase == null || gm.CurrentCase.name != "Day1_Case3")
-            {
-                if (gm.State == GameState.Docket || gm.State == GameState.CaseSummary) gm.OpenNextCase();
-                if (gm.State == GameState.Hearing) gm.FinishHearing();
-                if (gm.CurrentCase.name != "Day1_Case3") BenchPlayer.Judge(gm, perfect: true);
-            }
+            Driver.OpenCase(gm, "Day1_Case3");
             gm.FinishHearing();
             var c = gm.CurrentCase;
             var lb = gm.LawBook;
@@ -390,6 +380,63 @@ namespace BeTheJudge.Tests
             paper.Open();
             var row = root.Q("jd-elements").Query(className: "jd-row").First();
             Assert.IsTrue(row.ClassListContains(CitationLabels.ColorClass(0)));
+        }
+
+        [TestCase(Language.EN)]
+        [TestCase(Language.KR)]
+        public void Gallery_SpeaksPublicOpinion_ForCasesThatHaveIt(Language lang)
+        {
+            Loc.Set(lang);
+            var stage = new CourtroomStage(root.Q("stage"), null);
+            gm.InitForTests(TestUtil.RealCases(), TestUtil.RealLawBook());
+            gm.OpenNextCase();
+            stage.SetCase(gm.CurrentCase);
+            var tab = root.Q<Button>("talk-gallery");
+            Assert.IsFalse(tab.ClassListContains("hidden"));
+            stage.ShowGallery();
+            stage.FinishTyping();
+            Assert.AreEqual(gm.CurrentCase.GalleryOpinion, root.Q<Label>("dialogue-text").text);
+            Assert.AreEqual(Loc.T("The gallery"), root.Q<Label>("dialogue-speaker").text);
+            CollectionAssert.IsEmpty(missingKorean, "Korean text missing: " + string.Join(" | ", missingKorean));
+        }
+
+        [Test]
+        public void LawBook_ShowsOnlyArticlesInForce_AndTheDocketAnnouncesNewOnes()
+        {
+            gm.InitForTests(TestUtil.RealCases(), TestUtil.RealLawBook());
+            var lb = gm.LawBook;
+            int day = gm.Run.day;
+            var locked = lb.statutes.Find(s => !s.InForce(day));
+            Assert.IsNotNull(locked, "some articles arrive on later days");
+            var docket = new DocketView(root.Q("docket-screen"), gm);
+            docket.OnShow();
+            Assert.IsFalse(root.Q("notice-box").ClassListContains("hidden"));
+            Assert.AreEqual(lb.NewOn(day).Count, root.Q("notice-list").childCount);
+
+            gm.OpenNextCase();
+            var book = new LawBookView(root, gm);
+            book.Open();
+            var toc = root.Q("law-toc").Query<Label>(className: "law-toc-item").ToList().Select(l => l.text).ToList();
+            CollectionAssert.DoesNotContain(toc, locked.NumberAndTitle);
+            CollectionAssert.Contains(toc, lb.Find(gm.CurrentCase.chargeStatuteId).NumberAndTitle);
+        }
+
+        [Test]
+        public void CorrectingTheCharge_IsAnnounced_ReturningIsNot()
+        {
+            gm.InitForTests(TestUtil.RealCases(), TestUtil.RealLawBook());
+            Driver.OpenCase(gm, "Day1_Case3");
+            gm.FinishHearing();
+            var book = new LawBookView(root, gm);
+            var announced = new List<string>();
+            book.ChargeCorrected += s => announced.Add(s.id);
+            var lb = gm.LawBook;
+            book.Open();
+            book.Turn(lb.statutes.FindIndex(s => s.id == "c12"));
+            book.ApplyCurrent();
+            book.Turn(lb.statutes.FindIndex(s => s.id == "c13"));
+            book.ApplyCurrent();
+            CollectionAssert.AreEqual(new[] { "c12" }, announced);
         }
 
         [Test]

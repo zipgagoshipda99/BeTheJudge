@@ -68,6 +68,7 @@ namespace BeTheJudge
                             AnswerKey.MissingElement(charge, book.Find(c.CorrectStatuteId))?.Text ?? ""),
                         Issue.Defence => Loc.F("Your Honor, the defence claims {0}. Whether that holds up decides this case.",
                             book.Find(c.defenseStatuteId)?.Title ?? ""),
+                        _ when c.refutingFactIds.Count > 0 => Loc.T("Your Honor, what's in dispute is the defendant's own explanation. Check it against the evidence."),
                         _ => Loc.T("Your Honor, the facts don't seem to be in dispute. Back each condition with the evidence.")
                     };
                 case 2:

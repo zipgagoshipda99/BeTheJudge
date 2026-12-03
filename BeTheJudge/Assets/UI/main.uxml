@@ -60,6 +60,7 @@
                         <ui:Button name="talk-clerk" text="What happened" class="tab t"/>
                         <ui:Button name="talk-pros" text="Prosecutor" class="tab tab--pros t"/>
                         <ui:Button name="talk-def" text="Defense" class="tab tab--def t"/>
+                        <ui:Button name="talk-gallery" text="Gallery" class="tab tab--gallery t"/>
                         <ui:Button name="ask-clerk" class="tab tab--clerk hidden"/>
                     </ui:VisualElement>
                 </ui:VisualElement>
@@ -80,9 +81,18 @@
                     <ui:VisualElement name="paper-box" class="paper">
                         <ui:Label text="THE MORNING PAPER" class="paper__masthead t"/>
                         <ui:VisualElement name="paper-list" class="paper__list"/>
+                        <ui:VisualElement name="mail-box" class="mail hidden">
+                            <ui:Label text="On your desk" class="mail__head t"/>
+                            <ui:VisualElement name="mail-list"/>
+                        </ui:VisualElement>
                     </ui:VisualElement>
                     <ui:VisualElement class="docket-col">
                         <ui:Label name="docket-bonus" text="" class="good"/>
+                        <ui:VisualElement name="notice-box" class="notice hidden">
+                            <ui:Label text="COURT NOTICE" class="notice__head t"/>
+                            <ui:Label name="notice-intro" class="notice__line"/>
+                            <ui:VisualElement name="notice-list"/>
+                        </ui:VisualElement>
                         <ui:Label name="docket-count" text="Cases today: 2" class="h2"/>
                         <ui:VisualElement name="docket-list" class="docket-list"/>
                     </ui:VisualElement>
@@ -297,7 +307,7 @@
                     </ui:ScrollView>
                     <ui:Label name="jd-status" class="jd-status"/>
                     <ui:VisualElement class="jd-review">
-                        <ui:Button name="jd-review-ask" class="btn btn--small"/>
+                        <ui:Button name="jd-review-ask" class="btn jd-review__ask"/>
                         <ui:Label name="jd-review-result" class="jd-review__result"/>
                     </ui:VisualElement>
                 </ui:VisualElement>

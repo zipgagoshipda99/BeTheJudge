@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7e1c2a94d3f4e6a8c5d2f1e0a9b8c71, type: 3}
   m_Name: Day1_Case3
   m_EditorClassIdentifier: 
-  day: 1
-  order: 3
+  day: 2
+  order: 2
   defendantPortrait: {fileID: 0}
   severity: 2
   evidence: []
@@ -23,7 +23,7 @@ MonoBehaviour:
   chargeExplained: "Taking someone's property by violence or threats."
   summary: "At about 2 AM, $340 went missing from the register of a 24-hour convenience store. The clerk says a man threatened her with a knife. Police arrested Ryan Cole, 24, two blocks away with cash in his jacket."
   prosecutionStatement: "He threatened a young clerk with a knife and robbed the store. That is robbery, and robbery means prison."
-  defenseStatement: "Ryan took the money. He admits it. But there was no knife and no threat. This was a theft, not a robbery."
+  defenseStatement: "Ryan admits he took the money. He says he never had a knife."
   sentencingGuide: "Robbery: 3 years or more in prison."
   articleGuides:
   - statuteId: "c12"
@@ -31,6 +31,9 @@ MonoBehaviour:
     textKr: "\uc808\ub3c4, \ucd08\ubc94, \ub3c8\uc744 \ub3cc\ub824\ubc1b\uc740 \uacbd\uc6b0: \ubcf4\ud1b5 \ubc8c\uae08."
   background: "Ryan works night shifts at a warehouse. He has no criminal record. He was two months behind on rent."
   truthReveal: "Ryan grabbed cash from a register that was already open and ran. There was no knife. The shaken clerk, afraid she'd be blamed for leaving the drawer open, added a knife to her story. It was a theft, not a robbery."
+  galleryOpinion: "Reporters are already calling it 'the knife robbery'. The clerk's family wants a long prison term."
+  followUpRight: "A note from Ryan Cole: he has paid the store back and kept his warehouse job."
+  followUpWrong: "Appeal court notice: Ryan Cole's conviction is under review. No knife was ever found."
   reactionConvicted: "Ryan nods and looks down. The clerk won't look at him."
   reactionReleased: "Ryan stares at the bench, stunned. The clerk leaves the room in tears."
   pressQuestionConvicted: "Judge, the clerk says he pulled a knife. Did the sentence fit what really happened that night?"
@@ -254,10 +257,13 @@ MonoBehaviour:
     chargeExplained: "\ud3ed\ud589\uc774\ub098 \ud611\ubc15\uc73c\ub85c \ub0a8\uc758 \uc7ac\ubb3c\uc744 \ube7c\uc557\ub294 \uac83\uc785\ub2c8\ub2e4."
     summary: "\uc0c8\ubcbd 2\uc2dc\ucbe4, 24\uc2dc\uac04 \ud3b8\uc758\uc810 \uacc4\uc0b0\ub300\uc5d0\uc11c 340\ub2ec\ub7ec\uac00 \uc0ac\ub77c\uc84c\uc2b5\ub2c8\ub2e4. \uc810\uc6d0\uc740 \ud55c \ub0a8\uc790\uac00 \uce7c\ub85c \uc704\ud611\ud588\ub2e4\uace0 \ub9d0\ud569\ub2c8\ub2e4. \uacbd\ucc30\uc740 \ub450 \ube14\ub85d \ub5a8\uc5b4\uc9c4 \uacf3\uc5d0\uc11c \uc7ac\ud0b7\uc5d0 \ud604\uae08\uc744 \ub123\uc740 \ub77c\uc774\uc5b8 \ucf5c(24)\uc744 \uccb4\ud3ec\ud588\uc2b5\ub2c8\ub2e4."
     prosecutionStatement: "\uadf8\ub294 \uc80a\uc740 \uc810\uc6d0\uc744 \uce7c\ub85c \uc704\ud611\ud574 \uac00\uac8c\ub97c \ud138\uc5c8\uc2b5\ub2c8\ub2e4. \uc774\uac83\uc740 \uac15\ub3c4\uc774\uace0, \uac15\ub3c4\ub294 \uc9d5\uc5ed\uc785\ub2c8\ub2e4."
-    defenseStatement: "\ub77c\uc774\uc5b8\uc740 \ub3c8\uc744 \uac00\uc838\uac14\uace0, \uadf8\uac83\uc744 \uc778\uc815\ud569\ub2c8\ub2e4. \ud558\uc9c0\ub9cc \uce7c\ub3c4 \uc704\ud611\ub3c4 \uc5c6\uc5c8\uc2b5\ub2c8\ub2e4. \uc774\uac83\uc740 \uac15\ub3c4\uac00 \uc544\ub2c8\ub77c \uc808\ub3c4\uc785\ub2c8\ub2e4."
+    defenseStatement: "\ub77c\uc774\uc5b8\uc740 \ub3c8\uc744 \uac00\uc838\uac04 \uac83\uc744 \uc778\uc815\ud569\ub2c8\ub2e4. \uce7c\uc740 \uc5c6\uc5c8\ub2e4\uace0 \ub9d0\ud569\ub2c8\ub2e4."
     sentencingGuide: "\uac15\ub3c4: 3\ub144 \uc774\uc0c1\uc758 \uc9d5\uc5ed."
     background: "\ub77c\uc774\uc5b8\uc740 \ucc3d\uace0\uc5d0\uc11c \uc57c\uac04 \uadfc\ubb34\ub97c \ud569\ub2c8\ub2e4. \uc804\uacfc\ub294 \uc5c6\uc2b5\ub2c8\ub2e4. \uc6d4\uc138\uac00 \ub450 \ub2ec \ubc00\ub824 \uc788\uc5c8\uc2b5\ub2c8\ub2e4."
     truthReveal: "\ub77c\uc774\uc5b8\uc740 \uc774\ubbf8 \uc5f4\ub824 \uc788\ub358 \uacc4\uc0b0\ub300\uc5d0\uc11c \ub3c8\uc744 \uc9d1\uc5b4 \ub4e4\uace0 \ub2ec\uc544\ub0ac\uc2b5\ub2c8\ub2e4. \uce7c\uc740 \uc5c6\uc5c8\uc2b5\ub2c8\ub2e4. \uc11c\ub78d\uc744 \uc5f4\uc5b4 \ub454 \ucc45\uc784\uc744 \uc9c8\uae4c \uac81\uc774 \ub09c \uc810\uc6d0\uc774 \uc9c4\uc220\uc5d0 \uce7c\uc744 \ub367\ubd99\uc600\uc2b5\ub2c8\ub2e4. \uac15\ub3c4\uac00 \uc544\ub2c8\ub77c \uc808\ub3c4\uc600\uc2b5\ub2c8\ub2e4."
+    galleryOpinion: "\uae30\uc790\ub4e4\uc740 \ubc8c\uc368 '\uce7c \uac15\ub3c4 \uc0ac\uac74'\uc774\ub77c\uace0 \ubd80\ub985\ub2c8\ub2e4. \uc810\uc6d0\uc758 \uac00\uc871\uc740 \uae34 \uc9d5\uc5ed\ud615\uc744 \uc6d0\ud569\ub2c8\ub2e4."
+    followUpRight: "\ub77c\uc774\uc5b8 \ucf5c\uc758 \ucabd\uc9c0: \uac00\uac8c\uc5d0 \ub3c8\uc744 \uac1a\uc558\uace0 \ucc3d\uace0 \uc77c\uc790\ub9ac\ub3c4 \uc9c0\ucf30\uc2b5\ub2c8\ub2e4."
+    followUpWrong: "\uc0c1\uae09\uc2ec \ud1b5\uc9c0: \ub77c\uc774\uc5b8 \ucf5c\uc758 \ud310\uacb0\uc774 \uc7ac\uac80\ud1a0\ub429\ub2c8\ub2e4. \uce7c\uc740 \ub05d\ub0b4 \ubc1c\uacac\ub418\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4."
     reactionConvicted: "\ub77c\uc774\uc5b8\uc774 \uace0\uac1c\ub97c \ub044\ub355\uc774\uace0 \ubc14\ub2e5\uc744 \ubd05\ub2c8\ub2e4. \uc810\uc6d0\uc740 \uadf8\ub97c \uccd0\ub2e4\ubcf4\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4."
     reactionReleased: "\ub77c\uc774\uc5b8\uc774 \uba4d\ud558\ub2c8 \ud310\uc0ac\uc11d\uc744 \ubc14\ub77c\ubd05\ub2c8\ub2e4. \uc810\uc6d0\uc740 \uc6b8\uba74\uc11c \ubc95\uc815\uc744 \ub098\uac11\ub2c8\ub2e4."
     pressQuestionConvicted: "\ud310\uc0ac\ub2d8, \uc810\uc6d0\uc740 \uadf8\uac00 \uce7c\uc744 \uaebc\ub0c8\ub2e4\uace0 \ud569\ub2c8\ub2e4. \uadf8\ub0a0 \ubc24 \uc2e4\uc81c\ub85c \uc77c\uc5b4\ub09c \uc77c\uc5d0 \ub9de\ub294 \ud310\uacb0\uc774\uc5c8\uc2b5\ub2c8\uae4c?"

@@ -31,14 +31,8 @@ namespace BeTheJudge.Tests
 
         void JudgeUntil(string name)
         {
-            while (true)
-            {
-                if (gm.State == GameState.CaseSummary || gm.State == GameState.Docket) gm.OpenNextCase();
-                if (gm.State == GameState.Hearing) gm.FinishHearing();
-                string current = gm.CurrentCase.name;
-                BenchPlayer.Judge(gm, perfect: true);
-                if (current == name) return;
-            }
+            Driver.OpenCase(gm, name);
+            BenchPlayer.Judge(gm, perfect: true);
         }
 
         [Test]
@@ -115,6 +109,19 @@ namespace BeTheJudge.Tests
             int penalty = r.breakdown.Where(l => l.Points < 0).Sum(l => l.Points);
             Assert.IsTrue(r.breakdown.Any(l => l.EnglishKey == "Probation: half the penalty" && l.Points == -penalty / 2));
             Assert.IsTrue(gm.ShowMemoAfterEachCase, "day 1 shows the memo after each case");
+        }
+
+        [Test]
+        public void Rulings_ComeBackAsFollowUps_TwoDaysLater()
+        {
+            gm.OpenNextCase();
+            gm.FinishHearing();
+            var tom = gm.CurrentCase;
+            BenchPlayer.Judge(gm, perfect: false);   // convicts innocent Tom
+            int day = gm.Run.day;
+            CollectionAssert.IsEmpty(gm.Chronicle.FollowUpsForDay(day + 1), "nothing the next morning");
+            CollectionAssert.Contains(gm.Chronicle.FollowUpsForDay(day + Chronicle.FollowUpDelay), tom.FollowUp(true));
+            CollectionAssert.Contains(gm.Chronicle.FollowUpsAfter(day), tom.FollowUp(true), "shown at the end if the run stops first");
         }
 
         [Test]

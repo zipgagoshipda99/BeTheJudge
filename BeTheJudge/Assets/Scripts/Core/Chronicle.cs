@@ -41,6 +41,31 @@ namespace BeTheJudge
             return list;
         }
 
+        /// <summary>Days between a ruling and the letter or notice it brings back to the judge's desk.</summary>
+        public const int FollowUpDelay = 2;
+
+        /// <summary>What came back this morning from rulings made <see cref="FollowUpDelay"/> days ago.</summary>
+        public List<string> FollowUpsForDay(int day) => FollowUps(e => e.day == day - FollowUpDelay);
+
+        /// <summary>Follow-ups the run ended before delivering (shown on the end screen).</summary>
+        public List<string> FollowUpsAfter(int lastDay) => FollowUps(e => e.day > lastDay - FollowUpDelay);
+
+        List<string> FollowUps(System.Predicate<VerdictLogEntry> when)
+        {
+            var list = new List<string>();
+            foreach (var e in log)
+            {
+                var c = when(e) ? library.Find(e.caseId) : null;
+                if (c == null) continue;
+                string text = c.FollowUp(RulingWasWrong(e));
+                if (!string.IsNullOrEmpty(text)) list.Add(text);
+            }
+            return list;
+        }
+
+        static bool RulingWasWrong(VerdictLogEntry e) =>
+            e.appeal || e.outcome is VerdictOutcome.WrongfulConviction or VerdictOutcome.WrongfulAcquittal or VerdictOutcome.WrongCharge;
+
         public List<string> LogLines()
         {
             var list = new List<string>();

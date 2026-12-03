@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7e1c2a94d3f4e6a8c5d2f1e0a9b8c71, type: 3}
   m_Name: Day2_Case1
   m_EditorClassIdentifier: 
-  day: 1
-  order: 2
+  day: 2
+  order: 1
   title: "The Parking Lot Fight"
   defendantName: "Derek Holt"
   charge: "Bodily injury"
@@ -159,6 +159,9 @@ MonoBehaviour:
   headlineWrong: "Victim of parking lot punch: \"The court didn't even watch the video\""
   headlineLawfulRelease: ""
   background: "Derek has no criminal record. His boss says he is a hard worker but has a short temper."
+  galleryOpinion: "Paul's family wants Derek locked up. A few of Derek's friends clap whenever his lawyer says 'self-defence'."
+  followUpRight: "Probation office note: Derek Holt is attending anger-management classes."
+  followUpWrong: "Police report on your desk: Derek Holt was arrested for another bar fight."
   reactionConvicted: "Derek clenches his jaw. Paul, his nose still bandaged, stares straight ahead."
   reactionReleased: "Derek's friend claps once in the back row. Paul stands up and walks out without a word."
   pressQuestionConvicted: "Judge, Derek Holt says he was only defending himself. Why didn't you believe him?"
@@ -436,6 +439,9 @@ MonoBehaviour:
     headlineWrong: "\uc8fc\ucc28\uc7a5 \ud3ed\ud589 \ud53c\ud574\uc790 \"\ubc95\uc6d0\uc740 \uc601\uc0c1\ub3c4 \uc548 \ubcf8 \uac83 \uac19\ub2e4\""
     headlineLawfulRelease: ""
     background: "\ub370\ub9ad\uc740 \uc804\uacfc\uac00 \uc5c6\uc2b5\ub2c8\ub2e4. \uadf8\uc758 \uc0c1\uc0ac\ub294 \uc131\uc2e4\ud558\uc9c0\ub9cc \uc6b1\ud558\ub294 \uc131\uaca9\uc774 \uc788\ub2e4\uace0 \ub9d0\ud569\ub2c8\ub2e4."
+    galleryOpinion: "\ud3f4\uc758 \uac00\uc871\uc740 \ub370\ub9ad\uc774 \uac07\ud788\uae30\ub97c \uc6d0\ud569\ub2c8\ub2e4. \ub370\ub9ad\uc758 \uce5c\uad6c \uba87\uc740 \ubcc0\ud638\uc778\uc774 '\uc815\ub2f9\ubc29\uc704'\ub77c\uace0 \ub9d0\ud560 \ub54c\ub9c8\ub2e4 \ubc15\uc218\ub97c \uce69\ub2c8\ub2e4."
+    followUpRight: "\ubcf4\ud638\uad00\ucc30\uc18c \uba54\ubaa8: \ub370\ub9ad \ud640\ud2b8\ub294 \ubd84\ub178 \uc870\uc808 \uc218\uc5c5\uc5d0 \ub098\uac00\uace0 \uc788\uc2b5\ub2c8\ub2e4."
+    followUpWrong: "\ucc45\uc0c1 \uc704 \uacbd\ucc30 \ubcf4\uace0\uc11c: \ub370\ub9ad \ud640\ud2b8\uac00 \ub610 \uc220\uc9d1 \uc2f8\uc6c0\uc73c\ub85c \uccb4\ud3ec\ub410\uc2b5\ub2c8\ub2e4."
     reactionConvicted: "\ub370\ub9ad\uc774 \uc774\ub97c \uc545\ubb45\ub2c8\ub2e4. \uc544\uc9c1 \ucf54\uc5d0 \ubd95\ub300\ub97c \uac10\uc740 \ud3f4\uc740 \uc55e\ub9cc \ubc14\ub77c\ubd05\ub2c8\ub2e4."
     reactionReleased: "\ub4b7\uc904\uc5d0\uc11c \ub370\ub9ad\uc758 \uce5c\uad6c\uac00 \ubc15\uc218\ub97c \ud55c \ubc88 \uce69\ub2c8\ub2e4. \ud3f4\uc740 \uc544\ubb34 \ub9d0 \uc5c6\uc774 \uc77c\uc5b4\ub098 \ubc95\uc815\uc744 \ub098\uac11\ub2c8\ub2e4."
     pressQuestionConvicted: "\ud310\uc0ac\ub2d8, \ub370\ub9ad \ud640\ud2b8\ub294 \uc790\uc2e0\uc744 \uc9c0\ucf30\uc744 \ubfd0\uc774\ub77c\uace0 \ud569\ub2c8\ub2e4. \uc65c \uadf8\uc758 \ub9d0\uc744 \ubbff\uc9c0 \uc54a\uc73c\uc168\uc2b5\ub2c8\uae4c?"

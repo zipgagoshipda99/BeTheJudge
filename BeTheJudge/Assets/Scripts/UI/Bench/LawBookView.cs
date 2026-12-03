@@ -54,20 +54,27 @@ namespace BeTheJudge.UI
 
         public void Turn(int index)
         {
+            if (Book != null && index >= 0 && index < Book.statutes.Count && !Book.statutes[index].InForce(game.Run.day)) return;
             pageIndex = index;
             Refresh();
         }
+
+        /// <summary>The judge corrected the charge to a lesser crime (a dramatic moment the bench stages).</summary>
+        public event System.Action<Statute> ChargeCorrected;
 
         public void ApplyCurrent()
         {
             var s = Current;
             if (s == null || !s.CanApply) return;
+            var draft = game.CurrentSession?.Draft;
+            bool correcting = s.kind == StatuteKind.Offense && draft != null && s.id != draft.OffenseId && s.id != draft.ChargeId && draft.CanReduceTo(s);
             game.EditDraft(d =>
             {
                 if (s.kind == StatuteKind.Offense) d.ReduceTo(s);   // only the charge or a lesser crime it includes
                 else if (d.JustificationId == s.id) d.RemoveJustification();
                 else d.ApplyStatute(s);
             });
+            if (correcting) ChargeCorrected?.Invoke(s);
         }
 
         public void Refresh()
@@ -81,6 +88,7 @@ namespace BeTheJudge.UI
             {
                 int index = i;
                 var s = Book.statutes[i];
+                if (!s.InForce(game.Run.day)) continue;   // not in the code yet: it arrives with a court notice
                 if (chapter != s.kind)
                 {
                     chapter = s.kind;

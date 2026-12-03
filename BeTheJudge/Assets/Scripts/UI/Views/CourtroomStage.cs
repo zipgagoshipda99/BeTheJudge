@@ -37,7 +37,7 @@ namespace BeTheJudge.UI
         readonly VisualElement root, bg, stamp, tabs, defendantArt, defendantBody;
         readonly VisualElement prosecutor, defendant, defense;
         readonly Label speakerLabel, text, defendantName, stampLabel;
-        readonly Button tabClerk, tabPros, tabDef;
+        readonly Button tabClerk, tabPros, tabDef, tabGallery;
         readonly ScrollView scroll;
         readonly VisualElement world, cast;
 
@@ -77,6 +77,8 @@ namespace BeTheJudge.UI
             tabClerk = root.Q<Button>("talk-clerk");
             tabPros = root.Q<Button>("talk-pros");
             tabDef = root.Q<Button>("talk-def");
+            tabGallery = root.Q<Button>("talk-gallery");
+            tabGallery.clicked += ShowGallery;
 
             tabClerk.clicked += () => ShowHearing(Speaker.Clerk);
             tabPros.clicked += () => ShowHearing(Speaker.Prosecutor);
@@ -151,6 +153,7 @@ namespace BeTheJudge.UI
             ApplyArt(defendantArt, c.defendantPortrait, "actor__art--sprite");
 
             hearingTab = Speaker.Clerk;
+            tabGallery.EnableInClassList("hidden", string.IsNullOrEmpty(c.GalleryOpinion));
             HideStamp();
         }
 
@@ -169,6 +172,7 @@ namespace BeTheJudge.UI
             tabClerk.EnableInClassList("active", who == Speaker.Clerk);
             tabPros.EnableInClassList("active", who == Speaker.Prosecutor);
             tabDef.EnableInClassList("active", who == Speaker.Defense);
+            tabGallery.RemoveFromClassList("active");
             switch (who)
             {
                 case Speaker.Prosecutor:
@@ -178,6 +182,16 @@ namespace BeTheJudge.UI
                 default:
                     Say(Speaker.Clerk, () => Loc.T("Court clerk - what happened"), () => currentCase?.Summary, animate); break;
             }
+        }
+
+        /// <summary>The public gallery: what people want (opinion, not the truth). Hidden for cases without it.</summary>
+        public void ShowGallery()
+        {
+            tabClerk.RemoveFromClassList("active");
+            tabPros.RemoveFromClassList("active");
+            tabDef.RemoveFromClassList("active");
+            tabGallery.AddToClassList("active");
+            Say(Speaker.Courtroom, () => Loc.T("The gallery"), () => currentCase?.GalleryOpinion);
         }
 
         public Speaker CurrentHearingTab => hearingTab;

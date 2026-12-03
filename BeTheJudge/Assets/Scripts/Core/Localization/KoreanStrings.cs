@@ -272,6 +272,16 @@ namespace BeTheJudge
             ["{0} is proven only by illegally collected evidence ({1}). Art. 31: it can't be used, so it is not proven. Evidence: \"{2}\""] = "{0}은(는) 불법으로 수집된 증거({1})로만 증명됩니다. 제31조에 따라 쓸 수 없으니 증명되지 않은 것입니다. 근거: \"{2}\"",
             ["The conviction uses illegally collected evidence ({0}). Art. 31 forbids it."] = "유죄 판단에 불법으로 수집된 증거({0})를 썼습니다. 제31조가 금지합니다.",
 
+            // ---- Gallery, correction moment, follow-ups ----
+            ["Gallery"] = "방청석",
+            ["The gallery"] = "방청석",
+            ["CHARGE CORRECTED"] = "죄명 정정",
+            ["A murmur runs through the gallery. The prosecutor looks up from his notes. The charge now reads: {0}."] = "방청석이 술렁입니다. 검사가 서류에서 고개를 듭니다. 죄명은 이제 이렇게 적힙니다: {0}.",
+            ["On your desk"] = "책상 위 우편물",
+            ["COURT NOTICE"] = "법원 공지",
+            ["Your criminal code starts with these articles:"] = "형법전은 다음 조문으로 시작합니다:",
+            ["From today, the criminal code also includes:"] = "오늘부터 형법전에 다음 조문이 더해집니다:",
+
             // ---- Sentencing factors ----
             ["First offense"] = "초범",
             ["Loss recovered"] = "피해 회복",
@@ -311,6 +321,7 @@ namespace BeTheJudge
             ["Your Honor, the charge also needs this: \"{0}\" I'm not sure that part holds up."] = "판사님, 이 죄가 되려면 이것도 필요합니다: \"{0}\" 그 부분이 확실한지 모르겠습니다.",
             ["Your Honor, the defence claims {0}. Whether that holds up decides this case."] = "판사님, 변호인 주장은 '{0}'입니다. 그 주장이 맞는지가 이 사건의 핵심입니다.",
             ["Your Honor, the facts don't seem to be in dispute. Back each condition with the evidence."] = "판사님, 사실관계에는 큰 다툼이 없어 보입니다. 조건마다 근거를 대 주십시오.",
+            ["Your Honor, what's in dispute is the defendant's own explanation. Check it against the evidence."] = "판사님, 다툼이 되는 건 피고인 측의 해명입니다. 증거와 맞춰 보십시오.",
             ["Look closely at: {0}."] = "이 기록을 자세히 보십시오: {0}.",
             ["{0}: not proven. Contrary evidence: \"{1}\""] = "{0}: 증명되지 않았습니다. 반대 근거: \"{1}\"",
             ["Only {0} is proven. Correct the charge in the criminal code. Evidence: \"{1}\""] = "증명된 것은 {0}뿐입니다. 형법전에서 죄명을 바로잡으십시오. 근거: \"{1}\"",

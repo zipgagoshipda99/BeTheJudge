@@ -32,14 +32,7 @@ namespace BeTheJudge.Tests
 
         CaseModel OpenCase(string name)
         {
-            while (gm.CurrentCase == null || gm.CurrentCase.name != name)
-            {
-                if (gm.State == GameState.CaseSummary || gm.State == GameState.Docket) gm.OpenNextCase();
-                if (gm.State == GameState.Hearing) gm.FinishHearing();
-                if (gm.CurrentCase.name != name) BenchPlayer.Judge(gm, perfect: true);
-            }
-            if (gm.State == GameState.Hearing) gm.FinishHearing();
-            return gm.CurrentCase;
+            return Driver.OpenCase(gm, name);
         }
 
         string FactText(CaseModel c, string id) => c.FindFact(id).Value.Text;

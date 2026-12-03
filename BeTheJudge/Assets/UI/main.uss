@@ -1244,6 +1244,13 @@ Label {
     font-size: 26px; -unity-font-definition: url("../Fonts/KoPubWorld Batang Bold SDF.asset"); -unity-text-align: middle-center;
     padding: 14px 0 18px 0; border-top-width: 2px; border-top-color: var(--ink);
 }
+.notice { margin: 0 0 18px 0; padding: 14px 18px; background-color: var(--paper); border-radius: 3px; border-left-width: 6px; border-left-color: rgb(122, 75, 30); }
+.notice Label { color: var(--ink); }
+.notice__head { font-size: 22px; -unity-font-definition: url("../Fonts/KoPubWorld Batang Bold SDF.asset"); letter-spacing: 2px; margin-bottom: 4px; }
+.notice__line { font-size: 20px; white-space: normal; margin: 2px 0; }
+.mail { margin-top: 16px; padding-top: 10px; border-top-width: 1px; border-top-color: rgba(43, 38, 32, 0.4); }
+.mail__head { font-size: 20px; -unity-font-definition: url("../Fonts/KoPubWorld Batang Bold SDF.asset"); margin-bottom: 4px; }
+.mail-item { font-size: 19px; margin: 3px 0; white-space: normal; }
 .memo { margin-top: 18px; padding: 12px 16px; border-left-width: 4px; border-left-color: rgb(163, 50, 42); background-color: rgba(163, 50, 42, 0.08); }
 .memo__head { font-size: 22px; -unity-font-definition: url("../Fonts/KoPubWorld Batang Bold SDF.asset"); color: rgb(163, 50, 42); margin-bottom: 4px; }
 .memo-line { font-size: 21px; margin: 2px 0; white-space: normal; }
@@ -1253,7 +1260,7 @@ Label {
 .jd-factor--mit.jd-factor--on { background-color: rgba(46, 110, 170, 0.15); border-color: #2E6EAA; color: var(--ink); }
 .jd-factor--agg.jd-factor--on { background-color: rgba(160, 50, 42, 0.15); border-color: #A0322A; color: var(--ink); }
 .jd-review { flex-direction: row; justify-content: center; align-items: center; padding-bottom: 14px; min-height: 40px; }
-.jd-review .btn { font-size: 18px; padding: 6px 16px; }
+.jd-review__ask { font-size: 18px; padding: 8px 18px; min-height: 40px; }
 .big-paper .jd-review__result { font-size: 20px; color: rgb(122, 75, 30); margin-left: 12px; }
 .jd-picker { width: 640px; margin-left: 16px; background-color: var(--panel); border-radius: 6px; padding: 16px; }
 .jd-picker .jd-section { color: var(--accent); }
