@@ -20,6 +20,33 @@ namespace BeTheJudge.UI
             return j >= 0 ? $"{just.Title} {j + 1}" : "";
         }
 
+        /// <summary>Each condition has its own colour; a cited fact is marked in that colour in the case file too.</summary>
+        static readonly string[] Colors = { "#2E6EAA", "#B06018", "#5E8A2C", "#8C4696", "#A0322A", "#2C7E7E" };
+        public const int ColorCount = 6;
+
+        /// <summary>Position of a condition on the paper: the offense's first, then the defence's.</summary>
+        public static int ElementIndex(LawBook book, JudgmentDraft draft, string elementId)
+        {
+            var offense = book.Find(draft.OffenseId);
+            int i = offense?.elements.FindIndex(e => e.id == elementId) ?? -1;
+            if (i >= 0) return i;
+            var just = book.Find(draft.JustificationId);
+            int j = just?.elements.FindIndex(e => e.id == elementId) ?? -1;
+            return j >= 0 ? (offense?.elements.Count ?? 0) + j : -1;
+        }
+
+        public static string ColorHex(int index) => index < 0 ? "#7A4B1E" : Colors[index % ColorCount];
+
+        /// <summary>USS class carrying the condition's colour (el-0 .. el-5).</summary>
+        public static string ColorClass(int index) => index < 0 ? "" : $"el-{index % ColorCount}";
+
+        /// <summary>The colour of the first condition citing this fact (or the plain ink colour).</summary>
+        public static string ColorOfFact(LawBook book, JudgmentDraft draft, string factId)
+        {
+            var first = draft.CitingElements(factId).Select(e => ElementIndex(book, draft, e)).Where(i => i >= 0).DefaultIfEmpty(-1).Min();
+            return ColorHex(first);
+        }
+
         /// <summary>All the places a fact is cited, e.g. "Element 2, Element 3".</summary>
         public static string CitedIn(LawBook book, JudgmentDraft draft, string factId)
         {

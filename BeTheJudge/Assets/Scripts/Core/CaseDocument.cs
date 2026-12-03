@@ -39,6 +39,12 @@ namespace BeTheJudge
         public string headerKr;
         public List<DocLine> lines = new();
         public MediaClip media = new();
+        [Tooltip("Collected in breach of the law (Art. 31): its facts can't be used to prove guilt.")]
+        public bool collectedIllegally;
+        [TextArea(1, 3)] public string illegalNote;
+        [TextArea(1, 3)] public string illegalNoteKr;
+
+        public string IllegalNote => Loc.Pick(illegalNote, illegalNoteKr);
 
         public string Title => Loc.Pick(title, titleKr);
         public string Header => Loc.Pick(header, headerKr);

@@ -94,7 +94,9 @@ namespace BeTheJudge.UI
 
             var doc = Case.documents[docIndex];
             title.text = doc.Title;
-            header.text = doc.Header;
+            header.text = doc.collectedIllegally
+                ? $"{doc.Header}\n<color=#A0322A><b>{Loc.T("Collected illegally")}</b> \u00b7 {doc.IllegalNote}</color>"
+                : doc.Header;
 
             lines.Clear();
             for (int i = 0; i < doc.lines.Count; i++)
@@ -102,7 +104,8 @@ namespace BeTheJudge.UI
                 string id = doc.LineId(i);
                 // Lines already used in the judgment carry a tag, so the link shows from this side too.
                 string usedIn = CitationLabels.CitedIn(game.LawBook, session.Draft, id);
-                string tag = usedIn.Length > 0 ? $"  <size=75%><color=#7A4B1E>[{Loc.F("Cited in {0}", usedIn)}]</color></size>" : "";
+                string tag = usedIn.Length > 0
+                    ? $"  <size=75%><color={CitationLabels.ColorOfFact(game.LawBook, session.Draft, id)}>\u25CF {usedIn}</color></size>" : "";
                 var line = new Label(doc.lines[i].Text + tag);
                 line.AddToClassList("doc-line");
                 line.EnableInClassList("doc-line--picked", session.IsCollected(id));

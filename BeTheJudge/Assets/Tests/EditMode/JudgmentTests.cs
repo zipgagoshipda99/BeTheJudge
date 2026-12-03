@@ -160,6 +160,35 @@ namespace BeTheJudge.Tests
         }
 
         [Test]
+        public void BackingEveryRealFactor_RecommendsTheRightSentence_InEveryCase()
+        {
+            foreach (var c in TestUtil.RealCases().Where(c => c.UsesJudgment && c.truthIsGuilt))
+            {
+                Assert.IsNotEmpty(c.factorProofs, c.name + " needs sentencing factors in its file");
+                foreach (var p in c.factorProofs)
+                    foreach (var id in p.factIds) Assert.IsTrue(c.FindFact(id).HasValue, $"{c.name}: unknown factor fact {id}");
+                var rec = SentencingFactors.Recommend(book.Find(c.CorrectStatuteId), c.factorProofs.Select(p => p.factor));
+                Assert.AreEqual(c.correctSentence, rec, c.name);
+            }
+        }
+
+        [Test]
+        public void SentencingFactors_RealOnesScore_InventedOnesCost()
+        {
+            OpenCase("Day1_Case3");
+            BenchPlayer.Collect(gm, "rec.none");
+            gm.EditDraft(d =>
+            {
+                d.CiteFactor(SentencingFactor.FirstOffense, "rec.none");
+                d.CiteFactor(SentencingFactor.Weapon, "rec.none");
+            });
+            BenchPlayer.Judge(gm, perfect: true);
+            var r = gm.LastRecord.Result;
+            Assert.IsTrue(r.breakdown.Any(l => l.EnglishKey == "Backed a sentencing factor: {0}" && l.Points > 0));
+            Assert.IsTrue(r.breakdown.Any(l => l.EnglishKey == "Unsupported sentencing factor: {0}" && l.Points < 0));
+        }
+
+        [Test]
         public void ProcedureRules_CannotBeApplied()
         {
             var d = new JudgmentDraft();

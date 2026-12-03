@@ -266,6 +266,23 @@ namespace BeTheJudge
 
             // ---- Review memo and probation ----
             ["Review memo"] = "상급심 검토 메모",
+
+            // ---- Illegally collected documents (Art. 31) ----
+            ["Your Honor, look at how the proof for {0} was collected."] = "판사님, {0}의 증거가 어떻게 수집됐는지 보십시오.",
+            ["{0} is proven only by illegally collected evidence ({1}). Art. 31: it can't be used, so it is not proven. Evidence: \"{2}\""] = "{0}은(는) 불법으로 수집된 증거({1})로만 증명됩니다. 제31조에 따라 쓸 수 없으니 증명되지 않은 것입니다. 근거: \"{2}\"",
+            ["The conviction uses illegally collected evidence ({0}). Art. 31 forbids it."] = "유죄 판단에 불법으로 수집된 증거({0})를 썼습니다. 제31조가 금지합니다.",
+
+            // ---- Sentencing factors ----
+            ["First offense"] = "초범",
+            ["Loss recovered"] = "피해 회복",
+            ["Remorse"] = "반성",
+            ["Weapon used"] = "흉기 사용",
+            ["Serious injury"] = "중한 상해",
+            ["Repeat offender"] = "재범",
+            ["Recommended sentence: {0}"] = "권장 형량: {0}",
+            ["Backed a sentencing factor: {0}"] = "양형 사정을 근거로 뒷받침함: {0}",
+            ["Unsupported sentencing factor: {0}"] = "근거 없는 양형 사정: {0}",
+            ["Right verdict, but the sentence should be: {0}. Factors in the file: {1}"] = "판결은 맞지만 형량은 다음이어야 합니다: {0}. 기록에 있는 양형 사정: {1}",
             ["Review memo (probation)"] = "상급심 검토 메모 (수습 기간)",
             ["No problems found in your reasoning."] = "판단 과정에서 문제를 찾지 못했습니다.",
             ["Only {0} was proven. Nothing proves: \"{1}\" Contrary evidence: {2}"] = "증명된 것은 {0}뿐입니다. 다음을 증명하는 것이 없습니다: \"{1}\" 반대 근거: {2}",

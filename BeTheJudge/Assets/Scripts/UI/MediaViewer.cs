@@ -144,10 +144,12 @@ namespace BeTheJudge.UI
             {
                 int index = i;
                 var obj = frame.objects[i];
-                var box = new Label(obj.Label);
+                // The name shows only once the judge has looked at it: an unlabelled box doesn't give the answer away.
+                bool found = isMarked != null && isMarked(frameIndex, i);
+                var box = new Label(found ? obj.Label : "");
                 box.AddToClassList("media-obj");
                 box.EnableInClassList("media-obj--small", obj.needsZoom);
-                box.EnableInClassList("media-obj--found", isMarked != null && isMarked(frameIndex, i));
+                box.EnableInClassList("media-obj--found", found);
                 box.style.left = Length.Percent(obj.area.x * 100f);
                 box.style.top = Length.Percent(obj.area.y * 100f);
                 box.style.width = Length.Percent(obj.area.width * 100f);

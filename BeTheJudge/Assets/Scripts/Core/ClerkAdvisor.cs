@@ -36,10 +36,11 @@ namespace BeTheJudge
 
         public static int CourtTimeCost(int step) => step >= 2 ? 1 : 0;
 
-        enum Issue { NotProven, OverCharged, Defence, Proven }
+        enum Issue { NotProven, Illegal, OverCharged, Defence, Proven }
 
         static Issue IssueOf(CaseModel c)
         {
+            if (c.guiltNeedsIllegalEvidence && !string.IsNullOrEmpty(c.unprovenElementId)) return Issue.Illegal;
             if (!c.truthIsGuilt && !string.IsNullOrEmpty(c.unprovenElementId)) return Issue.NotProven;
             if (c.CorrectStatuteId != c.chargeStatuteId) return Issue.OverCharged;
             if (!string.IsNullOrEmpty(c.defenseStatuteId)) return Issue.Defence;
@@ -61,6 +62,8 @@ namespace BeTheJudge
                     {
                         Issue.NotProven => Loc.F("Your Honor, the point in dispute seems to be {0}: \"{1}\"",
                             AnswerKey.ElementTag(charge, c.unprovenElementId), ElementText(charge, c.unprovenElementId)),
+                        Issue.Illegal => Loc.F("Your Honor, look at how the proof for {0} was collected.",
+                            AnswerKey.ElementTag(charge, c.unprovenElementId)),
                         Issue.OverCharged => Loc.F("Your Honor, the charge also needs this: \"{0}\" I'm not sure that part holds up.",
                             AnswerKey.MissingElement(charge, book.Find(c.CorrectStatuteId))?.Text ?? ""),
                         Issue.Defence => Loc.F("Your Honor, the defence claims {0}. Whether that holds up decides this case.",
@@ -74,6 +77,8 @@ namespace BeTheJudge
                     return issue switch
                     {
                         Issue.NotProven => Loc.F("{0}: not proven. Contrary evidence: \"{1}\"", AnswerKey.ElementTag(charge, c.unprovenElementId), fact),
+                        Issue.Illegal => Loc.F("{0} is proven only by illegally collected evidence ({1}). Art. 31: it can't be used, so it is not proven. Evidence: \"{2}\"",
+                            AnswerKey.ElementTag(charge, c.unprovenElementId), AnswerKey.IllegalDocuments(c), fact),
                         Issue.OverCharged => Loc.F("Only {0} is proven. Correct the charge in the criminal code. Evidence: \"{1}\"",
                             book.Find(c.CorrectStatuteId)?.Title ?? "", fact),
                         Issue.Defence => c.truthIsGuilt

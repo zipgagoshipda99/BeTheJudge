@@ -42,6 +42,14 @@ namespace BeTheJudge
         public static StatuteElement MissingElement(Statute charge, Statute proven) =>
             charge?.elements.FirstOrDefault(e => proven == null || !proven.elements.Exists(x => x.concept == e.concept));
 
+        /// <summary>The judgment uses a fact from an illegally collected document as proof (Art. 31).</summary>
+        public static bool UsesIllegalEvidence(CaseModel c, JudgmentDraft draft) =>
+            draft.ProofFacts.Any(id => c.FindFact(id) is { } f && f.Document.collectedIllegally);
+
+        /// <summary>The documents collected illegally in this case, by title.</summary>
+        public static string IllegalDocuments(CaseModel c) =>
+            string.Join(" \u00b7 ", c.documents.Where(d => d.collectedIllegally).Select(d => d.Title));
+
         public static string ElementTag(Statute s, string elementId)
         {
             int i = s?.elements.FindIndex(e => e.id == elementId) ?? -1;

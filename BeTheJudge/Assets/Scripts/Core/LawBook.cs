@@ -43,6 +43,8 @@ namespace BeTheJudge
         public List<string> lesserIncludedIds = new();
         [Tooltip("The lightest sentence this article allows (e.g. Robbery: prison only). Lighter tiers can't be chosen.")]
         public SentenceTier minSentence = SentenceTier.Fine;
+        [Tooltip("The usual sentence before sentencing factors (first offense, weapon...) move it.")]
+        public SentenceTier baseSentence = SentenceTier.Probation;
 
         public string Title => Loc.Pick(title, titleKr);
         public string Body => Loc.Pick(body, bodyKr);

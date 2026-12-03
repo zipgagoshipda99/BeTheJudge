@@ -16,11 +16,13 @@ namespace BeTheJudge
         const int PinpointedMissingProof = 3;
         const int CitedContradiction = 2;
         const int RefutedDefence = 2;
+        const int BackedFactor = 1;
+        const int UnsupportedFactor = -2;
 
         public static VerdictResult Evaluate(CaseModel c, JudgmentDraft draft, LawBook book, SaveData run, int hintsUsed = 0)
         {
             var decision = draft.ToDecision(book);
-            var result = VerdictJudge.Evaluate(c, decision.AsJudgeDecision, illegalEvidenceAdmitted: false, run);
+            var result = VerdictJudge.Evaluate(c, decision.AsJudgeDecision, AnswerKey.UsesIllegalEvidence(c, draft), run);
             var offense = book.Find(draft.OffenseId);
 
             if (decision.Verdict == DraftVerdict.Guilty && offense != null && c.truthIsGuilt)
@@ -49,7 +51,8 @@ namespace BeTheJudge
                 }
             }
 
-            if (decision.Verdict == DraftVerdict.NotGuiltyNoProof && !c.truthIsGuilt)
+            // Pinpointing the unproven condition: for an innocent defendant, or when the only proof is illegal (Art. 31).
+            if (decision.Verdict == DraftVerdict.NotGuiltyNoProof && (!c.truthIsGuilt || c.guiltNeedsIllegalEvidence))
             {
                 if (draft.IsUnproven(c.unprovenElementId))
                 {
@@ -58,6 +61,16 @@ namespace BeTheJudge
                         result.breakdown.Add(new ScoreLine("Cited the evidence that contradicts the charge", CitedContradiction));
                 }
             }
+
+            // Sentencing factors: credit for each one backed by a real fact, a penalty for an invented one.
+            if (decision.Verdict == DraftVerdict.Guilty && c.truthIsGuilt)
+                foreach (var f in draft.BackedFactors)
+                {
+                    var factor = f;
+                    result.breakdown.Add(c.ProvesFactor(f, draft.FactorFact(f))
+                        ? new ScoreLine("Backed a sentencing factor: {0}", BackedFactor, () => SentencingFactors.Label(factor))
+                        : new ScoreLine("Unsupported sentencing factor: {0}", UnsupportedFactor, () => SentencingFactors.Label(factor)));
+                }
 
             // Rejected a false defence by citing the fact that disproves one of its conditions.
             var defence = book.Find(draft.JustificationId);

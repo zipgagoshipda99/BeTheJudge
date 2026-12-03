@@ -55,6 +55,8 @@ namespace BeTheJudge
         [TextArea(1, 3)] public string sentencingGuide;
         [Tooltip("Per-article guides, shown only while that article is applied (so the charge's guide can't hint at the lesser crime).")]
         public List<ArticleGuide> articleGuides = new();
+        [Tooltip("Facts that show each sentencing factor (first offense, weapon...). The judge backs factors with them.")]
+        public List<FactorProof> factorProofs = new();
         [Tooltip("Record, family, remorse. Shown with the Sentencing discretion upgrade.")]
         [TextArea(1, 3)] public string background;
 
@@ -89,7 +91,7 @@ namespace BeTheJudge
         [Header("Korean (empty fields fall back to English)")]
         public CaseKorean korean = new();
 
-        public bool HasIllegalEvidence => evidence.Exists(e => e.collectedIllegally);
+        public bool HasIllegalEvidence => evidence.Exists(e => e.collectedIllegally) || documents.Exists(d => d.collectedIllegally);
 
         /// <summary>New format: judged at the bench with documents, the law book and a written judgment.</summary>
         public bool UsesJudgment => documents.Count > 0;
@@ -122,6 +124,9 @@ namespace BeTheJudge
                 if (f.Id == id) return f;
             return null;
         }
+
+        public bool ProvesFactor(SentencingFactor f, string factId) =>
+            factorProofs.Exists(p => p.factor == f && p.factIds.Contains(factId));
 
         public bool ProvesElement(string elementId, string factId) =>
             proofs.Exists(p => p.elementId == elementId && p.factIds.Contains(factId));

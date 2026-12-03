@@ -1207,6 +1207,14 @@ Label {
 .big-paper .jd-section { color: rgb(122, 75, 30); }
 .jd-sheet { padding: 36px 52px 0 52px; }
 
+/* ===== Condition colours: the same colour on the paper and in the case file ===== */
+.big-paper .jd-row__tag.el-0 { color: #2E6EAA; } .jd-row.el-0 .jd-answer--proven.jd-answer--chosen { border-left-width: 6px; border-left-color: #2E6EAA; }
+.big-paper .jd-row__tag.el-1 { color: #B06018; } .jd-row.el-1 .jd-answer--proven.jd-answer--chosen { border-left-width: 6px; border-left-color: #B06018; }
+.big-paper .jd-row__tag.el-2 { color: #5E8A2C; } .jd-row.el-2 .jd-answer--proven.jd-answer--chosen { border-left-width: 6px; border-left-color: #5E8A2C; }
+.big-paper .jd-row__tag.el-3 { color: #8C4696; } .jd-row.el-3 .jd-answer--proven.jd-answer--chosen { border-left-width: 6px; border-left-color: #8C4696; }
+.big-paper .jd-row__tag.el-4 { color: #A0322A; } .jd-row.el-4 .jd-answer--proven.jd-answer--chosen { border-left-width: 6px; border-left-color: #A0322A; }
+.big-paper .jd-row__tag.el-5 { color: #2C7E7E; } .jd-row.el-5 .jd-answer--proven.jd-answer--chosen { border-left-width: 6px; border-left-color: #2C7E7E; }
+
 /* ===== Legal terms: plain label on screen, real term on hover (TermTooltip) ===== */
 .term { align-self: flex-start; border-bottom-width: 1px; border-bottom-color: rgba(122, 75, 30, 0.55); }
 .term-tooltip {
@@ -1239,6 +1247,11 @@ Label {
 .memo { margin-top: 18px; padding: 12px 16px; border-left-width: 4px; border-left-color: rgb(163, 50, 42); background-color: rgba(163, 50, 42, 0.08); }
 .memo__head { font-size: 22px; -unity-font-definition: url("../Fonts/KoPubWorld Batang Bold SDF.asset"); color: rgb(163, 50, 42); margin-bottom: 4px; }
 .memo-line { font-size: 21px; margin: 2px 0; white-space: normal; }
+.jd-factors { flex-direction: row; flex-wrap: wrap; margin: 6px 0; }
+.jd-factor { font-size: 19px; padding: 6px 12px; margin: 0 8px 8px 0; border-radius: 16px; border-width: 2px;
+    background-color: rgba(0, 0, 0, 0); border-color: rgb(185, 169, 130); color: rgb(109, 98, 82); }
+.jd-factor--mit.jd-factor--on { background-color: rgba(46, 110, 170, 0.15); border-color: #2E6EAA; color: var(--ink); }
+.jd-factor--agg.jd-factor--on { background-color: rgba(160, 50, 42, 0.15); border-color: #A0322A; color: var(--ink); }
 .jd-review { flex-direction: row; justify-content: center; align-items: center; padding-bottom: 14px; min-height: 40px; }
 .jd-review .btn { font-size: 18px; padding: 6px 16px; }
 .big-paper .jd-review__result { font-size: 20px; color: rgb(122, 75, 30); margin-left: 12px; }

@@ -234,6 +234,19 @@ MonoBehaviour:
       textKr: "\uadf8\ub54c \uc800\ub294 30\ubbf8\ud130\ucbe4 \ub5a8\uc5b4\uc9c4 \uc81c \ucc28 \uc548\uc5d0 \uc549\uc544 \uc788\uc5c8\uc2b5\ub2c8\ub2e4."
     media:
       frames: []
+  - id: "record"
+    kind: 3
+    submittedBy: 0
+    title: "Criminal record check"
+    titleKr: "\ubc94\uc8c4 \uacbd\ub825 \uc870\ud68c"
+    header: "National police database"
+    headerKr: "\uacbd\ucc30 \uc804\uc0b0 \uc870\ud68c"
+    lines:
+    - id: "rec.none"
+      text: "No previous convictions or arrests."
+      textKr: "\uc774\uc804 \uc804\uacfc\ub098 \uccb4\ud3ec \uae30\ub85d \uc5c6\uc74c."
+    media:
+      frames: []
   - id: "med"
     kind: 5
     submittedBy: 0
@@ -398,6 +411,13 @@ MonoBehaviour:
     factIds:
     - "cctv.fists"
     - "cctv.coming"
+  factorProofs:
+  - factor: 0
+    factIds:
+    - "rec.none"
+  - factor: 4
+    factIds:
+    - "med.nose"
   unprovenElementId: ""
   refutingFactIds:
   - "cctv.palms"

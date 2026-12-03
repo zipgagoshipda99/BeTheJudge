@@ -290,6 +290,7 @@
                         </ui:VisualElement>
                         <ui:Label name="jd-sec-sentence" text="Sentence" class="jd-section t"/>
                         <ui:Label name="jd-penalty" class="big-paper__muted"/>
+                        <ui:VisualElement name="jd-factors" class="jd-factors"/>
                         <ui:Label name="jd-guide" class="big-paper__muted"/>
                         <ui:Label name="jd-background" class="big-paper__muted"/>
                         <ui:VisualElement name="jd-sentences" class="row"/>

@@ -119,6 +119,19 @@ MonoBehaviour:
       textKr: "\uacc4\uc0b0\ub300 \uc11c\ub78d\uc5d0\uc11c \ud53c\uace0\uc778\uc758 \uc9c0\ubb38\uc774 \ubc1c\uacac\ub418\uc5c8\ub2e4."
     media:
       frames: []
+  - id: "record"
+    kind: 3
+    submittedBy: 0
+    title: "Criminal record check"
+    titleKr: "\ubc94\uc8c4 \uacbd\ub825 \uc870\ud68c"
+    header: "National police database"
+    headerKr: "\uacbd\ucc30 \uc804\uc0b0 \uc870\ud68c"
+    lines:
+    - id: "rec.none"
+      text: "No previous convictions or arrests."
+      textKr: "\uc774\uc804 \uc804\uacfc\ub098 \uccb4\ud3ec \uae30\ub85d \uc5c6\uc74c."
+    media:
+      frames: []
   - id: "cctv"
     kind: 4
     submittedBy: 0
@@ -220,6 +233,13 @@ MonoBehaviour:
   - elementId: "c12.intent"
     factIds:
     - "cctv.run"
+    - "seize.cash"
+  factorProofs:
+  - factor: 0
+    factIds:
+    - "rec.none"
+  - factor: 1
+    factIds:
     - "seize.cash"
   unprovenElementId: ""
   refutingFactIds:

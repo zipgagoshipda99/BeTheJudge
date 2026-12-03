@@ -34,6 +34,7 @@ namespace BeTheJudge
 
         readonly Dictionary<string, string> cited = new();   // elementId -> factId (offense or justification)
         readonly HashSet<string> unproven = new();            // offense elementIds marked "not proven"
+        readonly Dictionary<SentencingFactor, string> factors = new(); // sentencing factor -> fact backing it
         Statute charge;
         Statute offense;
 
@@ -42,6 +43,7 @@ namespace BeTheJudge
         {
             cited.Clear();
             unproven.Clear();
+            factors.Clear();
             charge = chargedArticle;
             offense = chargedArticle;
             OffenseId = chargedArticle?.id;
@@ -102,6 +104,8 @@ namespace BeTheJudge
         public void Uncite(string elementId) => cited.Remove(elementId);
         public string CitedFact(string elementId) => cited.TryGetValue(elementId, out var f) ? f : null;
         public IEnumerable<string> CitingElements(string factId) => cited.Where(kv => kv.Value == factId).Select(kv => kv.Key);
+        /// <summary>Facts cited as proof (not those cited as contrary evidence under "not proven").</summary>
+        public IEnumerable<string> ProofFacts => cited.Where(kv => !unproven.Contains(kv.Key)).Select(kv => kv.Value);
 
         /// <summary>Answers "proven" with the fact that backs it (clears a "not proven" answer).</summary>
         public void AnswerProven(string elementId, string factId)
@@ -132,6 +136,15 @@ namespace BeTheJudge
             if (tier.HasValue && offense != null && !offense.Allows(tier.Value)) return;
             Sentence = tier;
         }
+
+        // ---- Sentencing factors ----
+        public void CiteFactor(SentencingFactor f, string factId) => factors[f] = factId;
+        public void UnciteFactor(SentencingFactor f) => factors.Remove(f);
+        public string FactorFact(SentencingFactor f) => factors.TryGetValue(f, out var id) ? id : null;
+        public IEnumerable<SentencingFactor> BackedFactors => factors.Keys;
+
+        /// <summary>The sentence the backed factors point to for the applied article.</summary>
+        public SentenceTier RecommendedSentence => SentencingFactors.Recommend(offense, factors.Keys);
 
         /// <summary>The defence was answered "not proven" on at least one condition.</summary>
         public bool DefenceRejected(LawBook book) =>

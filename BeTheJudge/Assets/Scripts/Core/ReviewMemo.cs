@@ -49,9 +49,19 @@ namespace BeTheJudge
                     break;
 
                 case VerdictOutcome.Partial:
-                    lines.Add(Loc.F("Right verdict, but the usual sentence here is: {0}.", CaseModel.SentenceLabel(c.correctSentence)));
+                    lines.Add(c.factorProofs.Count == 0
+                        ? Loc.F("Right verdict, but the usual sentence here is: {0}.", CaseModel.SentenceLabel(c.correctSentence))
+                        : Loc.F("Right verdict, but the sentence should be: {0}. Factors in the file: {1}",
+                            CaseModel.SentenceLabel(c.correctSentence),
+                            string.Join(", ", c.factorProofs.Select(p => SentencingFactors.Label(p.factor)))));
                     break;
             }
+
+            // Procedure: proof from an illegally collected document can't support a conviction (Art. 31).
+            if (draft.Evaluate(book) == DraftVerdict.Guilty && AnswerKey.UsesIllegalEvidence(c, draft))
+                lines.Add(Loc.F("The conviction uses illegally collected evidence ({0}). Art. 31 forbids it.", AnswerKey.IllegalDocuments(c)));
+            if (outcome == VerdictOutcome.WrongfulAcquittal && c.guiltNeedsIllegalEvidence)
+                lines.Clear();
 
             // A right verdict can still rest on weak citations.
             if (outcome is VerdictOutcome.Correct or VerdictOutcome.Partial && c.truthIsGuilt && offense != null)

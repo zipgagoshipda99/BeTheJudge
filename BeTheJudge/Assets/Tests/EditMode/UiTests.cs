@@ -292,13 +292,15 @@ namespace BeTheJudge.Tests
             gm.StatsChanged += paper.Refresh;
             var guide = root.Q<Label>("jd-guide");
 
-            // The guide shows only the applied article's line: the robbery guide must not hint at theft.
-            Assert.AreNotEqual(c.SentencingGuideFor("c13"), c.SentencingGuideFor("c12"));
+            // The recommendation follows the applied article and the backed factors; it never names the lesser crime.
             paper.Open();
-            Assert.AreEqual(Loc.F("Sentencing guide: {0}", c.SentencingGuideFor("c13")), guide.text);
+            Assert.AreEqual(Loc.F("Recommended sentence: {0}", CaseModel.SentenceLabel(SentenceTier.Prison)), guide.text);
             StringAssert.DoesNotContain(lb.Find("c12").Title, guide.text);
             gm.EditDraft(d => d.ReduceTo(lb.Find("c12")));
-            Assert.AreEqual(Loc.F("Sentencing guide: {0}", c.SentencingGuideFor("c12")), guide.text);
+            Assert.AreEqual(Loc.F("Recommended sentence: {0}", CaseModel.SentenceLabel(lb.Find("c12").baseSentence)), guide.text);
+            gm.EditDraft(d => d.CiteFactor(SentencingFactor.FirstOffense, "rec.none"));
+            Assert.AreEqual(Loc.F("Recommended sentence: {0}", CaseModel.SentenceLabel(SentenceTier.Fine)), guide.text, "a backed factor moves it");
+            Assert.AreEqual(System.Enum.GetValues(typeof(SentencingFactor)).Length, root.Q("jd-factors").childCount);
             paper.Close();
 
             string line = Loc.F("Charged: {0}  →  Found: {1}", lb.Find("c13").NumberAndTitle, lb.Find("c12").NumberAndTitle);
@@ -364,6 +366,30 @@ namespace BeTheJudge.Tests
             Assert.IsFalse(gm.CurrentSession.Draft.IsUnproven(took));
             Assert.AreEqual(Loc.T("Unfinished"), status.text);
             CollectionAssert.IsEmpty(missingKorean, "Korean text missing: " + string.Join(" | ", missingKorean));
+        }
+
+        [Test]
+        public void CitedFact_IsMarkedInItsConditionsColour_OnBothSides()
+        {
+            gm.InitForTests(TestUtil.RealCases(), TestUtil.RealLawBook());
+            gm.OpenNextCase();
+            gm.FinishHearing();
+            var screen = new MediaViewer(root, gm);
+            var file = new DocumentReader(root, gm, screen);
+            var paper = new JudgmentView(root, gm);
+            gm.StatsChanged += () => { file.Refresh(); paper.Refresh(); };
+
+            var fact = gm.CurrentCase.FindFact("own.mine").Value;
+            gm.ToggleFact("own.mine");
+            gm.EditDraft(d => d.AnswerProven("c12.owned", "own.mine"));
+            string colour = CitationLabels.ColorHex(0);
+
+            file.OpenDocument(fact.Document.id);
+            Assert.IsTrue(root.Q("doc-lines").Query<Label>().ToList().Any(l => l.text.StartsWith(fact.Text) && l.text.Contains(colour)),
+                "the line carries the first condition's colour");
+            paper.Open();
+            var row = root.Q("jd-elements").Query(className: "jd-row").First();
+            Assert.IsTrue(row.ClassListContains(CitationLabels.ColorClass(0)));
         }
 
         [Test]

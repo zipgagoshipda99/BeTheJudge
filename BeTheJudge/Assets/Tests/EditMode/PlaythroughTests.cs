@@ -123,7 +123,9 @@ namespace BeTheJudge.Tests
             var offense = gm.LawBook.Find(perfect ? c.CorrectStatuteId : c.chargeStatuteId);
             if (offense.id != gm.CurrentSession.Draft.OffenseId) gm.EditDraft(d => d.ReduceTo(offense));
 
-            bool convict = perfect ? c.truthIsGuilt : !c.truthIsGuilt;
+            // The right call convicts only when guilt can be proven lawfully (Art. 31).
+            bool lawfullyGuilty = c.truthIsGuilt && !c.guiltNeedsIllegalEvidence;
+            bool convict = perfect ? lawfullyGuilty : !lawfullyGuilty;
             // A defence raised by the defendant is on the paper and must be ruled on.
             var defence = gm.LawBook.Find(gm.CurrentSession.Draft.RaisedDefenceId);
             if (defence != null && convict)

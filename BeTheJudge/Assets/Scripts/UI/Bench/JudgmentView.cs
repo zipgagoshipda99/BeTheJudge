@@ -11,13 +11,14 @@ namespace BeTheJudge.UI
     public class JudgmentView
     {
         readonly GameManager game;
-        readonly VisualElement overlay, elements, defenseBox, defenseElements, sentences, picker;
+        readonly VisualElement overlay, elements, defenseBox, defenseElements, sentences, picker, factorChips;
         readonly Label caseLine, article, question, defense, defenseQuestion, penalty, guide, background, status, pickerTitle, reviewResult;
         readonly Button reviewAsk;
         readonly ScrollView pickerList;
 
         string pickingElementId;
         bool pickingCounter;   // picking a contradicting fact under "not proven"
+        SentencingFactor? pickingFactor;   // picking the fact that shows a sentencing factor
 
         /// <summary>The judge wants to see the document a cited fact came from (BenchView opens the case file).</summary>
         public event System.Action<string> OpenSourceRequested;
@@ -32,6 +33,7 @@ namespace BeTheJudge.UI
             defenseBox = root.Q("jd-defense-box");
             defenseElements = root.Q("jd-defense-elements");
             sentences = root.Q("jd-sentences");
+            factorChips = root.Q("jd-factors");
             picker = root.Q("jd-picker");
             caseLine = root.Q<Label>("jd-case");
             article = root.Q<Label>("jd-article");
@@ -93,8 +95,24 @@ namespace BeTheJudge.UI
 
         public void OpenPicker(string elementId) => OpenPicker(elementId, counter: false);
 
+        /// <summary>A sentencing factor: pick the fact that shows it (or clear it in the picker).</summary>
+        public void PickFactor(SentencingFactor f)
+        {
+            pickingElementId = null;
+            pickingFactor = f;
+            picker.RemoveFromClassList("hidden");
+            Refresh();
+        }
+
+        public void CiteFactor(SentencingFactor f, string factId)
+        {
+            game.EditDraft(d => d.CiteFactor(f, factId));
+            ClosePicker();
+        }
+
         void OpenPicker(string elementId, bool counter)
         {
+            pickingFactor = null;
             pickingElementId = elementId;
             pickingCounter = counter;
             picker.RemoveFromClassList("hidden");
@@ -104,6 +122,7 @@ namespace BeTheJudge.UI
         public void ClosePicker()
         {
             pickingElementId = null;
+            pickingFactor = null;
             picker.AddToClassList("hidden");
             Refresh();
         }
@@ -144,7 +163,20 @@ namespace BeTheJudge.UI
 
             // Sentence: the article's range, the guideline, and (with the upgrade) the defendant's background.
             penalty.text = offense != null ? offense.Penalty : "";
-            guide.text = Loc.F("Sentencing guide: {0}", c.SentencingGuideFor(draft.OffenseId));
+            // Sentencing factors the judge backs with facts move the recommended sentence (no written answer).
+            factorChips.Clear();
+            foreach (var f in SentencingFactors.All)
+            {
+                var factor = f;
+                bool on = draft.FactorFact(f) != null;
+                var chip = new Button(() => PickFactor(factor)) { text = (on ? "\u2713 " : "") + SentencingFactors.Label(f) };
+                chip.AddToClassList("jd-factor");
+                chip.AddToClassList(SentencingFactors.IsMitigating(f) ? "jd-factor--mit" : "jd-factor--agg");
+                chip.EnableInClassList("jd-factor--on", on);
+                factorChips.Add(chip);
+            }
+            guide.text = offense == null ? ""
+                : Loc.F("Recommended sentence: {0}", CaseModel.SentenceLabel(draft.RecommendedSentence));
             bool showBackground = UpgradeEffects.ShowsBackground(game.Run) && !string.IsNullOrEmpty(c.Background);
             background.text = showBackground ? Loc.F("Background: {0}", c.Background) : "";
             background.EnableInClassList("hidden", !showBackground);
@@ -165,6 +197,7 @@ namespace BeTheJudge.UI
             RefreshReview();
 
             pickerList.Clear();
+            if (pickingFactor.HasValue) FillFactorPicker(pickingFactor.Value, draft);
             if (pickingElementId != null)
             {
                 var element = offense?.elements.FirstOrDefault(e => e.id == pickingElementId)
@@ -215,6 +248,29 @@ namespace BeTheJudge.UI
             }
         }
 
+        void FillFactorPicker(SentencingFactor f, JudgmentDraft draft)
+        {
+            pickerTitle.text = $"{Loc.T("Grounds")} \u00b7 {SentencingFactors.Label(f)}";
+            var facts = game.CurrentSession.CollectedFacts.ToList();
+            if (facts.Count == 0)
+                pickerList.Add(new Label(Loc.T("Pick up lines from the case file first.")) { name = "jd-picker-empty" });
+            foreach (var fact in facts)
+            {
+                var id = fact.Id;
+                var b = new Button(() => CiteFactor(f, id)) { text = fact.Text };
+                b.AddToClassList("jd-fact");
+                b.EnableInClassList("jd-fact--current", draft.FactorFact(f) == id);
+                pickerList.Add(b);
+            }
+            if (draft.FactorFact(f) != null)
+            {
+                var clear = new Button(() => { game.EditDraft(d => d.UnciteFactor(f)); ClosePicker(); }) { text = Loc.T("Remove citation") };
+                clear.AddToClassList("btn");
+                clear.AddToClassList("btn--small");
+                pickerList.Add(clear);
+            }
+        }
+
         /// <summary>The clerk's once-per-case check: how many citations look weak, never which.</summary>
         void RefreshReview()
         {
@@ -240,8 +296,10 @@ namespace BeTheJudge.UI
 
             var label = new VisualElement();
             label.AddToClassList("jd-row__element");
+            string colour = CitationLabels.ColorClass(CitationLabels.ElementIndex(Book, draft, e.id));
             var tag = new Label($"<b>{CitationLabels.ElementTag(Book, draft, e.id)}</b>");
             tag.AddToClassList("jd-row__tag");
+            if (colour.Length > 0) { tag.AddToClassList(colour); row.AddToClassList(colour); }
             tag.AddManipulator(TermTooltip.For("element"));
             label.Add(tag);
             label.Add(new Label(e.Text));
