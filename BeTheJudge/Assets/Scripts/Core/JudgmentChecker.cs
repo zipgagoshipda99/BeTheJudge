@@ -16,7 +16,7 @@ namespace BeTheJudge
         const int PinpointedMissingProof = 3;
         const int CitedContradiction = 2;
 
-        public static VerdictResult Evaluate(CaseModel c, JudgmentDraft draft, LawBook book, SaveData run)
+        public static VerdictResult Evaluate(CaseModel c, JudgmentDraft draft, LawBook book, SaveData run, int hintsUsed = 0)
         {
             var decision = draft.ToDecision(book);
             var result = VerdictJudge.Evaluate(c, decision.AsJudgeDecision, illegalEvidenceAdmitted: false, run);
@@ -57,6 +57,9 @@ namespace BeTheJudge
                         result.breakdown.Add(new ScoreLine("Cited the evidence that contradicts the charge", CitedContradiction));
                 }
             }
+
+            if (hintsUsed >= ClerkAdvisor.MaxSteps)
+                result.breakdown.Add(new ScoreLine("Asked the clerk for the answer", -ClerkAdvisor.AnswerReputationCost));
 
             return result;
         }

@@ -90,7 +90,7 @@ namespace BeTheJudge.UI
         public static string Message(TutorialStep step) => step switch
         {
             TutorialStep.OpenCaseFile => "Your Honor, start with the case file. Click the lines that matter to pick them up.",
-            TutorialStep.FillJudgment => "In the judgment, back each element with a fact. If an element can't be proven, mark it 'Not proven'.",
+            TutorialStep.FillJudgment => "In the judgment, answer each question: back it with a fact, or choose 'Not proven'.",
             TutorialStep.StrikeGavel => "The judgment is ready. Strike the gavel three times to deliver it.",
             _ => ""
         };

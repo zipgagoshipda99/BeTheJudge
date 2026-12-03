@@ -80,6 +80,35 @@ public static class Playtest
     public static string Picker(string element) { Field<JudgmentView>("judgmentView").OpenPicker(element); return "picker"; }
     public static string Cite(string element, string fact) { Field<JudgmentView>("judgmentView").Cite(element, fact); return "cited"; }
     public static string Unproven(string element) { Field<JudgmentView>("judgmentView").AnswerUnproven(element); return "unproven"; }
+    /// <summary>Moves the pointer over an element (by name, or "row-tag" for the first element tag), like a real hover.</summary>
+    public static string Hover(string name)
+    {
+        var e = name == "row-tag" ? Root.Q(className: "jd-row__tag") : Root.Q(name);
+        var pos = e.worldBound.center;
+        foreach (var p in new[] { pos + new Vector2(0, -400), pos })
+        {
+            using var evt = PointerMoveEvent.GetPooled(new Event { type = EventType.MouseMove, mousePosition = p });
+            e.panel.visualTree.SendEvent(evt);
+        }
+        var tip = Root.panel.visualTree.Q<Label>("term-tooltip");
+        return tip == null ? "no tip" : (tip.ClassListContains("hidden") ? "hidden: " : "shown: ") + tip.text;
+    }
+
+    /// <summary>Presses a button with a real mouse down/up at its centre (Button.clicked fires).</summary>
+    public static string Press(string name)
+    {
+        var e = Root.Q(name);
+        var pos = e.worldBound.center;
+        foreach (var type in new[] { EventType.MouseDown, EventType.MouseUp })
+        {
+            using var evt = type == EventType.MouseDown
+                ? (EventBase)PointerDownEvent.GetPooled(new Event { type = type, mousePosition = pos, button = 0 })
+                : PointerUpEvent.GetPooled(new Event { type = type, mousePosition = pos, button = 0 });
+            e.panel.visualTree.SendEvent(evt);
+        }
+        return (e as TextElement)?.text ?? name;
+    }
+
     public static string Counter(string element) { Field<JudgmentView>("judgmentView").PickCounterEvidence(element); return "counter picker"; }
 
     public static string Gavel() { Click("desk-gavel"); return Field<GavelOverlay>("gavel").IsOpen ? "gavel open" : "gavel closed"; }

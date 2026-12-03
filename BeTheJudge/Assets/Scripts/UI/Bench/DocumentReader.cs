@@ -62,12 +62,12 @@ namespace BeTheJudge.UI
             Refresh();
         }
 
-        /// <summary>Puts the current photo / video / body chart on the court screen (first look costs court time).</summary>
+        /// <summary>Puts the current photo / video / body chart on the court screen (free).</summary>
         public void ShowOnCourtScreen()
         {
             var doc = Case?.documents[docIndex];
             if (doc == null || !doc.OnCourtScreen) return;
-            if (!game.ReviewDocument(doc.id)) return; // no court time left
+            if (!game.ReviewDocument(doc.id)) return;
             var session = game.CurrentSession;
             screen.Open(doc.Title, doc.media, doc.kind == DocumentKind.InjuryChart,
                 (f, o) => session.IsCollected(doc.ObjectId(f, o)),
@@ -113,10 +113,7 @@ namespace BeTheJudge.UI
             screenBox.EnableInClassList("hidden", !doc.OnCourtScreen);
             if (doc.OnCourtScreen)
             {
-                bool reviewed = session.IsReviewed(doc.id);
-                screenLabel.text = Loc.T(reviewed ? "Show on the court screen"
-                    : game.Day.CourtTimeLeft > 0 ? "Show on the court screen (1 court time)"
-                    : "No court time left today");
+                screenLabel.text = Loc.T("Show on the court screen");
             }
         }
     }

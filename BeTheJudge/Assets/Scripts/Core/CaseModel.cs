@@ -70,7 +70,7 @@ namespace BeTheJudge
         public List<ElementProof> proofs = new();
         [Tooltip("For an innocent defendant: the element that cannot be proven.")]
         public string unprovenElementId;
-        [Tooltip("Facts that show the unproven element is false.")]
+        [Tooltip("Facts that contradict the point in dispute: the unproven element, the over-charged part, or a false defence. The clerk's hints quote them.")]
         public List<string> refutingFactIds = new();
 
         [Header("Courtroom reaction (right after the verdict; must not give away the truth)")]

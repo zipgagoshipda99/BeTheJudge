@@ -76,6 +76,8 @@ namespace BeTheJudge.UI
             hdrDay = root.Q<Label>("hdr-day");
             hdrRep = root.Q<Label>("hdr-rep");
             hdrTime = root.Q<Label>("hdr-time");
+            hdrTime.AddManipulator(new TermTooltip(() => new Glossary.Entry(Loc.T("Court time"),
+                Loc.T("Asking the law clerk for advice uses court time. It resets every morning.")), marked: false));
             hdrRepFill = root.Q("hdr-rep-fill");
             hdrLang = root.Q<Button>("hdr-lang");
             hdrLang.clicked += Loc.Toggle;
@@ -99,7 +101,7 @@ namespace BeTheJudge.UI
             Register(GameState.Trial, "trial-screen", r => new TrialView(r, game, mediaViewer));
             Register(GameState.Hearing, "hearing-screen", r => new HearingView(r, game, root));
             Register(GameState.Bench, "bench-screen", r => new BenchView(r, game, caseFile, lawBookView, judgmentView, gavel,
-                new TutorialGuide(root, game, stage)));
+                new TutorialGuide(root, game, stage), new ClerkBell(root, game, stage)));
             Register(GameState.Verdict, "verdict-screen", r => new VerdictView(r, game, gavel));
             Register(GameState.CaseSummary, "case-summary-screen", r => new CaseSummaryView(r, game));
             Register(GameState.Press, "press-screen", r => new PressView(r, game));

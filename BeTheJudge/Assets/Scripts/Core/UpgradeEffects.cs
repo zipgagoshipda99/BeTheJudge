@@ -32,7 +32,7 @@ namespace BeTheJudge
 
         public static string Description(UpgradeType t) => Loc.T(t switch
         {
-            UpgradeType.EvidenceAnalysis => "+1 court time every day.\nYou can examine one more piece of evidence.",
+            UpgradeType.EvidenceAnalysis => "+1 court time every day.\nYou can ask the clerk once more.",
             UpgradeType.SentencingDiscretion => "See each defendant's background when sentencing.\nA sentence that is only a bit off now gives +3.",
             UpgradeType.ReputationRecovery => "+3 reputation on every right verdict.\n+3 reputation every morning.",
             _ => ""

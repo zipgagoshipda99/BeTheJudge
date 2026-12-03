@@ -399,7 +399,9 @@ MonoBehaviour:
     - "cctv.fists"
     - "cctv.coming"
   unprovenElementId: ""
-  refutingFactIds: []
+  refutingFactIds:
+  - "cctv.palms"
+  - "cctv.coming"
   korean:
     title: "\uc8fc\ucc28\uc7a5 \uc2f8\uc6c0"
     defendantName: "\ub370\ub9ad \ud640\ud2b8"

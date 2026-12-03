@@ -14,14 +14,16 @@ namespace BeTheJudge.UI
         readonly JudgmentView judgment;
         readonly GavelOverlay gavel;
         readonly TutorialGuide tutorial;
+        readonly ClerkBell clerk;
         readonly Label fileCount, judgmentStatus;
 
         CaseModel shownCase;
 
         public BenchView(VisualElement root, GameManager game, DocumentReader caseFile, LawBookView lawBook,
-            JudgmentView judgment, GavelOverlay gavel, TutorialGuide tutorial) : base(root, game)
+            JudgmentView judgment, GavelOverlay gavel, TutorialGuide tutorial, ClerkBell clerk) : base(root, game)
         {
             this.tutorial = tutorial;
+            this.clerk = clerk;
             this.caseFile = caseFile;
             this.lawBook = lawBook;
             this.judgment = judgment;
@@ -80,6 +82,7 @@ namespace BeTheJudge.UI
             lawBook.Refresh();
             judgment.Refresh();
             tutorial.Refresh();
+            clerk.Refresh();
         }
     }
 }

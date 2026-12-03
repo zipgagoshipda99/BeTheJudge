@@ -29,6 +29,10 @@ namespace BeTheJudge.UI
             body = root.Q<Label>("law-body");
             penalty = root.Q<Label>("law-penalty");
             note = root.Q<Label>("law-note");
+            // On the charged article's page, the title explains the charge in plain words (as on the docket).
+            title.AddManipulator(new TermTooltip(() =>
+                game.CurrentCase is { } c && Current != null && Current.id == c.chargeStatuteId && !string.IsNullOrEmpty(c.ChargeExplained)
+                    ? new Glossary.Entry(c.Charge, c.ChargeExplained) : default, marked: false));
             apply = root.Q<Button>("law-apply");
 
             root.Q<Button>("law-close").clicked += Close;
@@ -82,6 +86,7 @@ namespace BeTheJudge.UI
                     chapter = s.kind;
                     var head = new Label(ChapterName(s.kind));
                     head.AddToClassList("law-toc-chapter");
+                    if (s.kind == StatuteKind.Justification) head.AddManipulator(TermTooltip.For("defences"));
                     toc.Add(head);
                 }
                 var item = new Label(s.NumberAndTitle);

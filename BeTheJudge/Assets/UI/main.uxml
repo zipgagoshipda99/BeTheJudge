@@ -10,7 +10,7 @@
                     <ui:VisualElement name="hdr-rep-fill" class="bar__fill"/>
                 </ui:VisualElement>
             </ui:VisualElement>
-            <ui:Label name="hdr-time" text="Court time: 4 / 4" tooltip="Examining evidence uses court time. It resets every morning." class="header__stat"/>
+            <ui:Label name="hdr-time" text="Court time: 4 / 4" class="header__stat"/>
             <ui:VisualElement class="spacer"/>
             <ui:Button name="hdr-newgame" text="New game" class="btn btn--small t"/>
             <ui:Button name="hdr-lang" text="EN" class="btn btn--small lang-btn"/>
@@ -60,6 +60,7 @@
                         <ui:Button name="talk-clerk" text="What happened" class="tab t"/>
                         <ui:Button name="talk-pros" text="Prosecutor" class="tab tab--pros t"/>
                         <ui:Button name="talk-def" text="Defense" class="tab tab--def t"/>
+                        <ui:Button name="ask-clerk" class="tab tab--clerk hidden"/>
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:ScrollView mode="Vertical" horizontal-scroller-visibility="Hidden" name="dialogue-scroll" class="dialogue__scroll">
@@ -273,17 +274,17 @@
                     <ui:ScrollView mode="Vertical" horizontal-scroller-visibility="Hidden" name="judgment-paper" class="grow">
                         <ui:Label text="JUDGMENT" class="big-paper__title t"/>
                         <ui:Label name="jd-case" class="big-paper__header"/>
-                        <ui:Label text="Article applied" class="jd-section t"/>
+                        <ui:Label name="jd-sec-article" text="Article applied" class="jd-section t"/>
                         <ui:Label name="jd-article" class="big-paper__line"/>
                         <ui:Label name="jd-question" class="jd-question"/>
                         <ui:VisualElement name="jd-elements"/>
                         <ui:VisualElement name="jd-defense-box">
-                            <ui:Label text="Defence raised" class="jd-section t"/>
+                            <ui:Label name="jd-sec-defence" text="Defence raised" class="jd-section t"/>
                             <ui:Label name="jd-defense" class="big-paper__line"/>
                             <ui:Label name="jd-defense-question" class="jd-question"/>
                             <ui:VisualElement name="jd-defense-elements"/>
                         </ui:VisualElement>
-                        <ui:Label text="Sentence" class="jd-section t"/>
+                        <ui:Label name="jd-sec-sentence" text="Sentence" class="jd-section t"/>
                         <ui:Label name="jd-penalty" class="big-paper__muted"/>
                         <ui:Label name="jd-guide" class="big-paper__muted"/>
                         <ui:Label name="jd-background" class="big-paper__muted"/>

@@ -360,6 +360,8 @@ Label {
     border-color: var(--accent);
 }
 
+.tab--clerk { margin-left: 18px; border-color: var(--accent); color: var(--accent); }
+
 .tab--pros.active {
     background-color: var(--pros);
     border-color: var(--pros);
@@ -1204,6 +1206,14 @@ Label {
 .jd-section { font-size: 25px; -unity-font-definition: url("../Fonts/KoPubWorld Batang Bold SDF.asset"); color: rgb(122, 75, 30); margin-top: 18px; margin-bottom: 6px; }
 .big-paper .jd-section { color: rgb(122, 75, 30); }
 .jd-sheet { padding: 36px 52px 0 52px; }
+
+/* ===== Legal terms: plain label on screen, real term on hover (TermTooltip) ===== */
+.term { align-self: flex-start; border-bottom-width: 1px; border-bottom-color: rgba(122, 75, 30, 0.55); }
+.term-tooltip {
+    position: absolute; max-width: 520px; padding: 12px 16px;
+    background-color: rgb(32, 24, 18); border-width: 1px; border-color: var(--accent); border-radius: 6px;
+    color: rgb(240, 230, 210); font-size: 21px; white-space: normal;
+}
 .jd-question { font-size: 22px; color: rgb(109, 98, 82); margin-top: 8px; margin-bottom: 2px; }
 .jd-row { flex-direction: row; align-items: center; padding: 10px 6px; border-bottom-width: 1px; border-bottom-color: rgb(201, 187, 152); }
 .jd-row__element { flex-basis: 0; flex-grow: 1; font-size: 24px; margin-right: 10px; }

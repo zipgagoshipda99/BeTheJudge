@@ -174,7 +174,7 @@ namespace BeTheJudge.Tests
             var screen = new MediaViewer(root, gm);
             return new BenchView(root.Q("bench-screen"), gm, new DocumentReader(root, gm, screen),
                 new LawBookView(root, gm), new JudgmentView(root, gm), new GavelOverlay(root),
-                new TutorialGuide(root, gm, stage));
+                new TutorialGuide(root, gm, stage), new ClerkBell(root, gm, stage));
         }
 
         [TestCase(Language.EN)]
@@ -363,6 +363,101 @@ namespace BeTheJudge.Tests
             paper.Cite(took, fact);
             Assert.IsFalse(gm.CurrentSession.Draft.IsUnproven(took));
             Assert.AreEqual(Loc.T("Unfinished"), status.text);
+            CollectionAssert.IsEmpty(missingKorean, "Korean text missing: " + string.Join(" | ", missingKorean));
+        }
+
+        [Test]
+        public void Glossary_HasEveryTerm_InBothLanguages()
+        {
+            CollectionAssert.IsNotEmpty(Glossary.Keys);
+            foreach (var key in Glossary.Keys)
+            {
+                Loc.Set(Language.EN);
+                var en = Glossary.Get(key);
+                Loc.Set(Language.KR);
+                var kr = Glossary.Get(key);
+                Assert.IsFalse(string.IsNullOrEmpty(en.Title) || string.IsNullOrEmpty(en.Body), key + " (EN)");
+                Assert.IsFalse(string.IsNullOrEmpty(kr.Title) || string.IsNullOrEmpty(kr.Body), key + " (KR)");
+                Assert.IsTrue(Regex.IsMatch(kr.Title + kr.Body, "[가-힣]"), key + " has no Korean");
+            }
+        }
+
+        [Test]
+        public void TermTooltip_ShowsTheTermAndItsMeaning_ThenHides()
+        {
+            var label = new Label("x");
+            root.Add(label);
+            var tip = TermTooltip.For("element");
+            label.AddManipulator(tip);
+            Assert.IsTrue(label.ClassListContains(TermTooltip.TermClass), "a term is marked so the player knows it can be hovered");
+
+            tip.Show(new Vector2(10, 10));
+            var box = root.Q<Label>("term-tooltip");
+            Assert.IsNotNull(box);
+            Assert.IsFalse(box.ClassListContains("hidden"));
+            StringAssert.Contains(Glossary.Get("element").Title, box.text);
+            StringAssert.Contains(Glossary.Get("element").Body, box.text);
+
+            tip.Hide();
+            Assert.IsTrue(box.ClassListContains("hidden"));
+        }
+
+        [TestCase(Language.EN)]
+        [TestCase(Language.KR)]
+        public void ClerkButton_ShowsTheNextStepAndItsCost_AndTheClerkSaysTheHints(Language lang)
+        {
+            Loc.Set(lang);
+            var stage = new CourtroomStage(root.Q("stage"), null);
+            gm.InitForTests(TestUtil.RealCases(), TestUtil.RealLawBook());
+            gm.OpenNextCase();
+            gm.FinishHearing();
+            var bell = new ClerkBell(root, gm, stage);
+            bell.Refresh();
+            var button = root.Q<Button>("ask-clerk");
+            var said = root.Q<Label>("dialogue-text");
+
+            Assert.IsFalse(button.ClassListContains("hidden"), "the clerk can be asked at the bench");
+            Assert.AreEqual(Loc.T("Ask the clerk"), button.text);
+
+            bell.Ask();
+            StringAssert.Contains(gm.ClerkHint(1), said.text);
+            Assert.AreEqual(Loc.F("Ask where to look ({0} court time)", 1), button.text, "the next step shows its cost");
+
+            bell.Ask();
+            Assert.AreEqual(Loc.F("Ask for the answer ({0} court time, reputation -{1})", 1, ClerkAdvisor.AnswerReputationCost), button.text);
+            bell.Ask();
+            Assert.AreEqual(Loc.T("Advice so far"), button.text);
+            StringAssert.Contains(gm.ClerkHint(1), said.text, "the clerk repeats every hint so far");
+            StringAssert.Contains(gm.ClerkHint(3), said.text);
+            Assert.IsTrue(button.enabledSelf, "the advice can be read again");
+            CollectionAssert.IsEmpty(missingKorean, "Korean text missing: " + string.Join(" | ", missingKorean));
+        }
+
+        [TestCase(Language.EN)]
+        [TestCase(Language.KR)]
+        public void JudgmentPaper_UsesPlainLabels_AndKeepsTheLegalTermsOnHover(Language lang)
+        {
+            Loc.Set(lang);
+            gm.InitForTests(TestUtil.RealCases(), TestUtil.RealLawBook());
+            gm.OpenNextCase();
+            gm.FinishHearing();
+            var paper = new JudgmentView(root, gm);
+            paper.Open();
+
+            foreach (var name in new[] { "jd-sec-article", "jd-sec-sentence", "jd-question" })
+                Assert.IsTrue(root.Q(name).ClassListContains(TermTooltip.TermClass), name + " should explain its term on hover");
+            var tags = root.Q("jd-elements").Query(className: "jd-row__tag").ToList();
+            Assert.IsNotEmpty(tags);
+            Assert.IsTrue(tags.All(t => t.ClassListContains(TermTooltip.TermClass)));
+
+            if (lang == Language.KR)
+            {
+                Assert.AreEqual("적용할 조문", Loc.T("Article applied"));
+                Assert.AreEqual("형량", Loc.T("Sentence"));
+                Assert.AreEqual("처벌하지 않는 사정", Loc.T("Defences"));
+                Assert.AreEqual("무죄: 검사가 증명하지 못함", Loc.T("Not guilty: the charge is not proven"));
+                StringAssert.DoesNotContain("요건", ((Label)tags[0]).text);
+            }
             CollectionAssert.IsEmpty(missingKorean, "Korean text missing: " + string.Join(" | ", missingKorean));
         }
 

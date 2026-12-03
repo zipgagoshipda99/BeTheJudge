@@ -6,7 +6,7 @@ namespace BeTheJudge
 {
     public enum UpgradeType
     {
-        EvidenceAnalysis,      // +1 court time per day
+        EvidenceAnalysis,      // +1 court time per day (one more clerk hint)
         SentencingDiscretion,  // see defendant background, softer "a bit off" sentence
         ReputationRecovery     // bonus on right calls and each morning (see UpgradeEffects)
     }

@@ -46,7 +46,7 @@ namespace BeTheJudge.UI
 
         public void ScrollToTop() => root.scrollOffset = Vector2.zero;
 
-        public void Show(CaseSession session, int index, int courtTimeLeft)
+        public void Show(CaseSession session, int index)
         {
             bool valid = index >= 0 && index < session.Case.evidence.Count;
             root.EnableInClassList("hidden", !valid);
@@ -77,10 +77,8 @@ namespace BeTheJudge.UI
 
             bool examined = session.IsExamined(index);
             examine.EnableInClassList("hidden", examined);
-            examine.SetEnabled(session.CanExamine(index, courtTimeLeft));
-            examine.text = Loc.T(session.IsBlockedByRuling(index) ? "Allow it first to examine it"
-                : courtTimeLeft <= 0 ? "No court time left today"
-                : "Examine closely (1 court time)");
+            examine.SetEnabled(session.CanExamine(index));
+            examine.text = Loc.T(session.IsBlockedByRuling(index) ? "Allow it first to examine it" : "Examine closely");
 
             examinedBox.EnableInClassList("hidden", !examined);
             if (!examined) return;

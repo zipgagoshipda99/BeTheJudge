@@ -14,7 +14,7 @@ namespace BeTheJudge
         readonly List<ClueId> foundClues = new();               // in the order the judge found them
 
         readonly HashSet<string> collectedFacts = new();   // new format: facts picked up from documents
-        readonly HashSet<string> reviewedDocuments = new(); // court-screen documents already reviewed (court time spent)
+        readonly HashSet<string> reviewedDocuments = new(); // court-screen documents already put on the screen
 
         public CaseModel Case { get; }
 
@@ -22,6 +22,10 @@ namespace BeTheJudge
         public JudgmentDraft Draft { get; } = new();
 
         public CaseSession(CaseModel c) => Case = c;
+
+        /// <summary>How many of the clerk's hint steps the judge has asked for on this case (0-3).</summary>
+        public int HintsUsed { get; private set; }
+        public void UseHint() => HintsUsed++;
 
         // ---- New format: documents and facts ----
 
@@ -59,8 +63,7 @@ namespace BeTheJudge
         /// <summary>Illegal evidence must be allowed before it can be examined.</summary>
         public bool IsBlockedByRuling(int i) => Valid(i) && Case.evidence[i].collectedIllegally && IllegalRuling(i) != true;
 
-        public bool CanExamine(int i, int courtTimeLeft) =>
-            Valid(i) && !examined.Contains(i) && courtTimeLeft > 0 && !IsBlockedByRuling(i);
+        public bool CanExamine(int i) => Valid(i) && !examined.Contains(i) && !IsBlockedByRuling(i);
 
         public void MarkExamined(int i) => examined.Add(i);
 
@@ -71,7 +74,7 @@ namespace BeTheJudge
 
         // ---- Photo / video clues ----
 
-        /// <summary>The media viewer opens only after the judge has spent court time examining the item.</summary>
+        /// <summary>The media viewer opens only after the judge has examined the item.</summary>
         public bool CanOpenMedia(int i) => Valid(i) && Case.evidence[i].HasMedia && IsExamined(i);
 
         public bool IsClueFound(ClueId id) => foundClues.Contains(id);

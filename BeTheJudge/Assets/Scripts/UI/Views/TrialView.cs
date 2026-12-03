@@ -35,7 +35,7 @@ namespace BeTheJudge.UI
             ready.clicked += () => Game.GoToVerdict();
         }
 
-        /// <summary>Spends court time; photo / video evidence opens straight into the viewer.</summary>
+        /// <summary>Examines the evidence; photo / video evidence opens straight into the viewer.</summary>
         void ExamineSelected()
         {
             Game.Examine(selected);
@@ -74,7 +74,7 @@ namespace BeTheJudge.UI
             chargeExplained.text = c.ChargeExplained;
 
             BuildEvidenceCards(session);
-            sheet.Show(session, selected, Game.Day.CourtTimeLeft);
+            sheet.Show(session, selected);
 
             bool canJudge = session.AllIllegalEvidenceRuled;
             ready.SetEnabled(canJudge);

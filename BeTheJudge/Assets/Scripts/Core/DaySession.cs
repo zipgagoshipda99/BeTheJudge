@@ -56,22 +56,27 @@ namespace BeTheJudge
 
         public bool TryExamine(int evidenceIndex)
         {
-            if (Current == null || !Current.CanExamine(evidenceIndex, CourtTimeLeft)) return false;
+            if (Current == null || !Current.CanExamine(evidenceIndex)) return false;
             Current.MarkExamined(evidenceIndex);
-            CourtTimeLeft--;
             return true;
         }
 
-        /// <summary>First look at a photo / video / body chart on the court screen costs 1 court time.</summary>
+        /// <summary>Puts a photo / video / body chart on the court screen (free; its facts can be picked up after).</summary>
         public bool TryReviewDocument(string documentId)
         {
             if (Current == null) return false;
             var doc = Current.Case.FindDocument(documentId);
             if (doc == null || !doc.OnCourtScreen) return false;
-            if (Current.IsReviewed(documentId)) return true;
-            if (CourtTimeLeft <= 0) return false;
             Current.MarkReviewed(documentId);
-            CourtTimeLeft--;
+            return true;
+        }
+
+        /// <summary>Court time pays for the clerk's advice. Resets every morning.</summary>
+        public bool TrySpendCourtTime(int amount = 1)
+        {
+            if (amount <= 0) return true;
+            if (CourtTimeLeft < amount) return false;
+            CourtTimeLeft -= amount;
             return true;
         }
 

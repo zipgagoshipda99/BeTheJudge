@@ -144,7 +144,7 @@ namespace BeTheJudge
         /// <summary>True for the first new-format case the player has never been taught.</summary>
         public bool ShowTutorial => CurrentCase != null && CurrentCase.UsesJudgment && !TutorialProgress.IsDone;
 
-        /// <summary>Puts a photo / video / body chart on the court screen. First look costs 1 court time.</summary>
+        /// <summary>Puts a photo / video / body chart on the court screen (free).</summary>
         public bool ReviewDocument(string documentId)
         {
             bool wasReviewed = CurrentSession != null && CurrentSession.IsReviewed(documentId);
@@ -168,12 +168,33 @@ namespace BeTheJudge
 
         public DraftVerdict DraftVerdict => CurrentSession?.Draft.Evaluate(lawBook) ?? DraftVerdict.Incomplete;
 
+        // ---------- The law clerk's advice (paid with court time) ----------
+
+        /// <summary>The clerk's next hint step for the open case (1-3); above MaxSteps when all were used.</summary>
+        public int NextClerkStep => (CurrentSession?.HintsUsed ?? ClerkAdvisor.MaxSteps) + 1;
+
+        public bool CanAskClerk => CurrentSession != null && CurrentCase.UsesJudgment && NextClerkStep <= ClerkAdvisor.MaxSteps
+                                   && Day.CourtTimeLeft >= ClerkAdvisor.CourtTimeCost(NextClerkStep);
+
+        /// <summary>Takes the next hint step, paying its court time. The answer step's reputation cost is scored with the judgment.</summary>
+        public bool AskClerk()
+        {
+            if (!CanAskClerk) return false;
+            Day.TrySpendCourtTime(ClerkAdvisor.CourtTimeCost(NextClerkStep));
+            CurrentSession.UseHint();
+            StatsChanged?.Invoke();
+            return true;
+        }
+
+        /// <summary>The text of a hint step for the open case, in the current language.</summary>
+        public string ClerkHint(int step) => CurrentCase == null ? "" : ClerkAdvisor.Hint(CurrentCase, lawBook, step);
+
         /// <summary>The gavel came down on a finished judgment. Scored now, revealed at the Day Summary.</summary>
         public void DeliverJudgment()
         {
             if (CurrentSession == null || DraftVerdict == DraftVerdict.Incomplete) return;
             var draft = CurrentSession.Draft;
-            var result = JudgmentChecker.Evaluate(CurrentCase, draft, lawBook, Run);
+            var result = JudgmentChecker.Evaluate(CurrentCase, draft, lawBook, Run, CurrentSession.HintsUsed);
             var record = Day.Record(draft.ToDecision(lawBook).AsJudgeDecision, result);
             Chronicle.Record(Run.day, record);
             SetState(GameState.CaseSummary);

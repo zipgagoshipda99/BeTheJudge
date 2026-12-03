@@ -206,7 +206,7 @@ namespace BeTheJudge.Tests
         // ---------------- Facts and court screen ----------------
 
         [Test]
-        public void CourtScreenFacts_NeedReview_WhichCostsCourtTimeOnce()
+        public void CourtScreenFacts_NeedReview_WhichIsFree()
         {
             OpenCase("Day1_Case1");
             int time = gm.Day.CourtTimeLeft;
@@ -214,8 +214,7 @@ namespace BeTheJudge.Tests
             Assert.IsFalse(gm.CurrentSession.IsCollected("cam.logo"), "photo must be on the court screen first");
 
             Assert.IsTrue(gm.ReviewDocument("cam"));
-            Assert.IsTrue(gm.ReviewDocument("cam"));
-            Assert.AreEqual(time - 1, gm.Day.CourtTimeLeft, "second look is free");
+            Assert.AreEqual(time, gm.Day.CourtTimeLeft, "court time is only for asking the clerk");
 
             gm.ToggleFact("cam.logo");
             Assert.IsTrue(gm.CurrentSession.IsCollected("cam.logo"));

@@ -44,6 +44,17 @@ namespace BeTheJudge.UI
             pickerTitle = root.Q<Label>("jd-picker-title");
             pickerList = root.Q<ScrollView>("jd-picker-list");
 
+            // Plain labels on the paper; the real legal term and its meaning on hover.
+            root.Q("jd-sec-article").AddManipulator(TermTooltip.For("article"));
+            root.Q("jd-sec-defence").AddManipulator(TermTooltip.For("defences"));
+            root.Q("jd-sec-sentence").AddManipulator(TermTooltip.For("sentence"));
+            question.AddManipulator(TermTooltip.For("burden"));
+            guide.AddManipulator(TermTooltip.For("guide"));
+            article.AddManipulator(new TermTooltip(() => Draft is { IsReduced: true } ? Glossary.Get("lesser") : default, marked: false));
+            status.AddManipulator(new TermTooltip(() => game.DraftVerdict == DraftVerdict.NotGuiltyNoProof ? Glossary.Get("charge") : default, marked: false));
+            caseLine.AddManipulator(new TermTooltip(() => game.CurrentCase is { } c && !string.IsNullOrEmpty(c.ChargeExplained)
+                ? new Glossary.Entry(c.Charge, c.ChargeExplained) : default, marked: false));
+
             root.Q<Button>("judgment-close").clicked += Close;
             root.Q<Button>("jd-picker-cancel").clicked += ClosePicker;
         }
@@ -137,7 +148,7 @@ namespace BeTheJudge.UI
             {
                 var tier = (SentenceTier)i;
                 var b = new Button(() => game.EditDraft(d => d.SetSentence(d.Sentence == tier ? null : tier)))
-                    { text = $"{CaseModel.SentenceLabel(tier)}\n<size=16>{CaseModel.SentenceExplained(tier)}</size>" };
+                    { text = $"{CaseModel.SentenceLabel(tier)}\n<size=18>{CaseModel.SentenceExplained(tier)}</size>" };
                 b.AddToClassList("jd-sentence");
                 b.EnableInClassList("jd-sentence--on", draft.Sentence == tier);
                 sentences.Add(b);
@@ -207,8 +218,13 @@ namespace BeTheJudge.UI
             var row = new VisualElement();
             row.AddToClassList("jd-row");
 
-            var label = new Label($"<b>{CitationLabels.ElementTag(Book, draft, e.id)}</b>\n{e.Text}");
+            var label = new VisualElement();
             label.AddToClassList("jd-row__element");
+            var tag = new Label($"<b>{CitationLabels.ElementTag(Book, draft, e.id)}</b>");
+            tag.AddToClassList("jd-row__tag");
+            tag.AddManipulator(TermTooltip.For("element"));
+            label.Add(tag);
+            label.Add(new Label(e.Text));
             row.Add(label);
 
             string factId = draft.CitedFact(e.id);
@@ -233,7 +249,7 @@ namespace BeTheJudge.UI
         {
             // The grounds line appears once the answer is chosen ("proven" always shows it, since it needs one).
             string grounds = fact.HasValue
-                ? $"\"{fact.Value.Text}\"\n<size=80%>{CitationLabels.SourceLine(fact.Value)}</size>"
+                ? $"\"{fact.Value.Text}\"\n{CitationLabels.SourceLine(fact.Value)}"
                 : $"{groundsLabel}: —";
             bool showGrounds = chosen || kind == "jd-answer--proven";
             var card = new Label(showGrounds ? $"<b>{answer}</b>\n{grounds}" : $"<b>{answer}</b>");

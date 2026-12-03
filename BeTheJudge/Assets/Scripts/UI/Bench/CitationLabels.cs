@@ -29,7 +29,7 @@ namespace BeTheJudge.UI
 
         /// <summary>"Ellen Park's statement · Prosecution" in a muted, smaller line under the fact.</summary>
         public static string SourceLine(Fact f) =>
-            $"<size=80%><color=#7A4B1E>— {f.Source} · {EvidenceModel.SideLabel(f.Document.submittedBy)}</color></size>";
+            $"<size=85%><color=#6A3E14>— {f.Source} · {EvidenceModel.SideLabel(f.Document.submittedBy)}</color></size>";
 
         public static IEnumerable<IGrouping<CaseDocument, Fact>> ByDocument(IEnumerable<Fact> facts) =>
             facts.GroupBy(f => f.Document);

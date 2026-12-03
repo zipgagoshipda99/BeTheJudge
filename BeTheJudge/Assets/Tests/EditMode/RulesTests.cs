@@ -100,24 +100,27 @@ namespace BeTheJudge.Tests
         public void CaseSession_IllegalEvidenceMustBeAllowedBeforeExamining()
         {
             var s = new CaseSession(TestUtil.MakeCase(true, illegalEvidence: true));
-            Assert.IsFalse(s.CanExamine(1, courtTimeLeft: 4));
+            Assert.IsFalse(s.CanExamine(1));
             Assert.IsFalse(s.AllIllegalEvidenceRuled);
 
             s.RuleIllegalEvidence(1, admit: true);
-            Assert.IsTrue(s.CanExamine(1, 4));
+            Assert.IsTrue(s.CanExamine(1));
             Assert.IsTrue(s.AllIllegalEvidenceRuled);
             Assert.IsTrue(s.AnyIllegalAdmitted);
-            Assert.IsFalse(s.CanExamine(0, courtTimeLeft: 0), "no court time left");
         }
 
         [Test]
-        public void DaySession_ExamineSpendsCourtTimeOnce()
+        public void DaySession_ExamineIsFree_CourtTimeIsOnlyForTheClerk()
         {
-            var day = new DaySession(1, new[] { TestUtil.MakeCase(false) }, courtTime: 2, reputationAtStart: 50);
+            var day = new DaySession(1, new[] { TestUtil.MakeCase(false) }, courtTime: 1, reputationAtStart: 50);
             day.StartNextCase();
             Assert.IsTrue(day.TryExamine(0));
             Assert.IsFalse(day.TryExamine(0), "already examined");
-            Assert.AreEqual(1, day.CourtTimeLeft);
+            Assert.AreEqual(1, day.CourtTimeLeft, "examining evidence costs nothing");
+
+            Assert.IsTrue(day.TrySpendCourtTime());
+            Assert.AreEqual(0, day.CourtTimeLeft);
+            Assert.IsFalse(day.TrySpendCourtTime(), "nothing left to spend");
         }
     }
 }
