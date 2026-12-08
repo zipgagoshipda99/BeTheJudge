@@ -233,6 +233,12 @@ MonoBehaviour:
     - id: "seize.where"
       text: "Found in the defendant's bedroom closet."
       textKr: "\ud53c\uace0\uc778\uc758 \uce68\uc2e4 \uc637\uc7a5\uc5d0\uc11c \ubc1c\uacac."
+    - id: "seize.officer"
+      text: "Seized by Officer J. Hart on Sunday at 10:20."
+      textKr: "\uc77c\uc694\uc77c 10\uc2dc 20\ubd84, J. \ud558\ud2b8 \uacbd\ucc30\uad00\uc774 \uc555\uc218."
+    - id: "seize.tag"
+      text: "Bagged and labelled as exhibit P-1."
+      textKr: "\ubd09\ud22c\uc5d0 \ub2f4\uc544 \uc99d\uac70\ubb3c P-1\ub85c \ud45c\uc2dc\ud568."
     media:
       frames: []
   - id: "shift"
@@ -249,6 +255,12 @@ MonoBehaviour:
     - id: "shift.sign"
       text: "Signed: D. Costa, manager."
       textKr: "\uc11c\uba85: \ub9e4\ub2c8\uc800 D. \ucf54\uc2a4\ud0c0."
+    - id: "shift.store"
+      text: "Luigi's Pizza, 22 Market Street."
+      textKr: "\ub8e8\uc774\uc9c0 \ud53c\uc790, \ub9c8\ucf13\uac00 22\ubc88\uc9c0."
+    - id: "shift.rate"
+      text: "Pay rate: $14 per hour, paid every two weeks."
+      textKr: "\uc2dc\uae09 14\ub2ec\ub7ec, 2\uc8fc\ub9c8\ub2e4 \uc9c0\uae09."
     media:
       frames: []
   chargeStatuteId: "c12"

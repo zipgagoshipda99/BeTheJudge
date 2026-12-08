@@ -43,6 +43,23 @@ namespace BeTheJudge
             charge?.elements.FirstOrDefault(e => proven == null || !proven.elements.Exists(x => x.concept == e.concept));
 
         /// <summary>The judgment uses a fact from an illegally collected document as proof (Art. 31).</summary>
+        /// <summary>Every fact that could prove this condition came from an illegally collected document (Art. 31).</summary>
+        public static bool RestsOnIllegalEvidence(CaseModel c, string elementId)
+        {
+            var proof = c.proofs.Find(p => p.elementId == elementId);
+            if (proof == null || proof.factIds.Count == 0) return false;
+            return proof.factIds.All(id => c.FindFact(id) is { } f && f.Document.collectedIllegally);
+        }
+
+        /// <summary>The condition the judge pinpointed as unproven, if it is one that really fails:
+        /// the case's missing condition, or (when guilt needs illegal evidence) any condition only illegal evidence proves.</summary>
+        public static string PinpointedElement(CaseModel c, JudgmentDraft draft)
+        {
+            if (!string.IsNullOrEmpty(c.unprovenElementId) && draft.IsUnproven(c.unprovenElementId)) return c.unprovenElementId;
+            if (!c.guiltNeedsIllegalEvidence) return null;
+            return draft.UnprovenElements.FirstOrDefault(id => RestsOnIllegalEvidence(c, id));
+        }
+
         public static bool UsesIllegalEvidence(CaseModel c, JudgmentDraft draft) =>
             draft.ProofFacts.Any(id => c.FindFact(id) is { } f && f.Document.collectedIllegally);
 

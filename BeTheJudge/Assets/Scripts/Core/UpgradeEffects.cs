@@ -16,11 +16,11 @@ namespace BeTheJudge
 
         // ---- Sentencing discretion ----
         public static bool ShowsBackground(SaveData run) => run.sentencingLevel > 0;
-        public static int OffByOneSentenceScore(SaveData run) => run.sentencingLevel > 0 ? 3 : 0;
+        public static int OffByOneSentenceScore(SaveData run) => run.sentencingLevel > 0 ? 1 : 0;
 
         // ---- Reputation recovery ----
-        public static int RightVerdictBonus(SaveData run) => 3 * run.recoveryLevel;
-        public static int MorningBonus(SaveData run) => 3 * run.recoveryLevel;
+        public static int RightVerdictBonus(SaveData run) => 1 * run.recoveryLevel;
+        public static int MorningBonus(SaveData run) => 2 * run.recoveryLevel;
 
         public static string Title(UpgradeType t) => Loc.T(t switch
         {
@@ -32,9 +32,9 @@ namespace BeTheJudge
 
         public static string Description(UpgradeType t) => Loc.T(t switch
         {
-            UpgradeType.EvidenceAnalysis => "+1 court time every day.\nYou can ask the clerk once more.",
-            UpgradeType.SentencingDiscretion => "See each defendant's background when sentencing.\nA sentence that is only a bit off now gives +3.",
-            UpgradeType.ReputationRecovery => "+3 reputation on every right verdict.\n+3 reputation every morning.",
+            UpgradeType.EvidenceAnalysis => "+1 court time every day.\nOne more paid hint or check from the clerk.",
+            UpgradeType.SentencingDiscretion => "See each defendant's background when sentencing.\nA sentence that is only a bit off now gives +1.",
+            UpgradeType.ReputationRecovery => "+1 reputation on every right verdict.\n+2 reputation every morning.",
             _ => ""
         });
     }

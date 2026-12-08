@@ -17,6 +17,7 @@ namespace BeTheJudge.UI
         readonly ScrollView pickerList;
 
         string pickingElementId;
+        CaseModel openedFor;   // the case the paper was last opened for: a new case starts at the top
         bool pickingCounter;   // picking a contradicting fact under "not proven"
         SentencingFactor? pickingFactor;   // picking the fact that shows a sentencing factor
 
@@ -73,6 +74,11 @@ namespace BeTheJudge.UI
             if (Draft == null) return;
             overlay.RemoveFromClassList("hidden");
             overlay.BringToFront();
+            if (openedFor != game.CurrentCase)
+            {
+                openedFor = game.CurrentCase;
+                overlay.Q<ScrollView>("judgment-paper").scrollOffset = UnityEngine.Vector2.zero;
+            }
             ClosePicker();
         }
 

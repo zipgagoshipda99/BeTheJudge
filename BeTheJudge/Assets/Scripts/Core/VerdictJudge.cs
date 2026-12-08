@@ -8,12 +8,12 @@ namespace BeTheJudge
     /// </summary>
     public static class VerdictJudge
     {
-        const int SentenceBonus = 5;
+        const int SentenceBonus = 2;
         const int OffByTwoSentence = -5;
-        const int LawfulReleaseScore = 5;
+        const int LawfulReleaseScore = 4;
         static readonly int[] WrongfulConvictionPenalty = { 20, 27, 35 }; // by sentence: fine / probation / prison
 
-        static int CorrectVerdictScore(int severity) => 8 + (severity - 1) * 3;           // 8 / 11 / 14
+        static int CorrectVerdictScore(int severity) => 3 + (severity - 1);               // 3 / 4 / 5 (penalties stay large: trust is slow to earn, quick to lose)
         static int WrongfulAcquittalPenalty(int severity) => 20 + (severity - 1) * 7;      // 20 / 27 / 34
 
         /// <param name="illegalEvidenceAdmitted">True if the judge let the court use any illegally collected evidence.</param>

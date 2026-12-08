@@ -77,6 +77,7 @@
             <ui:VisualElement name="hearing-screen" class="screen"/>
             <ui:VisualElement name="docket-screen" class="screen screen--full">
                 <ui:Label name="docket-title" text="Docket - Day 1" class="h1"/>
+                <ui:ScrollView mode="Vertical" horizontal-scroller-visibility="Hidden" name="docket-scroll" class="docket-scroll">
                 <ui:VisualElement class="docket-row">
                     <ui:VisualElement name="paper-box" class="paper">
                         <ui:Label text="THE MORNING PAPER" class="paper__masthead t"/>
@@ -97,7 +98,7 @@
                         <ui:VisualElement name="docket-list" class="docket-list"/>
                     </ui:VisualElement>
                 </ui:VisualElement>
-                <ui:VisualElement class="grow"/>
+                </ui:ScrollView>
                 <ui:VisualElement class="row row--end">
                     <ui:Button name="docket-next" text="Next case" class="btn btn--primary t"/>
                 </ui:VisualElement>

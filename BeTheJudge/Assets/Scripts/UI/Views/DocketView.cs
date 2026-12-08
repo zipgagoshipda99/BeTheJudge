@@ -25,7 +25,11 @@ namespace BeTheJudge.UI
             Q<Button>("docket-next").clicked += () => Game.OpenNextCase();
         }
 
-        public override void OnShow() => Refresh();
+        public override void OnShow()
+        {
+            Q<ScrollView>("docket-scroll").scrollOffset = UnityEngine.Vector2.zero;   // each morning starts at the top
+            Refresh();
+        }
 
         public override void Refresh()
         {

@@ -69,7 +69,7 @@ MonoBehaviour:
   - id: "c14"
     number: "Art. 14"
     kind: 0
-    unlockDay: 3
+    unlockDay: 4
     lesserIncludedIds: []
     title: "Embezzlement"
     titleKr: "\ud6a1\ub839"
@@ -236,7 +236,7 @@ MonoBehaviour:
   - id: "d6"
     number: "Art. 6"
     kind: 1
-    unlockDay: 2
+    unlockDay: 4
     lesserIncludedIds: []
     title: "Necessity"
     titleKr: "\uae34\uae09\ud53c\ub09c"

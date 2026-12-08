@@ -57,6 +57,9 @@ MonoBehaviour:
     - id: "ind.fact"
       text: "At about 14:03, the defendant left Greenway Market with baby formula and bread worth $38 without paying."
       textKr: "\ud53c\uace0\uc778\uc740 14\uc2dc 03\ubd84\uacbd 38\ub2ec\ub7ec\uc5b4\uce58 \ubd84\uc720\uc640 \ube75\uc744 \uacc4\uc0b0\ud558\uc9c0 \uc54a\uace0 \uadf8\ub9b0\uc6e8\uc774 \ub9c8\ud2b8 \ubc16\uc73c\ub85c \uac00\uc9c0\uace0 \ub098\uac14\ub2e4."
+    - id: "ind.case"
+      text: "Case No. 24-0211, filed with the City Criminal Court."
+      textKr: "\uc0ac\uac74\ubc88\ud638 24-0211, \uc2dc \ud615\uc0ac\ubc95\uc6d0\uc5d0 \uc811\uc218."
     media:
       frames: []
   - id: "guard"
@@ -95,6 +98,12 @@ MonoBehaviour:
     - id: "store.nosale"
       text: "Register log, 14:00 to 14:10: no sale of baby formula or bread."
       textKr: "\uacc4\uc0b0\ub300 \uae30\ub85d, 14:00~14:10: \ubd84\uc720\ub098 \ube75\uc744 \ud310 \uae30\ub85d \uc5c6\uc74c."
+    - id: "store.filed"
+      text: "Report filed by assistant manager K. Shah."
+      textKr: "\ubd80\uc810\uc7a5 K. \uc0e4\uac00 \uc791\uc131\ud55c \ubcf4\uace0\uc11c."
+    - id: "store.copy"
+      text: "A copy was sent to the police the same day."
+      textKr: "\uac19\uc740 \ub0a0 \uc0ac\ubcf8\uc744 \uacbd\ucc30\uc5d0 \ubcf4\ub0c4."
     media:
       frames: []
   - id: "cam"
@@ -213,6 +222,12 @@ MonoBehaviour:
     - id: "maria.forgot"
       text: "I just forgot to pay. I never meant to steal anything."
       textKr: "\uadf8\ub0e5 \uacc4\uc0b0\ud558\ub294 \uac78 \uae5c\ube61\ud588\uc5b4\uc694. \ubb58 \ud6d4\uce60 \uc0dd\uac01\uc740 \uc804\ud600 \uc5c6\uc5c8\uc5b4\uc694."
+    - id: "maria.taken"
+      text: "Statement taken at the police station by Officer L. Grant."
+      textKr: "\uacbd\ucc30\uc11c\uc5d0\uc11c L. \uadf8\ub79c\ud2b8 \uacbd\ucc30\uad00\uc774 \ubc1b\uc740 \uc9c4\uc220."
+    - id: "maria.age"
+      text: "I am 27 and I live on Birch Lane with my daughter."
+      textKr: "\uc800\ub294 27\uc0b4\uc774\uace0 \ub538\uacfc \ud568\uaed8 \ubc84\uce58 \ub808\uc778\uc5d0 \uc0bd\ub2c8\ub2e4."
     media:
       frames: []
   - id: "sister"
@@ -229,6 +244,12 @@ MonoBehaviour:
     - id: "sister.money"
       text: "That morning Maria told me she had no money left for groceries."
       textKr: "\uadf8\ub0a0 \uc544\uce68 \ub9c8\ub9ac\uc544\uac00 \uc7a5 \ubcfc \ub3c8\uc774 \ud558\ub098\ub3c4 \uc548 \ub0a8\uc558\ub2e4\uace0 \ud588\uc5b4\uc694."
+    - id: "sister.taken"
+      text: "Statement given at the police station the next morning."
+      textKr: "\ub2e4\uc74c \ub0a0 \uc544\uce68 \uacbd\ucc30\uc11c\uc5d0\uc11c \ud55c \uc9c4\uc220."
+    - id: "sister.nurse"
+      text: "I am Maria's younger sister. I work as a nurse."
+      textKr: "\uc800\ub294 \ub9c8\ub9ac\uc544\uc758 \uc5ec\ub3d9\uc0dd\uc774\uace0 \uac04\ud638\uc0ac\ub85c \uc77c\ud569\ub2c8\ub2e4."
     media:
       frames: []
   - id: "job"
@@ -242,6 +263,12 @@ MonoBehaviour:
     - id: "job.laidoff"
       text: "Maria Lopez was laid off two months ago when the plant cut staff. She was a reliable worker."
       textKr: "\ub9c8\ub9ac\uc544 \ub85c\ud398\uc988\ub294 \ub450 \ub2ec \uc804 \uacf5\uc7a5 \uc778\uc6d0 \uac10\ucd95\uc73c\ub85c \ud574\uace0\ub418\uc5c8\ub2e4. \uc131\uc2e4\ud55c \uc9c1\uc6d0\uc774\uc5c8\ub2e4."
+    - id: "job.dates"
+      text: "She worked on the packing line for four years."
+      textKr: "\uadf8\ub140\ub294 4\ub144 \ub3d9\uc548 \ud3ec\uc7a5 \ub77c\uc778\uc5d0\uc11c \uc77c\ud588\uc2b5\ub2c8\ub2e4."
+    - id: "job.sign"
+      text: "Signed: R. Patel, HR officer."
+      textKr: "\uc11c\uba85: \uc778\uc0ac \ub2f4\ub2f9\uc790 R. \ud30c\ud154."
     media:
       frames: []
   - id: "record"
@@ -255,6 +282,12 @@ MonoBehaviour:
     - id: "rec.none"
       text: "No previous convictions or arrests."
       textKr: "\uc774\uc804 \uc804\uacfc\ub098 \uccb4\ud3ec \uae30\ub85d \uc5c6\uc74c."
+    - id: "rec.date"
+      text: "Search run on the day of the arrest."
+      textKr: "\uccb4\ud3ec \ub2f9\uc77c \uc870\ud68c\ud568."
+    - id: "rec.clerk"
+      text: "Checked by records clerk T. Wells."
+      textKr: "\uae30\ub85d \ub2f4\ub2f9 T. \uc6f0\uc2a4\uac00 \ud655\uc778\ud568."
     media:
       frames: []
   chargeStatuteId: "c12"

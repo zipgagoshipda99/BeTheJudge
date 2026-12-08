@@ -181,6 +181,9 @@ MonoBehaviour:
     - id: "ind.fact"
       text: "At about 23:41, in the parking lot of the Red Lantern bar, the defendant punched Paul Grant in the face and broke his nose."
       textKr: "\ud53c\uace0\uc778\uc740 23\uc2dc 41\ubd84\uacbd \ub808\ub4dc \ub79c\ud134 \uc220\uc9d1 \uc8fc\ucc28\uc7a5\uc5d0\uc11c \ud3f4 \uadf8\ub79c\ud2b8\uc758 \uc5bc\uad74\uc744 \uc8fc\uba39\uc73c\ub85c \ub54c\ub824 \ucf54\ubf08\ub97c \ubd80\ub7ec\ub728\ub838\ub2e4."
+    - id: "ind.case"
+      text: "Case No. 24-0305, filed by the City Prosecutor's Office."
+      textKr: "\uc0ac\uac74\ubc88\ud638 24-0305, \uc2dc \uac80\ucc30\uccad \uc81c\ucd9c."
     media:
       frames: []
   - id: "paul"
@@ -235,6 +238,12 @@ MonoBehaviour:
     - id: "mark.car"
       text: "I was sitting in my car at the time, about 30 meters away."
       textKr: "\uadf8\ub54c \uc800\ub294 30\ubbf8\ud130\ucbe4 \ub5a8\uc5b4\uc9c4 \uc81c \ucc28 \uc548\uc5d0 \uc549\uc544 \uc788\uc5c8\uc2b5\ub2c8\ub2e4."
+    - id: "mark.taken"
+      text: "Statement taken two days after the fight."
+      textKr: "\uc2f8\uc6c0 \uc774\ud2c0 \ub4a4\uc5d0 \ubc1b\uc740 \uc9c4\uc220."
+    - id: "mark.school"
+      text: "I have known Derek since high school."
+      textKr: "\uc800\ub294 \uace0\ub4f1\ud559\uad50 \ub54c\ubd80\ud130 \ub370\ub9ad\uc744 \uc54c\uc558\uc2b5\ub2c8\ub2e4."
     media:
       frames: []
   - id: "record"
@@ -248,6 +257,12 @@ MonoBehaviour:
     - id: "rec.none"
       text: "No previous convictions or arrests."
       textKr: "\uc774\uc804 \uc804\uacfc\ub098 \uccb4\ud3ec \uae30\ub85d \uc5c6\uc74c."
+    - id: "rec.date"
+      text: "Search run on the day after the arrest."
+      textKr: "\uccb4\ud3ec \ub2e4\uc74c \ub0a0 \uc870\ud68c\ud568."
+    - id: "rec.clerk"
+      text: "Checked by records clerk M. Ortiz."
+      textKr: "\uae30\ub85d \ub2f4\ub2f9 M. \uc624\ub974\ud2f0\uc2a4\uac00 \ud655\uc778\ud568."
     media:
       frames: []
   - id: "med"

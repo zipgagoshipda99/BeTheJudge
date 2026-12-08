@@ -39,7 +39,7 @@ namespace BeTheJudge
         public string headerKr;
         public List<DocLine> lines = new();
         public MediaClip media = new();
-        [Tooltip("Collected in breach of the law (Art. 31): its facts can't be used to prove guilt.")]
+        [Tooltip("Collected in breach of the law (Art. 31): its facts can't be used to prove guilt. Not labelled on the paper: illegalNote states how it was obtained, as a plain fact.")]
         public bool collectedIllegally;
         [TextArea(1, 3)] public string illegalNote;
         [TextArea(1, 3)] public string illegalNoteKr;

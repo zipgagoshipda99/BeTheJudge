@@ -56,6 +56,9 @@ MonoBehaviour:
     - id: "ind.fact"
       text: "At about 02:10, the defendant threatened the clerk with a knife and took $340 from the register."
       textKr: "\ud53c\uace0\uc778\uc740 02\uc2dc 10\ubd84\uacbd \uc810\uc6d0\uc744 \uce7c\ub85c \uc704\ud611\ud558\uace0 \uacc4\uc0b0\ub300\uc5d0\uc11c 340\ub2ec\ub7ec\ub97c \ube7c\uc557\uc558\ub2e4."
+    - id: "ind.case"
+      text: "Case No. 24-0230, filed with the City Criminal Court."
+      textKr: "\uc0ac\uac74\ubc88\ud638 24-0230, \uc2dc \ud615\uc0ac\ubc95\uc6d0\uc5d0 \uc811\uc218."
     media:
       frames: []
   - id: "clerk"
@@ -91,6 +94,12 @@ MonoBehaviour:
     - id: "call.hurt"
       text: "No, nobody's hurt. He didn't say anything."
       textKr: "\uc544\ub2c8\uc694, \ub2e4\uce5c \uc0ac\ub78c\uc740 \uc5c6\uc5b4\uc694. \uadf8 \uc0ac\ub78c\uc740 \uc544\ubb34 \ub9d0\ub3c4 \uc548 \ud588\uc5b4\uc694."
+    - id: "call.length"
+      text: "Call length: 1 minute 40 seconds."
+      textKr: "\ud1b5\ud654 \uc2dc\uac04: 1\ubd84 40\ucd08."
+    - id: "call.unit"
+      text: "The operator sent a patrol car at 02:13."
+      textKr: "\uc0c1\ud669\uc2e4\uc740 2\uc2dc 13\ubd84\uc5d0 \uc21c\ucc30\ucc28\ub97c \ubcf4\ub0c8\ub2e4."
     media:
       frames: []
   - id: "seize"
@@ -107,6 +116,12 @@ MonoBehaviour:
     - id: "seize.noknife"
       text: "No knife or other weapon was found on the defendant or along his route."
       textKr: "\ud53c\uace0\uc778\uc758 \ubab8\uc774\ub098 \ub3c4\uc8fc \uacbd\ub85c\uc5d0\uc11c \uce7c\uc774\ub098 \ub2e4\ub978 \ud749\uae30\ub294 \ubc1c\uacac\ub418\uc9c0 \uc54a\uc74c."
+    - id: "seize.officer"
+      text: "Searched by Officer P. Lane at the station."
+      textKr: "\uacbd\ucc30\uc11c\uc5d0\uc11c P. \ub808\uc778 \uacbd\ucc30\uad00\uc774 \uc218\uc0c9\ud568."
+    - id: "seize.other"
+      text: "Also found: house keys and a bus pass."
+      textKr: "\uadf8 \ubc16\uc5d0 \ubc1c\uacac\ub41c \uac83: \uc9d1 \uc5f4\uc1e0\uc640 \ubc84\uc2a4 \uce74\ub4dc."
     media:
       frames: []
   - id: "prints"
@@ -120,6 +135,12 @@ MonoBehaviour:
     - id: "prints.register"
       text: "The defendant's fingerprints were found on the register drawer."
       textKr: "\uacc4\uc0b0\ub300 \uc11c\ub78d\uc5d0\uc11c \ud53c\uace0\uc778\uc758 \uc9c0\ubb38\uc774 \ubc1c\uacac\ub418\uc5c8\ub2e4."
+    - id: "prints.lifted"
+      text: "Prints lifted at 03:05 by technician R. Diaz."
+      textKr: "3\uc2dc 5\ubd84, \uac10\uc2dd \uc694\uc6d0 R. \ub514\uc544\uc2a4\uac00 \uc9c0\ubb38\uc744 \ucc44\ucde8\ud568."
+    - id: "prints.compare"
+      text: "Compared with the prints taken at booking."
+      textKr: "\uc785\uac74 \ub54c \ucc44\ucde8\ud55c \uc9c0\ubb38\uacfc \ub300\uc870\ud568."
     media:
       frames: []
   - id: "record"
@@ -133,6 +154,12 @@ MonoBehaviour:
     - id: "rec.none"
       text: "No previous convictions or arrests."
       textKr: "\uc774\uc804 \uc804\uacfc\ub098 \uccb4\ud3ec \uae30\ub85d \uc5c6\uc74c."
+    - id: "rec.date"
+      text: "Search run on the morning after the arrest."
+      textKr: "\uccb4\ud3ec \ub2e4\uc74c \ub0a0 \uc544\uce68\uc5d0 \uc870\ud68c\ud568."
+    - id: "rec.clerk"
+      text: "Checked by records clerk T. Wells."
+      textKr: "\uae30\ub85d \ub2f4\ub2f9 T. \uc6f0\uc2a4\uac00 \ud655\uc778\ud568."
     media:
       frames: []
   - id: "cctv"
@@ -214,6 +241,12 @@ MonoBehaviour:
     - id: "ryan.noknife"
       text: "I never had a knife. I never said a word to her."
       textKr: "\uc800\ub294 \uce7c\uc744 \uac00\uc9c4 \uc801\uc774 \uc5c6\uc2b5\ub2c8\ub2e4. \uadf8\ubd84\uc5d0\uac8c \ud55c\ub9c8\ub514\ub3c4 \ud558\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4."
+    - id: "ryan.taken"
+      text: "Statement taken at the station at 04:00."
+      textKr: "\uc0c8\ubcbd 4\uc2dc\uc5d0 \uacbd\ucc30\uc11c\uc5d0\uc11c \ubc1b\uc740 \uc9c4\uc220."
+    - id: "ryan.work"
+      text: "I work nights at a warehouse on Dock Road."
+      textKr: "\uc800\ub294 \ub3c5 \ub85c\ub4dc\uc5d0 \uc788\ub294 \ucc3d\uace0\uc5d0\uc11c \uc57c\uac04 \uadfc\ubb34\ub97c \ud569\ub2c8\ub2e4."
     media:
       frames: []
   chargeStatuteId: "c13"

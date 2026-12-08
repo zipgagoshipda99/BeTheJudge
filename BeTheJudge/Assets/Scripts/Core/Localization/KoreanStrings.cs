@@ -54,7 +54,6 @@ namespace BeTheJudge
             ["Thrown out"] = "배제됨",
             ["ILLEGAL? decide"] = "불법? 결정 필요",
             ["Examined"] = "검토함",
-            ["Collected illegally"] = "불법으로 수집됨",
             ["Allow it"] = "증거로 쓰기",
             ["Throw it out"] = "증거에서 빼기",
             ["You allowed it. The court can use it."] = "증거로 쓰기로 했습니다. 법정에서 이 증거를 쓸 수 있습니다.",
@@ -110,6 +109,7 @@ namespace BeTheJudge
             ["Sentence far too light"] = "형량이 너무 가벼움",
             ["Verdict relies on illegally collected evidence"] = "불법으로 수집된 증거에 기댄 판결",
             ["Good press (upgrade)"] = "좋은 언론 보도 (업그레이드)",
+            ["Collected illegally"] = "불법으로 수집됨",   // old trial screen's evidence sheet
             ["Defense lawyer: \"That evidence was collected illegally. We will appeal.\""] = "변호인: \"그 증거는 불법으로 수집됐습니다. 항소하겠습니다.\"",
             ["Appeal filed: {0}'s conviction used illegal evidence"] = "항소 제기: {0}의 유죄 판결에 불법 증거가 쓰여",
             ["Reputation 0 - you're fired"] = "평판 0 - 해고되었습니다",
@@ -123,7 +123,7 @@ namespace BeTheJudge
             ["Evidence analysis up"] = "증거 분석력 강화",
             ["Sentencing discretion up"] = "양형 재량 강화",
             ["Reputation recovery up"] = "평판 회복력 강화",
-            ["+1 court time every day.\nYou can ask the clerk once more."] = "매일 법정 시간 +1.\n재판연구원에게 한 번 더 물을 수 있습니다.",
+            ["+1 court time every day.\nOne more paid hint or check from the clerk."] = "매일 법정 시간 +1.\n재판연구원의 유료 힌트나 검토를 한 번 더 받을 수 있습니다.",
 
             // ---- End ----
             ["You're fired"] = "해고되었습니다",
@@ -137,8 +137,8 @@ namespace BeTheJudge
             ["Day {0}  {1}: {2}  ->  {3}"] = "{0}일차  {1}: {2}  ->  {3}",
             ["Play again"] = "다시 하기",
             // ---- Upgrade descriptions (current numbers) ----
-            ["See each defendant's background when sentencing.\nA sentence that is only a bit off now gives +3."] = "형량을 정할 때 피고인의 배경을 볼 수 있습니다.\n형량이 조금만 틀리면 이제 +3을 받습니다.",
-            ["+3 reputation on every right verdict.\n+3 reputation every morning."] = "올바른 판결마다 평판 +3.\n매일 아침 평판 +3.",
+            ["See each defendant's background when sentencing.\nA sentence that is only a bit off now gives +1."] = "형량을 정할 때 피고인의 배경을 볼 수 있습니다.\n형량이 조금만 틀리면 이제 +1을 받습니다.",
+            ["+1 reputation on every right verdict.\n+2 reputation every morning."] = "올바른 판결마다 평판 +1.\n매일 아침 평판 +2.",
             ["Background: {0}"] = "피고인 배경: {0}",
 
             // ---- Case summary ----

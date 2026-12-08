@@ -374,7 +374,7 @@ namespace BeTheJudge.Tests
             d.SetSentence(SentenceTier.Fine);
             var r = JudgmentChecker.Evaluate(c, d, book, new SaveData());
             Assert.AreEqual(VerdictOutcome.Correct, r.outcome);
-            Assert.IsTrue(r.breakdown.Any(l => l.EnglishKey == "Corrected the charge" && l.Points == 5));
+            Assert.IsTrue(r.breakdown.Any(l => l.EnglishKey == "Corrected the charge" && l.Points == 2));
         }
 
         // ---------------- Checker ----------------
@@ -386,6 +386,21 @@ namespace BeTheJudge.Tests
             BenchPlayer.Judge(gm, perfect: true);
             var result = gm.LastRecord.Result;
             Assert.AreEqual(VerdictOutcome.Correct, result.outcome);
+            Assert.IsTrue(result.breakdown.Any(l => l.EnglishKey == "Pinpointed what could not be proven"));
+            Assert.IsTrue(result.breakdown.Any(l => l.EnglishKey == "Cited the evidence that contradicts the charge"));
+        }
+
+        [TestCase("c40.drugs")]
+        [TestCase("c40.had")]
+        [TestCase("c40.sell")]
+        public void Kevin_AnyConditionResting_OnTheIllegalSearch_CountsAsPinpointed(string element)
+        {
+            var c = OpenCase("Day2_Case2");
+            Assert.IsTrue(AnswerKey.RestsOnIllegalEvidence(c, element), "every condition is proven only by the search");
+            gm.EditDraft(d => { d.AnswerUnproven(element); d.Cite(element, "stop.nowarrant"); });
+            gm.DeliverJudgment();
+            var result = gm.LastRecord.Result;
+            Assert.AreEqual(VerdictOutcome.LawfulRelease, result.outcome);
             Assert.IsTrue(result.breakdown.Any(l => l.EnglishKey == "Pinpointed what could not be proven"));
             Assert.IsTrue(result.breakdown.Any(l => l.EnglishKey == "Cited the evidence that contradicts the charge"));
         }

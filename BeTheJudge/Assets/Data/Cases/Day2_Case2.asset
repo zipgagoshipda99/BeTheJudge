@@ -57,6 +57,9 @@ MonoBehaviour:
     - id: "ind.fact"
       text: "On the night of the stop, the defendant kept 300 stolen pills in his car in order to sell them."
       textKr: "\ud53c\uace0\uc778\uc740 \ub2e8\uc18d \ub2f9\uc77c \ubc24 \ud314 \ubaa9\uc801\uc73c\ub85c \ub3c4\ub09c\ub2f9\ud55c \uc54c\uc57d 300\uac1c\ub97c \ucc28 \uc548\uc5d0 \ubcf4\uad00\ud558\uc600\ub2e4."
+    - id: "ind.case"
+      text: "Case No. 24-0312, filed by the City Prosecutor's Office."
+      textKr: "\uc0ac\uac74\ubc88\ud638 24-0312, \uc2dc \uac80\ucc30\uccad \uc81c\ucd9c."
     media:
       frames: []
   - id: "stop"
@@ -144,6 +147,12 @@ MonoBehaviour:
     - id: "fix.date"
       text: "New left tail light fitted. Dated two days before the stop."
       textKr: "\uc67c\ucabd \ud6c4\ubbf8\ub4f1 \uc0c8\ub85c \uad50\uccb4. \ub2e8\uc18d \uc774\ud2c0 \uc804 \ub0a0\uc9dc."
+    - id: "fix.part"
+      text: "Part: rear lamp unit. $38 with labour."
+      textKr: "\ubd80\ud488: \ud6c4\ubbf8\ub4f1. \uacf5\uc784 \ud3ec\ud568 38\ub2ec\ub7ec."
+    - id: "fix.mech"
+      text: "Mechanic: S. Ortiz. Invoice No. 2207."
+      textKr: "\uc815\ube44\uc0ac: S. \uc624\ub974\ud2f0\uc2a4. \uc601\uc218\uc99d \ubc88\ud638 2207."
     media:
       frames: []
   - id: "tip"
@@ -160,6 +169,9 @@ MonoBehaviour:
     - id: "tip.anon"
       text: "The caller gave no name and was never found. They cannot be questioned in court."
       textKr: "\uc81c\ubcf4\uc790\ub294 \uc774\ub984\uc744 \ubc1d\ud788\uc9c0 \uc54a\uc558\uace0 \ub05d\ub0b4 \ucc3e\uc9c0 \ubabb\ud588\ub2e4. \ubc95\uc815\uc5d0\uc11c \uc9c8\ubb38\ud560 \uc218 \uc5c6\ub2e4."
+    - id: "tip.logged"
+      text: "Logged at 09:15, eleven days before the stop."
+      textKr: "\uac80\ubb38 11\uc77c \uc804 9\uc2dc 15\ubd84\uc5d0 \uae30\ub85d\ub428."
     media:
       frames: []
   - id: "search"
@@ -195,6 +207,12 @@ MonoBehaviour:
     - id: "arrest.cash"
       text: "$2,400 in cash, in the defendant's wallet."
       textKr: "\ud53c\uace0\uc778\uc758 \uc9c0\uac11\uc5d0\uc11c \ud604\uae08 2,400\ub2ec\ub7ec."
+    - id: "arrest.other"
+      text: "Also listed: one phone and a set of car keys."
+      textKr: "\uadf8 \ubc16\uc758 \ubb3c\ud488: \ud734\ub300\uc804\ud654 1\ub300, \uc790\ub3d9\ucc28 \uc5f4\uc1e0 1\uac1c."
+    - id: "arrest.officer"
+      text: "Listed by Officer Brian Tate at the station."
+      textKr: "\uacbd\ucc30\uc11c\uc5d0\uc11c \ube0c\ub77c\uc774\uc5b8 \ud14c\uc774\ud2b8 \uacbd\ucc30\uad00\uc774 \uc791\uc131."
     media:
       frames: []
   - id: "pay"
@@ -208,6 +226,12 @@ MonoBehaviour:
     - id: "pay.check"
       text: "Paycheck of $2,100, cashed at 17:20 on the day of the stop."
       textKr: "2,100\ub2ec\ub7ec \uae09\uc5ec \uc218\ud45c, \ub2e8\uc18d \ub2f9\uc77c 17\uc2dc 20\ubd84\uc5d0 \ud604\uae08\uc73c\ub85c \ubc14\uafc8."
+    - id: "pay.period"
+      text: "Pay period: the last two weeks of the month."
+      textKr: "\uae09\uc5ec \uae30\uac04: \uadf8\ub2ec \ub9c8\uc9c0\ub9c9 2\uc8fc."
+    - id: "pay.addr"
+      text: "Sparkle Car Wash, 8 Harbor Road."
+      textKr: "\uc2a4\ud30c\ud074 \uc138\ucc28\uc7a5, \ud558\ubc84 \ub85c\ub4dc 8\ubc88\uc9c0."
     media:
       frames: []
   - id: "record"
@@ -221,6 +245,12 @@ MonoBehaviour:
     - id: "rec.priors"
       text: "Two earlier convictions for small thefts, both as a teenager."
       textKr: "10\ub300 \uc2dc\uc808 \uc880\ub3c4\ub451\uc9c8\ub85c \ub450 \ubc88 \uc720\uc8c4 \ud310\uacb0\uc744 \ubc1b\uc740 \uae30\ub85d."
+    - id: "rec.date"
+      text: "Search run on the morning after the arrest."
+      textKr: "\uccb4\ud3ec \ub2e4\uc74c \ub0a0 \uc544\uce68\uc5d0 \uc870\ud68c\ud568."
+    - id: "rec.clerk"
+      text: "Checked by records clerk M. Ortiz."
+      textKr: "\uae30\ub85d \ub2f4\ub2f9 M. \uc624\ub974\ud2f0\uc2a4\uac00 \ud655\uc778\ud568."
     media:
       frames: []
   chargeStatuteId: "c40"

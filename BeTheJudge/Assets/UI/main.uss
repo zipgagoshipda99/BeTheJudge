@@ -449,6 +449,7 @@ Label {
 .row--end {
     justify-content: flex-end;
     margin-top: 12px;
+    flex-shrink: 0;   /* the action row keeps its full height when the content above is long */
 }
 
 .btn {
@@ -879,6 +880,13 @@ Label {
 .paper--end {
     rotate: 0;
     margin-right: 0;
+    flex-basis: auto;   /* in a scroll view: as tall as its headlines, never a fixed share */
+    flex-shrink: 0;
+}
+
+.docket-scroll {
+    flex-grow: 1;
+    flex-shrink: 1;
 }
 
 .paper__masthead {
@@ -1318,7 +1326,7 @@ Label {
 }
 .hearing-skip { display: none; position: absolute; right: 24px; top: 20px; }
 .stage--cinematic .hearing-skip { display: flex; }
-.tutorial-skip { position: absolute; right: 24px; top: 20px; }
+.tutorial-skip { position: absolute; left: 24px; top: 20px; }   /* away from the papers' Close button (right) */
 
 /* ===== Tutorial: the object to use next glows ===== */
 .tutorial-glow { border-width: 5px; border-color: rgb(255, 214, 120); border-radius: 10px; }
@@ -1326,3 +1334,6 @@ Label {
 
 /* Room is drawn larger than the stage so camera pans never reveal its edges */
 .stage__bg { left: -40%; right: -40%; top: -30%; bottom: -10%; }
+
+/* Labels inside card buttons would inherit the Button's centred text: wrapped second lines drifted to the middle. */
+.upgrade-card Label, .press__answer Label { -unity-text-align: upper-left; white-space: normal; }

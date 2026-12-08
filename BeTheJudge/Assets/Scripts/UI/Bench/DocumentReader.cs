@@ -94,9 +94,8 @@ namespace BeTheJudge.UI
 
             var doc = Case.documents[docIndex];
             title.text = doc.Title;
-            header.text = doc.collectedIllegally
-                ? $"{doc.Header}\n<color=#A0322A><b>{Loc.T("Collected illegally")}</b> \u00b7 {doc.IllegalNote}</color>"
-                : doc.Header;
+            // How it was obtained is a plain fact on the paper; deciding that Art. 31 applies is the judge's job.
+            header.text = string.IsNullOrEmpty(doc.IllegalNote) ? doc.Header : $"{doc.Header}\n{doc.IllegalNote}";
 
             lines.Clear();
             for (int i = 0; i < doc.lines.Count; i++)

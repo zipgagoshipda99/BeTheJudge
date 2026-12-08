@@ -14,9 +14,9 @@ namespace BeTheJudge
     /// </summary>
     public static class PressRules
     {
-        const int StandFirmRight = 8, StandFirmWrong = -12;
-        const int ExplainRight = 4, ExplainWrong = -4;
-        const int ExplainLawful = 8, StandFirmLawful = 4;
+        const int StandFirmRight = 2, StandFirmWrong = -12;
+        const int ExplainRight = 1, ExplainWrong = -4;
+        const int ExplainLawful = 2, StandFirmLawful = 1;
         const int NoCommentScore = -2;
 
         public static readonly PressStance[] Stances = { PressStance.ExplainReasoning, PressStance.StandFirm, PressStance.NoComment };

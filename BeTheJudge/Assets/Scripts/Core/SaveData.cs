@@ -27,7 +27,7 @@ namespace BeTheJudge
     [Serializable]
     public class SaveData
     {
-        public const int StartingReputation = 50;
+        public const int StartingReputation = 30;
         public const int MaxReputation = 100;
         public const int BaseCourtTime = 5;
         /// <summary>PlayerPrefs key. Tests switch it so they never touch a real save.</summary>

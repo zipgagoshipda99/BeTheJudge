@@ -11,11 +11,11 @@ namespace BeTheJudge
     {
         const int HeavierThanProven = -20;
         const int LighterThanProven = -8;
-        const int CorrectedCharge = 5;
+        const int CorrectedCharge = 2;
         const int WeakProofPerElement = -3;
-        const int PinpointedMissingProof = 3;
-        const int CitedContradiction = 2;
-        const int RefutedDefence = 2;
+        const int PinpointedMissingProof = 2;
+        const int CitedContradiction = 1;
+        const int RefutedDefence = 1;
         const int BackedFactor = 1;
         const int UnsupportedFactor = -2;
 
@@ -54,10 +54,11 @@ namespace BeTheJudge
             // Pinpointing the unproven condition: for an innocent defendant, or when the only proof is illegal (Art. 31).
             if (decision.Verdict == DraftVerdict.NotGuiltyNoProof && (!c.truthIsGuilt || c.guiltNeedsIllegalEvidence))
             {
-                if (draft.IsUnproven(c.unprovenElementId))
+                string pinpointed = AnswerKey.PinpointedElement(c, draft);
+                if (pinpointed != null)
                 {
                     result.breakdown.Add(new ScoreLine("Pinpointed what could not be proven", PinpointedMissingProof));
-                    if (c.refutingFactIds.Contains(draft.CitedFact(c.unprovenElementId)))
+                    if (c.refutingFactIds.Contains(draft.CitedFact(pinpointed)))
                         result.breakdown.Add(new ScoreLine("Cited the evidence that contradicts the charge", CitedContradiction));
                 }
             }

@@ -36,6 +36,21 @@ namespace BeTheJudge.Tests
         }
 
         [Test]
+        public void PerfectJudge_ReputationIsNotFull_OnAnyMorning()
+        {
+            int lastDay = 0;
+            Driver.Play(gm, perfect: true, () =>
+            {
+                if (gm.State == GameState.Docket && gm.Run.day != lastDay)
+                {
+                    lastDay = gm.Run.day;
+                    Assert.Less(gm.Run.reputation, SaveData.MaxReputation, "already full on the morning of day " + lastDay);
+                }
+            });
+            Assert.AreEqual(3, lastDay);
+        }
+
+        [Test]
         public void AlwaysWrongJudge_SurvivesProbation_ThenIsFired()
         {
             Driver.Play(gm, perfect: false);
